@@ -1,0 +1,13 @@
+﻿source;model;auc;target_sensitivity;sensitivity;specificity
+aligned;SVM;0.7198;0.8;0.8;0.5109
+aligned;SVM;0.7198;0.9;0.9034;0.3271
+aligned;RF;0.7355;0.8;0.8345;0.433
+aligned;RF;0.7355;0.9;0.9034;0.2648
+aligned;XGBoost;0.7204;0.8;0.8;0.4798
+aligned;XGBoost;0.7204;0.9;0.9034;0.2617
+raw;SVM;0.7109;0.8;0.8;0.4642
+raw;SVM;0.7109;0.9;0.9034;0.296
+raw;RF;0.6875;0.8;0.8;0.3894
+raw;RF;0.6875;0.9;0.9034;0.2336
+raw;XGBoost;0.7152;0.8;0.8;0.4361
+raw;XGBoost;0.7152;0.9;0.9034;0.3209

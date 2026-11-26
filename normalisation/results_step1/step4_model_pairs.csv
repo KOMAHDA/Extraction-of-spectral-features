@@ -1,0 +1,10 @@
+pair,metric,delta,t,p,p_holm
+SVM vs RF,acc,-0.0373,-1.7658,0.0837,0.6693
+SVM vs RF,bacc,-0.0107,-0.6149,0.5415,1.0
+SVM vs RF,f1macro,-0.0099,-0.594,0.5553,1.0
+SVM vs XGBoost,acc,-0.067,-3.1302,0.0029,0.0265
+SVM vs XGBoost,bacc,-0.0109,-0.6214,0.5372,1.0
+SVM vs XGBoost,f1macro,-0.0088,-0.5028,0.6174,1.0
+RF vs XGBoost,acc,-0.0297,-1.481,0.145,1.0
+RF vs XGBoost,bacc,-0.0001,-0.0088,0.993,1.0
+RF vs XGBoost,f1macro,0.0011,0.0632,0.9499,1.0
