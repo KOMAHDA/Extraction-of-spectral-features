@@ -1,0 +1,13 @@
+model,variant,acc,bacc,f1macro
+SVM,BASE_H2,0.3618,0.3082,0.2936
+SVM,H5_h2+glcm,0.3767,0.3218,0.3052
+SVM,H6_h2+spat,0.3618,0.3066,0.2921
+SVM,H7_h2+all_tex,0.3712,0.3175,0.2995
+RF,BASE_H2,0.4102,0.3344,0.3177
+RF,H5_h2+glcm,0.4059,0.3294,0.3133
+RF,H6_h2+spat,0.4106,0.333,0.3169
+RF,H7_h2+all_tex,0.4102,0.3342,0.3158
+XGBoost_balanced,BASE_H2,0.4239,0.3224,0.3102
+XGBoost_balanced,H5_h2+glcm,0.4256,0.3186,0.309
+XGBoost_balanced,H6_h2+spat,0.4192,0.3185,0.3055
+XGBoost_balanced,H7_h2+all_tex,0.4217,0.3191,0.3089

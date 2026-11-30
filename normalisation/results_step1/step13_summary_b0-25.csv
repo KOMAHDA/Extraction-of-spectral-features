@@ -1,0 +1,16 @@
+model,variant,acc,bacc,f1macro
+SVM,BASE_SNV+ABCD,0.3515,0.2851,0.2757
+SVM,H1_trim,0.3481,0.2869,0.2774
+SVM,H2_trim+disp,0.3618,0.3082,0.2936
+SVM,H3_trim+idx,0.3528,0.2878,0.2805
+SVM,H4_pca15,0.3413,0.277,0.2675
+RF,BASE_SNV+ABCD,0.3922,0.2992,0.2875
+RF,H1_trim,0.3948,0.3036,0.2907
+RF,H2_trim+disp,0.4102,0.3344,0.3177
+RF,H3_trim+idx,0.3879,0.2967,0.2834
+RF,H4_pca15,0.37,0.2862,0.2777
+XGBoost_balanced,BASE_SNV+ABCD,0.4042,0.2973,0.287
+XGBoost_balanced,H1_trim,0.402,0.2923,0.2824
+XGBoost_balanced,H2_trim+disp,0.4239,0.3224,0.3102
+XGBoost_balanced,H3_trim+idx,0.4059,0.2985,0.2903
+XGBoost_balanced,H4_pca15,0.3786,0.2833,0.2787

@@ -18,10 +18,12 @@ ap.add_argument("--lr", type=float, default=1e-3)
 ap.add_argument("--seeds", type=int, default=1)
 ap.add_argument("--blocks", default="15:30")
 ap.add_argument("--test", action="store_true")
+ap.add_argument("--aug", choices=["roll", "edge"], default="roll")
 a = ap.parse_args()
 b0, b1 = map(int, a.blocks.split(":"))
 M, PB, POOL, SEED = a.bag, 16, 2000, s1.SEED
 TAG = f"mil_{a.pool}_G{a.group}_bag{M}_E{a.epochs}_r{a.reps}_w{a.wpow}_s{a.seeds}_b{b0}-{b1}"
+if a.aug == "edge": TAG += "_edge"
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 print("конфигурация:", TAG, "| устройство:", dev)
 
@@ -53,7 +55,11 @@ def augment(x):
     x = x + 0.05 * torch.randn_like(x)
     t = torch.linspace(-1, 1, Ln, device=x.device)
     x = x + 0.15 * torch.randn(B, 1, device=x.device) * t
-    return torch.roll(x, int(np.random.randint(-2, 3)), dims=1)
+    if a.aug == "roll":
+        return torch.roll(x, int(np.random.randint(-2, 3)), dims=1)
+    sh = torch.randint(-2, 3, (B,), device=x.device)
+    idx = (torch.arange(Ln, device=x.device)[None, :] - sh[:, None]).clamp(0, Ln - 1)
+    return torch.gather(x, 1, idx)
 
 class MIL(nn.Module):
     def __init__(self, K, pool):
