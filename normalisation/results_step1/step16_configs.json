@@ -1,0 +1,124 @@
+{
+ "family": "step16_v2_27",
+ "n_family_tests": 27,
+ "reason": "plan fixed 4 feature sets x 3 models x 3 metrics = 36; step 16 runs 3 feature sets (snv, base, h2 - H2+new features arrive after step 19) x 3 models = 9 configs + RF+H2 reference, i.e. 9 x 3 = 27 actual tests",
+ "reference": "RF/h2",
+ "reference_bacc_mean": 0.3342578434637258,
+ "seed": 42,
+ "n_blocks": 50,
+ "n_train": 373.6,
+ "n_test": 93.4,
+ "configs": {
+  "TabPFN__snv": {
+   "model": "TabPFN",
+   "feature_set": "snv",
+   "config_hash": "1af66df4db3a",
+   "peak_rss_mb": 1780.7,
+   "params": "TabPFNClassifier(device=auto, defaults)"
+  },
+  "TabPFN__base": {
+   "model": "TabPFN",
+   "feature_set": "base",
+   "config_hash": "de970f18e801",
+   "peak_rss_mb": 1787.7,
+   "params": "TabPFNClassifier(device=auto, defaults)"
+  },
+  "TabPFN__h2": {
+   "model": "TabPFN",
+   "feature_set": "h2",
+   "config_hash": "2b8a7f8b6f41",
+   "peak_rss_mb": 1787.7,
+   "params": "TabPFNClassifier(device=auto, defaults)"
+  },
+  "CatBoost_unw__snv": {
+   "model": "CatBoost_unw",
+   "feature_set": "snv",
+   "config_hash": "2e84750464c4",
+   "peak_rss_mb": 2010.0,
+   "params": {
+    "depth": 6,
+    "iterations": 500,
+    "learning_rate": 0.05,
+    "early_stopping_rounds": 50,
+    "loss_function": "MultiClass",
+    "class_weights": null,
+    "inner_split": "StratifiedShuffleSplit 15%, random_state=42"
+   }
+  },
+  "CatBoost_unw__base": {
+   "model": "CatBoost_unw",
+   "feature_set": "base",
+   "config_hash": "84f0904cba2d",
+   "peak_rss_mb": 2010.0,
+   "params": {
+    "depth": 6,
+    "iterations": 500,
+    "learning_rate": 0.05,
+    "early_stopping_rounds": 50,
+    "loss_function": "MultiClass",
+    "class_weights": null,
+    "inner_split": "StratifiedShuffleSplit 15%, random_state=42"
+   }
+  },
+  "CatBoost_unw__h2": {
+   "model": "CatBoost_unw",
+   "feature_set": "h2",
+   "config_hash": "4fd4afee1535",
+   "peak_rss_mb": 2140.9,
+   "params": {
+    "depth": 6,
+    "iterations": 500,
+    "learning_rate": 0.05,
+    "early_stopping_rounds": 50,
+    "loss_function": "MultiClass",
+    "class_weights": null,
+    "inner_split": "StratifiedShuffleSplit 15%, random_state=42"
+   }
+  },
+  "CatBoost_bal__snv": {
+   "model": "CatBoost_bal",
+   "feature_set": "snv",
+   "config_hash": "61103832b416",
+   "peak_rss_mb": 2140.9,
+   "params": {
+    "depth": 6,
+    "iterations": 500,
+    "learning_rate": 0.05,
+    "early_stopping_rounds": 50,
+    "loss_function": "MultiClass",
+    "class_weights": "balanced",
+    "inner_split": "StratifiedShuffleSplit 15%, random_state=42"
+   }
+  },
+  "CatBoost_bal__base": {
+   "model": "CatBoost_bal",
+   "feature_set": "base",
+   "config_hash": "f2ea8889492c",
+   "peak_rss_mb": 2140.9,
+   "params": {
+    "depth": 6,
+    "iterations": 500,
+    "learning_rate": 0.05,
+    "early_stopping_rounds": 50,
+    "loss_function": "MultiClass",
+    "class_weights": "balanced",
+    "inner_split": "StratifiedShuffleSplit 15%, random_state=42"
+   }
+  },
+  "CatBoost_bal__h2": {
+   "model": "CatBoost_bal",
+   "feature_set": "h2",
+   "config_hash": "4aae4edfb3c1",
+   "peak_rss_mb": 2140.9,
+   "params": {
+    "depth": 6,
+    "iterations": 500,
+    "learning_rate": 0.05,
+    "early_stopping_rounds": 50,
+    "loss_function": "MultiClass",
+    "class_weights": "balanced",
+    "inner_split": "StratifiedShuffleSplit 15%, random_state=42"
+   }
+  }
+ }
+}

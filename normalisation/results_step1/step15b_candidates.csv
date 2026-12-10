@@ -1,0 +1,15 @@
+patient_id,class,has_registered_fft,in_bad_ids,has_final_mask
+111080,BCC,0,0,0
+214127 (Непонятно),NE,0,0,0
+250318 (Пуст),HE,0,0,0
+412186,SK,0,0,0
+454167,BCC,0,0,0
+467492,BCC,1,0,1
+541640,MM,1,1,1
+665815,SCC,0,0,0
+668265,BCC,0,0,0
+673490,BCC,0,0,0
+709722,BCC,1,1,1
+716157,PP,1,1,1
+755788,PP,0,0,0
+SUMMARY,total=480;in_sample=467;candidates=13,,,

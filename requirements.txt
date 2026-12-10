@@ -1,0 +1,14 @@
+numpy
+pandas
+scikit-learn
+xgboost
+opencv-python
+scikit-image
+scipy
+statsmodels
+matplotlib
+seaborn
+torch
+tifffile
+Pillow
+tqdm

@@ -1,0 +1,36 @@
+Step 16 environment (fixed before any experiment)
+generated: 2026-12-10 13:33:37
+python: 3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]
+platform: Windows-10-10.0.19045-SP0
+venv: D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\venv
+torch: 2.15.0+cu132 (cuda_available=True)
+device (requested): cuda
+gpu: NVIDIA GeForce RTX 3060 Ti
+tabpfn: 10.3.0 (weight version used: v2)
+catboost: 1.2.10
+sklearn: 1.9.0
+numpy: 2.5.1
+peak_rss_mb (at this moment): 744
+
+licence / weights
+-----------------
+package licences: tabpfn: License-Expression: Apache-2.0; catboost: License: Apache License, Version 2.0
+weights: C:\Users\Admin\AppData\Roaming\tabpfn\tabpfn-v2-classifier-finetuned-zk73skhh.ckpt (29 MB), downloaded from https://huggingface.co/Prior-Labs/TabPFN-v2-clf (licence priorlabs-1-1 = Apache-2.0 with additional terms); local file, inference offline
+licence notes (fixed BEFORE the experiments):
+  * tabpfn package default weights = v3.5 ("tabpfn-3-5-license-v1.0") are
+    GATED: tabpfn>=10 demands a one-time interactive PriorLabs licence
+    acceptance (browser login / API key). In this non-interactive run fit()
+    aborted -> recorded as attempt 1, no data were sent anywhere.
+  * weights actually used = official TabPFN v2 classifier
+    (Prior-Labs/TabPFN-v2-clf, PUBLIC download), licence "priorlabs-1-1"
+    (Apache-2.0 with additional terms; research/internal evaluation allowed),
+    selected via TABPFN_MODEL_VERSION=v2. Same estimator, DEFAULT
+    hyper-parameters, no tuning. Attempt 2 of the plan's 2-attempt rule.
+  * downloaded from https://huggingface.co/Prior-Labs/TabPFN-v2-clf only;
+    no other network endpoints are contacted with data.
+local mode: weights are fetched ONCE into the local cache; inference runs
+    locally on cuda. NO patient data, spectra or features are transmitted
+    anywhere (no API calls, no telemetry); only public weight files are
+    downloaded. Medical data stay on this machine.
+
+log: results_step1/step16_pip_install.log

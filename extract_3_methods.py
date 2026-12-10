@@ -10,8 +10,8 @@ from tqdm import tqdm
 # --- НАСТРОЙКИ ПУТЕЙ ---
 CUBES_DIR = Path(r"D:\Projects\Целый датасет (Разложенный)\registered_cubes")
 MASKS_DIR = Path(r"D:\Projects\Целый датасет (Разложенный)\FINAL_MASKS_ALL")
-ABCDE_CSV = Path(r"D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\abcde_features_aligned.csv")
-OUTPUT_DIR = Path(r"D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features")
+ABCDE_CSV = Path(r"D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\features\abcde_features_aligned.csv")
+OUTPUT_DIR = Path(r"D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\features")
 
 def cv2_imread_ru(path, flag=cv2.IMREAD_GRAYSCALE):
     """Чтение картинок с кириллицей в путях"""

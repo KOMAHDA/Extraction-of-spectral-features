@@ -1,3 +1,11 @@
+"""Бинарные задачи, СТАРЫЙ ВАРИАНТ — НЕ ИСПОЛЬДОВАТЬ В ОТЧЁТЕ.
+
+Проблемы (сообщили при проверке отчёта v8):
+  - sens@spec выбирается по ROC тестового блока (строка 56) — порог по тесту;
+  - scale_pos_weight считается по всей выборке, включая тест (строка 47).
+Для отчёта: stepfix_b_sens.py (stepfixB_folds.csv / stepfixB_summary.csv),
+парные тесты: fix_report_issues.py -> step5fix_model_pairs.csv.
+"""
 import numpy as np, pandas as pd
 from itertools import combinations
 from scipy import stats

@@ -1,14 +1,15 @@
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler, LabelEncoder
 from sklearn.svm import SVC
 from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
 
 # --- 1. Пути к данным ---
-SPECTRAL_CSV = r"D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\spectral_signatures.csv"
+SPECTRAL_CSV = r"D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\features\spectral_signatures.csv"
 # ОБНОВЛЕННЫЙ ПУТЬ к новому файлу:
-ABCDE_CSV = r"D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\abcde_features_aligned.csv"
+ABCDE_CSV = r"D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\features\abcde_features_aligned.csv"
 
 def run_fusion_experiment():
     # --- 2. Загрузка данных ---
@@ -47,39 +48,46 @@ def run_fusion_experiment():
     le = LabelEncoder()
     y_encoded = le.fit_transform(y)
 
-    # Стандартизация (Уравнивает вес площади и отражения)
-    scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X)
-
     # --- 5. Обучение и Оценка ---
+    # ВАЖНО: scaler НЕ подгоняется на всех данных — он входит в Pipeline
+    # и обучается только на train-части каждого фолда (без утечки теста).
     print(f"\n=== ЗАПУСК МАШИННОГО ОБУЧЕНИЯ (Слияние: Спектр + ABCDE) ===")
     print(f"Количество признаков у одного пациента: {X.shape[1]} ({len(spec_cols)} спектр + {len(abcde_cols)} геометрия)")
-    
+
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
     # SVM
-    svm_model = SVC(kernel='rbf', class_weight='balanced', random_state=42)
-    svm_scores = cross_val_score(svm_model, X_scaled, y_encoded, cv=cv, scoring='accuracy')
+    svm_model = Pipeline([
+        ('scaler', StandardScaler()),
+        ('clf', SVC(kernel='rbf', class_weight='balanced', random_state=42)),
+    ])
+    svm_scores = cross_val_score(svm_model, X, y_encoded, cv=cv, scoring='accuracy')
     print(f"SVM Accuracy:        {svm_scores.mean():.3f} (±{svm_scores.std()*2:.3f})")
 
     # Random Forest
-    rf_model = RandomForestClassifier(n_estimators=200, class_weight='balanced', random_state=42)
-    rf_scores = cross_val_score(rf_model, X_scaled, y_encoded, cv=cv, scoring='accuracy')
+    rf_model = Pipeline([
+        ('scaler', StandardScaler()),
+        ('clf', RandomForestClassifier(n_estimators=200, class_weight='balanced', random_state=42)),
+    ])
+    rf_scores = cross_val_score(rf_model, X, y_encoded, cv=cv, scoring='accuracy')
     print(f"Random Forest Acc:   {rf_scores.mean():.3f} (±{rf_scores.std()*2:.3f})")
 
     # XGBoost
-    xgb_model = XGBClassifier(
-        n_estimators=300,
-        learning_rate=0.05,
-        max_depth=5,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        objective='multi:softprob',
-        eval_metric='mlogloss',
-        random_state=42,
-        n_jobs=-1
-    )
-    xgb_scores = cross_val_score(xgb_model, X_scaled, y_encoded, cv=cv, scoring='accuracy')
+    xgb_model = Pipeline([
+        ('scaler', StandardScaler()),
+        ('clf', XGBClassifier(
+            n_estimators=300,
+            learning_rate=0.05,
+            max_depth=5,
+            subsample=0.8,
+            colsample_bytree=0.8,
+            objective='multi:softprob',
+            eval_metric='mlogloss',
+            random_state=42,
+            n_jobs=-1
+        )),
+    ])
+    xgb_scores = cross_val_score(xgb_model, X, y_encoded, cv=cv, scoring='accuracy')
     print(f"XGBoost Accuracy:    {xgb_scores.mean():.3f} (±{xgb_scores.std()*2:.3f})")
 
 if __name__ == "__main__":

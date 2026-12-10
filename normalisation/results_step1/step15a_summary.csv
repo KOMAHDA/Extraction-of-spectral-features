@@ -1,0 +1,7 @@
+model,variant,acc,bacc,f1
+SVM,base,0.3496,0.2852,0.2754
+SVM,h2,0.3554,0.3062,0.2917
+RF,base,0.3869,0.2959,0.2853
+RF,h2,0.4087,0.3343,0.3177
+XGBoost_balanced,base,0.4081,0.2982,0.2875
+XGBoost_balanced,h2,0.421,0.3201,0.3091

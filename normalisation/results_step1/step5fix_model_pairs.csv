@@ -1,0 +1,19 @@
+task,pair,metric,delta,t,p,p_holm
+MM_vs_rest,SVM vs RF,auc,-0.0178,-0.5865,0.5602,1.0
+MM_vs_rest,SVM vs RF,sens90,0.0718,1.1063,0.274,1.0
+MM_vs_rest,SVM vs RF,sens95,0.088,1.5739,0.122,1.0
+MM_vs_rest,SVM vs XGBoost,auc,-0.043,-1.2957,0.2012,1.0
+MM_vs_rest,SVM vs XGBoost,sens90,-0.0622,-0.9339,0.355,1.0
+MM_vs_rest,SVM vs XGBoost,sens95,-0.0207,-0.2997,0.7657,1.0
+MM_vs_rest,RF vs XGBoost,auc,-0.0252,-0.9954,0.3244,1.0
+MM_vs_rest,RF vs XGBoost,sens90,-0.134,-2.1933,0.0331,0.5951
+MM_vs_rest,RF vs XGBoost,sens95,-0.1087,-1.937,0.0585,0.9949
+malignant_vs_benign,SVM vs RF,auc,0.0033,0.2571,0.7982,1.0
+malignant_vs_benign,SVM vs RF,sens90,0.0259,0.7952,0.4303,1.0
+malignant_vs_benign,SVM vs RF,sens95,0.0393,1.1599,0.2517,1.0
+malignant_vs_benign,SVM vs XGBoost,auc,0.0078,0.4779,0.6349,1.0
+malignant_vs_benign,SVM vs XGBoost,sens90,0.026,0.792,0.4322,1.0
+malignant_vs_benign,SVM vs XGBoost,sens95,0.0664,1.4933,0.1418,1.0
+malignant_vs_benign,RF vs XGBoost,auc,0.0045,0.409,0.6843,1.0
+malignant_vs_benign,RF vs XGBoost,sens90,0.0001,0.0021,0.9983,1.0
+malignant_vs_benign,RF vs XGBoost,sens95,0.0272,0.7947,0.4306,1.0

@@ -1,0 +1,17 @@
+direction,true_class,pred_class,count,share
+true_MM_predicted_as,MM,BCC,58,0.1184
+true_MM_predicted_as,MM,DF,0,0.0
+true_MM_predicted_as,MM,HE,25,0.051
+true_MM_predicted_as,MM,MM,247,0.5041
+true_MM_predicted_as,MM,NE,64,0.1306
+true_MM_predicted_as,MM,PP,47,0.0959
+true_MM_predicted_as,MM,SCC,7,0.0143
+true_MM_predicted_as,MM,SK,42,0.0857
+predicted_MM_from,BCC,MM,59,0.0851
+predicted_MM_from,DF,MM,5,0.0072
+predicted_MM_from,HE,MM,34,0.0491
+predicted_MM_from,MM,MM,247,0.3564
+predicted_MM_from,NE,MM,220,0.3175
+predicted_MM_from,PP,MM,27,0.039
+predicted_MM_from,SCC,MM,22,0.0317
+predicted_MM_from,SK,MM,79,0.114

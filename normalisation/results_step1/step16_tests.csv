@@ -1,0 +1,31 @@
+config,model,feature_set,vs,metric,delta,t,p,p_holm,family,in_family,significant_05
+TabPFN/snv,TabPFN,snv,RF/h2 (step15a),acc,0.021,0.8527,0.397966,1.0,step16_v2_27,1,False
+TabPFN/snv,TabPFN,snv,RF/h2 (step15a),bacc,-0.0463,-2.1381,0.03752,0.70071,step16_v2_27,1,False
+TabPFN/snv,TabPFN,snv,RF/h2 (step15a),f1,-0.0624,-2.7545,0.008227,0.189211,step16_v2_27,1,False
+TabPFN/base,TabPFN,base,RF/h2 (step15a),acc,0.0266,1.1616,0.251015,1.0,step16_v2_27,1,False
+TabPFN/base,TabPFN,base,RF/h2 (step15a),bacc,-0.042,-2.1457,0.036879,0.70071,step16_v2_27,1,False
+TabPFN/base,TabPFN,base,RF/h2 (step15a),f1,-0.0528,-2.6514,0.010768,0.236895,step16_v2_27,1,False
+TabPFN/h2,TabPFN,h2,RF/h2 (step15a),acc,0.0334,1.5861,0.119154,1.0,step16_v2_27,1,False
+TabPFN/h2,TabPFN,h2,RF/h2 (step15a),bacc,-0.021,-1.078,0.286294,1.0,step16_v2_27,1,False
+TabPFN/h2,TabPFN,h2,RF/h2 (step15a),f1,-0.0346,-1.6844,0.098461,1.0,step16_v2_27,1,False
+CatBoost_unw/snv,CatBoost_unw,snv,RF/h2 (step15a),acc,0.0135,0.6432,0.523079,1.0,step16_v2_27,1,False
+CatBoost_unw/snv,CatBoost_unw,snv,RF/h2 (step15a),bacc,-0.0582,-3.412,0.001301,0.03383,step16_v2_27,1,True
+CatBoost_unw/snv,CatBoost_unw,snv,RF/h2 (step15a),f1,-0.0647,-3.6357,0.000664,0.017937,step16_v2_27,1,True
+CatBoost_unw/base,CatBoost_unw,base,RF/h2 (step15a),acc,0.0109,0.5098,0.612494,1.0,step16_v2_27,1,False
+CatBoost_unw/base,CatBoost_unw,base,RF/h2 (step15a),bacc,-0.0567,-3.0693,0.003493,0.083826,step16_v2_27,1,False
+CatBoost_unw/base,CatBoost_unw,base,RF/h2 (step15a),f1,-0.0576,-3.1728,0.002607,0.065177,step16_v2_27,1,False
+CatBoost_unw/h2,CatBoost_unw,h2,RF/h2 (step15a),acc,0.0251,1.3315,0.1892,1.0,step16_v2_27,1,False
+CatBoost_unw/h2,CatBoost_unw,h2,RF/h2 (step15a),bacc,-0.0354,-2.037,0.047072,0.800219,step16_v2_27,1,False
+CatBoost_unw/h2,CatBoost_unw,h2,RF/h2 (step15a),f1,-0.0252,-1.3316,0.189166,1.0,step16_v2_27,1,False
+CatBoost_bal/snv,CatBoost_bal,snv,RF/h2 (step15a),acc,-0.0349,-1.5327,0.131787,1.0,step16_v2_27,1,False
+CatBoost_bal/snv,CatBoost_bal,snv,RF/h2 (step15a),bacc,-0.0487,-2.3278,0.024097,0.506045,step16_v2_27,1,False
+CatBoost_bal/snv,CatBoost_bal,snv,RF/h2 (step15a),f1,-0.0483,-2.2697,0.02766,0.553199,step16_v2_27,1,False
+CatBoost_bal/base,CatBoost_bal,base,RF/h2 (step15a),acc,-0.028,-1.1014,0.276124,1.0,step16_v2_27,1,False
+CatBoost_bal/base,CatBoost_bal,base,RF/h2 (step15a),bacc,-0.0428,-1.8278,0.073673,1.0,step16_v2_27,1,False
+CatBoost_bal/base,CatBoost_bal,base,RF/h2 (step15a),f1,-0.0416,-1.9692,0.054603,0.873647,step16_v2_27,1,False
+CatBoost_bal/h2,CatBoost_bal,h2,RF/h2 (step15a),acc,-0.0081,-0.3629,0.718272,1.0,step16_v2_27,1,False
+CatBoost_bal/h2,CatBoost_bal,h2,RF/h2 (step15a),bacc,-0.0124,-0.6321,0.530279,1.0,step16_v2_27,1,False
+CatBoost_bal/h2,CatBoost_bal,h2,RF/h2 (step15a),f1,-0.0156,-0.8497,0.399648,1.0,step16_v2_27,1,False
+RF/h2 (control),RF,h2,RF/h2 (step15a),acc,0.0,0.0,1.0,1.0,step16_v2_27,0,False
+RF/h2 (control),RF,h2,RF/h2 (step15a),bacc,0.0,0.0,1.0,1.0,step16_v2_27,0,False
+RF/h2 (control),RF,h2,RF/h2 (step15a),f1,0.0,0.0,1.0,1.0,step16_v2_27,0,False

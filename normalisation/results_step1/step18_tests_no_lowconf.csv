@@ -1,0 +1,13 @@
+t,variant,model,metric,delta,t_stat,p,family,p_holm
+t1_diff,H2+T,RF,acc,-0.003648,-0.191106,0.849233,no_lowconf:acc,1.0
+t2_ratio,H2+T,RF,acc,0.007714,0.355372,0.723836,no_lowconf:acc,1.0
+t3_log,H2+T,RF,acc,0.006638,0.292787,0.770921,no_lowconf:acc,1.0
+t4_nd,H2+T,RF,acc,-0.004034,-0.201989,0.840762,no_lowconf:acc,1.0
+t1_diff,H2+T,RF,bacc,-0.001223,-0.067101,0.946775,no_lowconf:bacc,1.0
+t2_ratio,H2+T,RF,bacc,0.003694,0.166052,0.8688,no_lowconf:bacc,1.0
+t3_log,H2+T,RF,bacc,0.004296,0.20453,0.838787,no_lowconf:bacc,1.0
+t4_nd,H2+T,RF,bacc,-0.004209,-0.214732,0.830867,no_lowconf:bacc,1.0
+t1_diff,H2+T,RF,f1,-0.000717,-0.03705,0.970596,no_lowconf:f1,1.0
+t2_ratio,H2+T,RF,f1,0.006133,0.296176,0.768348,no_lowconf:f1,1.0
+t3_log,H2+T,RF,f1,0.007289,0.377995,0.707067,no_lowconf:f1,1.0
+t4_nd,H2+T,RF,f1,-0.002167,-0.124362,0.901538,no_lowconf:f1,1.0
