@@ -1,0 +1,16 @@
+config,vs,metric,delta,t,p,p_holm,family,in_family,significant_05
+rgb_emb/LogReg,"h2/RF (recomputed, step15a bacc 0.3343)",acc,-0.1085,-3.937,0.000261,0.001825,step22_v2_12,1,True
+rgb_emb/LogReg,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.1393,-5.8665,0.0,5e-06,step22_v2_12,1,True
+rgb_emb/LogReg,"h2/RF (recomputed, step15a bacc 0.3343)",f1,-0.1356,-5.5278,1e-06,1.1e-05,step22_v2_12,1,True
+rgb_emb/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,-0.1297,-4.327,7.4e-05,0.000594,step22_v2_12,1,True
+rgb_emb/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.1454,-5.6625,1e-06,8e-06,step22_v2_12,1,True
+rgb_emb/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,-0.1404,-5.837,0.0,5e-06,step22_v2_12,1,True
+early/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,-0.028,-0.9971,0.323593,1.0,step22_v2_12,1,False
+early/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.0705,-2.7916,0.007456,0.044737,step22_v2_12,1,True
+early/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,-0.0639,-2.6069,0.012071,0.060356,step22_v2_12,1,False
+late/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,0.0165,0.9407,0.351464,1.0,step22_v2_12,1,False
+late/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.0032,-0.2195,0.827157,1.0,step22_v2_12,1,False
+late/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,0.0013,0.0877,0.930468,1.0,step22_v2_12,1,False
+rgb_emb/LogReg vs rgb_emb/RF,descriptive (inside RGB),acc,0.0212,0.9029,0.371017,1.0,step22_v2_12,0,False
+rgb_emb/LogReg vs rgb_emb/RF,descriptive (inside RGB),bacc,0.0061,0.3457,0.731027,1.0,step22_v2_12,0,False
+rgb_emb/LogReg vs rgb_emb/RF,descriptive (inside RGB),f1,0.0048,0.2646,0.792462,1.0,step22_v2_12,0,False

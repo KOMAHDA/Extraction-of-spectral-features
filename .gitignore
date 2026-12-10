@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 normalisation/_probe.log
 normalisation/_step15c_tail_probe.py
+
+normalisation/results_step1/step20_cache/pixel_pool*.npz
