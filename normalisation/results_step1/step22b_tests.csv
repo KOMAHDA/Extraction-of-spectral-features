@@ -1,19 +1,19 @@
 config,vs,metric,delta,t,p,p_holm,family,in_family,significant_05
-roi_rgb/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,-0.1565,-5.7899,0.0,4e-06,step22b_12,1,True
-roi_rgb/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.1459,-5.4581,2e-06,9e-06,step22b_12,1,True
-roi_rgb/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,-0.1384,-5.5646,1e-06,9e-06,step22b_12,1,True
-roi_rgb_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,-0.1479,-5.5087,1e-06,9e-06,step22b_12,1,True
-roi_rgb_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.137,-5.1435,5e-06,2.4e-05,step22b_12,1,True
-roi_rgb_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,-0.1245,-4.8464,1.3e-05,5.2e-05,step22b_12,1,True
-late_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,0.0139,0.813,0.420153,1.0,step22b_12,1,False
-late_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.0012,-0.0778,0.938281,1.0,step22b_12,1,False
-late_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,0.0061,0.3514,0.726771,1.0,step22b_12,1,False
-pca3/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,-0.2301,-7.5937,0.0,0.0,step22b_12,1,True
-pca3/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.1998,-7.49,0.0,0.0,step22b_12,1,True
-pca3/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,-0.1875,-7.2582,0.0,0.0,step22b_12,1,True
-late_nonorm/RF,descriptive (late /255-only),acc,0.0188,1.1643,0.249955,1.0,step22b_12,0,False
-late_nonorm/RF,descriptive (late /255-only),bacc,-0.0012,-0.0872,0.930883,1.0,step22b_12,0,False
-late_nonorm/RF,descriptive (late /255-only),f1,0.0042,0.296,0.768471,1.0,step22b_12,0,False
-roi_rgb_imagenet/LogReg,descriptive (inside ROI+ImageNet),acc,0.0262,0.9299,0.356958,1.0,step22b_12,0,False
-roi_rgb_imagenet/LogReg,descriptive (inside ROI+ImageNet),bacc,0.0071,0.2652,0.792004,1.0,step22b_12,0,False
-roi_rgb_imagenet/LogReg,descriptive (inside ROI+ImageNet),f1,0.0085,0.31,0.75787,1.0,step22b_12,0,False
+roi_rgb/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,-0.1565,-5.7899,4.923530075537431e-07,4.431177067983687e-06,step22b_12,1,True
+roi_rgb/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.1459,-5.4581,1.5809173497775762e-06,9.485504098665457e-06,step22b_12,1,True
+roi_rgb/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,-0.1384,-5.5646,1.0885084253108874e-06,8.708067402487099e-06,step22b_12,1,True
+roi_rgb_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,-0.1479,-5.5087,1.3242606735144473e-06,9.269824714601131e-06,step22b_12,1,True
+roi_rgb_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.137,-5.1435,4.720495616829792e-06,2.360247808414896e-05,step22b_12,1,True
+roi_rgb_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,-0.1245,-4.8464,1.3073562592717042e-05,5.229425037086817e-05,step22b_12,1,True
+late_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,0.0139,0.813,0.42015085310847705,1.0,step22b_12,1,False
+late_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.0012,-0.0778,0.93830397778697,1.0,step22b_12,1,False
+late_imagenet/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,0.0061,0.3514,0.7267948497950912,1.0,step22b_12,1,False
+pca3/RF,"h2/RF (recomputed, step15a bacc 0.3343)",acc,-0.2301,-7.5937,8.026990769160325e-10,9.63238892299239e-09,step22b_12,1,True
+pca3/RF,"h2/RF (recomputed, step15a bacc 0.3343)",bacc,-0.1998,-7.49,1.1596268720430205e-09,1.2755895592473226e-08,step22b_12,1,True
+pca3/RF,"h2/RF (recomputed, step15a bacc 0.3343)",f1,-0.1875,-7.2582,2.6436061731676793e-09,2.6436061731676793e-08,step22b_12,1,True
+late_nonorm/RF,descriptive (late /255-only),acc,0.0188,1.1643,0.24994008835341458,1.0,step22b_12,0,False
+late_nonorm/RF,descriptive (late /255-only),bacc,-0.0012,-0.0872,0.9308679219021314,1.0,step22b_12,0,False
+late_nonorm/RF,descriptive (late /255-only),f1,0.0042,0.296,0.7684809534449062,1.0,step22b_12,0,False
+roi_rgb_imagenet/LogReg,descriptive (inside ROI+ImageNet),acc,0.0262,0.9299,0.35698159922490913,1.0,step22b_12,0,False
+roi_rgb_imagenet/LogReg,descriptive (inside ROI+ImageNet),bacc,0.0071,0.2652,0.7919679133661527,1.0,step22b_12,0,False
+roi_rgb_imagenet/LogReg,descriptive (inside ROI+ImageNet),f1,0.0085,0.31,0.7578755961117964,1.0,step22b_12,0,False
