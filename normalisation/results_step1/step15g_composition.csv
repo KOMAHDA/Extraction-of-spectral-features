@@ -1,0 +1,41 @@
+section,metric,value,source
+cohort,initial_patients_plan_602,602,plan step 15/16 (602 files before QC); not re-derivable here
+cohort,patient_folders_after_qc_480,480,raw dataset class folders (read-only count)
+cohort,in_sample_467,467,patient_audit.csv / load_all
+cohort,candidates_for_return_13,13,"step15b_candidates.csv (checked, not returned)"
+cohort,candidates_summary_row,total=480;in_sample=467;candidates=13,step15b_candidates.csv
+cohort,excluded_rejected_final,675495,"skin_spectra_v2.csv status=rejected_final (NE, scalp)"
+skin,status_ok,442,skin_norm/skin_spectra_v2.csv
+skin,status_recovered,18,skin_norm/skin_spectra_v2.csv
+skin,status_recovered_lowconf,7,skin_norm/skin_spectra_v2.csv
+skin,status_rejected_final,1,skin_norm/skin_spectra_v2.csv
+masks,patients_with_1_mask,463,patient_audit.csv
+masks,patients_with_2_masks,4,patient_audit.csv
+masks,patients_without_mask,0,patient_audit.csv
+masks,mask_area_min_median_max,241/4245/297912,patient_audit.csv
+masks,plan_note_29_filled_masks,not reproducible from patient_audit: mask_area is present for all 467 patients (0 NaN); the count of manually filled masks must be taken from the mask-generation log,"plan step 15, item 'sostav'"
+frames,n_frames_values,"151,152",patient_audit.csv (count of registered cube files)
+frames,patients_without_registered_cube,0,patient_audit.csv
+registration,alignment_rows_total,472,alignment_comprehensive_comparison.csv (read-only)
+registration,alignment_joined_467,467,patient_audit.csv
+registration,ncc_ge_0.8,284,"patient_audit.csv, threshold 0.8 fixed in advance"
+registration,ncc_lt_0.8,183,"patient_audit.csv, threshold 0.8 fixed in advance"
+tech_groups,group_G1_mask_area,mask_area+n_masks,fixed before analysis (step15g plan)
+tech_groups,group_G2_ncc,ncc_aligned,fixed before analysis (step15g plan)
+tech_groups,group_G3_skin_qc,skin_status_code+template_corr+n_skin+cov+hair_frac+ring_bright,fixed before analysis (step15g plan)
+tech_groups,group_G4_brightness,EMPTY,fixed before analysis (step15g plan)
+tech_groups,group_G5_frames_misc,n_frames+has_registered_cube+inspection_code,fixed before analysis (step15g plan)
+tech_groups,group_ALL_tech,mask_area+n_masks+n_skin+cov+ring_bright+hair_frac+template_corr+skin_status_code+n_frames+has_registered_cube+ncc_aligned+inspection_code,all 12 technical columns (= step15b tech-clf)
+step15g_results,perm_observed_bacc_screen15,0.1733,step15g run
+step15g_results,perm_empirical_p_199,0.0150,step15g run
+step15g_results,skin_snv_bacc_466,0.1738,step15g run
+step15g_results,H2_control_bacc_466,0.3319,step15g run
+step15g_results,skin_vs_H2_delta_p,-0.1581/0.0000,step15g run
+step15g_results,mask_base_full_median_bacc,0.2993,step15g run
+step15g_results,mask_sub200_seed0_bacc,0.3051,step15g run
+step15g_results,mask_sub200_seed1_bacc,0.3019,step15g run
+step15g_results,mask_sub200_seed2_bacc,0.3055,step15g run
+step15g_results,mask_ero1px_bacc,0.3071,step15g run
+step15g_results,mask_ero3px_bacc,0.3243,step15g run
+step15g_results,ncc_ge_0.8_H2_bacc,0.3507,step15g run
+step15g_results,ncc_lt_0.8_H2_bacc,0.2616,step15g run

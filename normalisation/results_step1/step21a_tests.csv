@@ -1,0 +1,2 @@
+family,family_size,pair,model,metric,n_blocks,ntr_mean,nte_mean,mean,delta_vs_05,t,p,ci_method
+predeclared_MM_NE_SVM_auc_vs_0.5,1,MM_vs_NE,SVM,auc,50,143.2,35.8,0.819479,0.319479,10.088607,0.0,corrected_nadeau_benjio

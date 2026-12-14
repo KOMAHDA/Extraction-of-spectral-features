@@ -1,0 +1,22 @@
+metric,value,note
+n_patients_total,467,
+n_roi_cached,467,npz written
+n_excluded_structural,0,none
+n_ncc_missing,0,
+n_ncc_lt_0.5,18,"low registration quality (patient_audit.csv, read-only)"
+ncc_min,0.1936,
+ncc_median,0.8294,
+ncc_max,0.9618,
+sat_frac_bbox_min,0.0,"pixels >= 250 in the bbox, all 151 channels"
+sat_frac_bbox_p25,0.0,
+sat_frac_bbox_median,0.0,
+sat_frac_bbox_p75,7.8e-05,
+sat_frac_bbox_max,0.524817,
+n_sat_frac_gt_0.05,15,patients with >5% saturated
+n_nan_total,0,"uint8 sources -> NaN impossible, verified 0"
+n_wl_order_bad,0,expected 151 channels 450..750 step 2
+n_mask_channels_shape_mismatch,0,BEFORE transform
+tiff_range,0..255,real uint8 range of the TIFF files
+rule_31ch,"wls = 450 + 10*i, i = 0..30 (every 5th of the 151 channels); NOT stored, derivable on the fly","recorded in the manifest, not stored separately"
+margin_fixed,0.2,"20% of the lesion size, clipped to the frame"
+roi_float16_bytes_per_patient,1241088,roi 151x64x64 float16 + mask 64x64 uint8
