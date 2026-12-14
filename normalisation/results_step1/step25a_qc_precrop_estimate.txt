@@ -1,0 +1,12 @@
+step 25a-QC: size estimate of the pre-resize crops (input for 25i)
+======================================================================
+patients                : 467
+crop rule               : bbox + 20% margin clipped to the frame (crop_x..crop_x+crop_w, crop_y..crop_y+crop_h), original resolution, uint8, no resize
+sum of crop areas       : 23293544 px (median 13312, p95 215072)
+raw size (151 ch uint8) : 3.517 GB
+npz compression ~x2-x3  : 1.172 .. 1.759 GB
+free space on D:        : 311.9 GB
+decision threshold      : > 30 GB free -> SAVE
+decision                : SAVE -> step25a_precrop\\<pid>.npz 
+saved patients         : 467
+real npz size          : 1.989 GB (4.26 MB/patient)

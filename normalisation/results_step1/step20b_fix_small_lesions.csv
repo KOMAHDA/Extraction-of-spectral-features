@@ -1,0 +1,39 @@
+record_type,group,K,variant,name,n_patients,old_mean,fixed_mean,delta,r_old_fixed
+descriptor,small_lt1000,16,pooled over the same blocks,entropy,52,1.481764,1.472612,-0.009153,0.719346
+descriptor,small_lt1000,16,pooled over the same blocks,median_dist,52,0.654722,1.096644,0.441922,-0.03405
+descriptor,small_lt1000,16,pooled over the same blocks,p90_dist,52,1.425601,1.533481,0.10788,0.981791
+descriptor,small_lt1000,16,pooled over the same blocks,max_frac,52,0.448464,0.430578,-0.017886,0.43451
+descriptor,large_ge1000,16,pooled over the same blocks,entropy,415,1.593541,1.638829,0.045288,0.932628
+descriptor,large_ge1000,16,pooled over the same blocks,median_dist,415,1.06593,1.054526,-0.011404,0.968287
+descriptor,large_ge1000,16,pooled over the same blocks,p90_dist,415,1.561762,1.54653,-0.015232,0.979735
+descriptor,large_ge1000,16,pooled over the same blocks,max_frac,415,0.385684,0.375632,-0.010052,0.816072
+descriptor,small_lt1000,32,pooled over the same blocks,entropy,52,1.774571,1.863463,0.088892,0.699945
+descriptor,small_lt1000,32,pooled over the same blocks,median_dist,52,0.590181,0.99607,0.405889,-0.037852
+descriptor,small_lt1000,32,pooled over the same blocks,p90_dist,52,1.284249,1.389183,0.104934,0.985096
+descriptor,small_lt1000,32,pooled over the same blocks,max_frac,52,0.40197,0.343922,-0.058049,0.372957
+descriptor,large_ge1000,32,pooled over the same blocks,entropy,415,2.038053,2.059124,0.021071,0.953168
+descriptor,large_ge1000,32,pooled over the same blocks,median_dist,415,0.948935,0.945234,-0.003701,0.971144
+descriptor,large_ge1000,32,pooled over the same blocks,p90_dist,415,1.386222,1.381308,-0.004915,0.979477
+descriptor,large_ge1000,32,pooled over the same blocks,max_frac,415,0.299263,0.296189,-0.003074,0.835645
+descriptor,small_lt1000,64,pooled over the same blocks,entropy,52,2.054749,2.249038,0.194289,0.71074
+descriptor,small_lt1000,64,pooled over the same blocks,median_dist,52,0.536169,0.899706,0.363537,-0.033646
+descriptor,small_lt1000,64,pooled over the same blocks,p90_dist,52,1.157202,1.257882,0.10068,0.968692
+descriptor,small_lt1000,64,pooled over the same blocks,max_frac,52,0.378282,0.282694,-0.095587,0.376499
+descriptor,large_ge1000,64,pooled over the same blocks,entropy,415,2.487436,2.497036,0.009601,0.973033
+descriptor,large_ge1000,64,pooled over the same blocks,median_dist,415,0.857345,0.855547,-0.001798,0.985306
+descriptor,large_ge1000,64,pooled over the same blocks,p90_dist,415,1.25173,1.248876,-0.002855,0.98831
+descriptor,large_ge1000,64,pooled over the same blocks,max_frac,415,0.235148,0.23371,-0.001438,0.867638
+test_accuracy,small_lt1000,0,control,accuracy_on_test_patients,52,0.454852,0.454852,0.0,
+test_accuracy,large_ge1000,0,control,accuracy_on_test_patients,415,0.403609,0.403609,0.0,
+test_accuracy,small_lt1000,16,bosw_only_K16,accuracy_on_test_patients,52,0.378923,0.411615,0.032692,
+test_accuracy,large_ge1000,16,bosw_only_K16,accuracy_on_test_patients,415,0.409733,0.42116,0.011427,
+test_accuracy,small_lt1000,32,bosw_only_K32,accuracy_on_test_patients,52,0.410635,0.400641,-0.009995,
+test_accuracy,large_ge1000,32,bosw_only_K32,accuracy_on_test_patients,415,0.435607,0.418412,-0.017194,
+test_accuracy,small_lt1000,64,bosw_only_K64,accuracy_on_test_patients,52,0.437207,0.433297,-0.003911,
+test_accuracy,large_ge1000,64,bosw_only_K64,accuracy_on_test_patients,415,0.434732,0.443522,0.00879,
+test_accuracy,small_lt1000,16,h2_bosw_K16,accuracy_on_test_patients,52,0.412393,0.407928,-0.004465,
+test_accuracy,large_ge1000,16,h2_bosw_K16,accuracy_on_test_patients,415,0.417416,0.411882,-0.005534,
+test_accuracy,small_lt1000,32,h2_bosw_K32,accuracy_on_test_patients,52,0.406493,0.413885,0.007392,
+test_accuracy,large_ge1000,32,h2_bosw_K32,accuracy_on_test_patients,415,0.417997,0.416042,-0.001954,
+test_accuracy,small_lt1000,64,h2_bosw_K64,accuracy_on_test_patients,52,0.433556,0.441065,0.007509,
+test_accuracy,large_ge1000,64,h2_bosw_K64,accuracy_on_test_patients,415,0.417981,0.423766,0.005785,

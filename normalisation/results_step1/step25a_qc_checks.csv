@@ -1,0 +1,25 @@
+metric,value,note
+n_patients,467,load_all order
+n_roi2_written,467,mask_valid + mask_lesion + meta (roi NOT duplicated)
+n_wl_order_bad,0,"n_channels==151, wl 450..750 step 2"
+n_nan,0,float16 cache of uint8 sources
+n_inf,0,
+n_values_outside_0_255,0,normalisation /255 fixed -> raw range must be 0..255
+roi_value_min,0.0,real uint8 range
+roi_value_max,255.0,
+n_mask_geometry_bad,0,valid rect area != new_w*new_h
+n_lesion_px_outside_valid,0,lesion must be inside the pre-padding frame area
+max_abs_dev_meanfull_vs_valid,7.62939453125e-06,padding==0 => mean_full == mean_valid*valid_frac (consistency of the two statistics)
+n_padding,455,valid rect != full 64x64 in at least one direction (pad_left/pad_top>0 OR new_w/new_h<64)
+n_padding_offset,435,pad_left>0 OR pad_top>0 -- THIS is the 435 reported by step25a/the task; delta=0
+n_padding_edge_strip_only,20,valid rect shorter than 64 but pad_left==pad_top==0 (1..N px zero strip on the far edge) -- the reason the true count is 455 while the report says 435
+n_upscale,60,task/step25a report said 60; delta=0
+n_ncc_lt_0.5,18,report 18; patient_audit read-only
+n_sat_frac_gt_0.05,15,report 15
+normalisation,/255,FIXED for the pilot; inter-patient (train-fit) statistics are NOT applied in 25b pilot
+excluded_postfacto,0,no QC exclusions added (structural flags fixed in 25a)
+n_problems,0,
+two_mask_patient_385729,385729_1_574.00_nm.png,first_of_sorted=1; ==step6a_pixels=1; ==extract_report=1; audit_area=2651.0 matches_file1=1 file2=0
+two_mask_patient_451583,451583_1_502.00_nm.png,first_of_sorted=1; ==step6a_pixels=1; ==extract_report=1; audit_area=1428.0 matches_file1=1 file2=0
+two_mask_patient_672113,672113_1_580.00_nm_mask_unet.png,first_of_sorted=1; ==step6a_pixels=1; ==extract_report=1; audit_area=15990.0 matches_file1=1 file2=0
+two_mask_patient_750854,750854_1_600.00_nm_mask_otsu.png,first_of_sorted=1; ==step6a_pixels=1; ==extract_report=1; audit_area=68230.0 matches_file1=1 file2=0

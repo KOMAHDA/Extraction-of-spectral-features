@@ -1,0 +1,5 @@
+perm,seed,bacc,kind,empirical_p,n_folds_missing_class,n_perm_ge_obs,protocol
+0,-1,0.174738,obs,0.25,,0.0,"new: global label shuffle seed=42+i, then stratified re-split ON permuted labels, full repeat(s) of 5 folds, pooled OOF, fixed 8 classes"
+1,43,0.113287,perm,,0.0,,"new: global label shuffle seed=42+i, then stratified re-split ON permuted labels, full repeat(s) of 5 folds, pooled OOF, fixed 8 classes"
+2,44,0.13932,perm,,0.0,,"new: global label shuffle seed=42+i, then stratified re-split ON permuted labels, full repeat(s) of 5 folds, pooled OOF, fixed 8 classes"
+3,45,0.133751,perm,,0.0,,"new: global label shuffle seed=42+i, then stratified re-split ON permuted labels, full repeat(s) of 5 folds, pooled OOF, fixed 8 classes"

@@ -1,0 +1,4 @@
+K,inner_bacc_mean,inner_bacc_std,n_chosen,selected
+16,0.320977,0.019485,11,False
+32,0.324953,0.022682,20,False
+64,0.326262,0.01805,19,True

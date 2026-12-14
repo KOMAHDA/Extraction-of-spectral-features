@@ -1,0 +1,120 @@
+{
+ "experiment_id": "step25b",
+ "date": "14.12.2026",
+ "task": "pilot multi-channel 2D-CNN, screening blocks 0-14",
+ "architecture": {
+  "layers": [
+   "Conv2d 1x1 C->16",
+   "Conv2d 3x3 16->32 + GroupNorm(8) + GELU + MaxPool2d(2)",
+   "Conv2d 3x3 32->64 + GroupNorm(8) + GELU + MaxPool2d(2)",
+   "AdaptiveAvgPool2d(1) -> Flatten(64)",
+   "Linear 64->64 + GELU + Dropout(0.3) -> Linear 64->8"
+  ],
+  "n_groups": 8,
+  "dropout": 0.3,
+  "n_params": {
+   "3": 28072,
+   "31": 28520,
+   "151": 30440
+  }
+ },
+ "input": {
+  "shape": "B x C x 64 x 64",
+  "C_list": [
+   3,
+   31,
+   151
+  ],
+  "channels_3_nm": [
+   700,
+   550,
+   470
+  ],
+  "channels_3_idx": [
+   125,
+   50,
+   10
+  ],
+  "channels_31_rule": "450 + 10*i, i=0..30 (every 5th channel)",
+  "channels_31_idx": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95,
+   100,
+   105,
+   110,
+   115,
+   120,
+   125,
+   130,
+   135,
+   140,
+   145,
+   150
+  ],
+  "channels_151": "all 151 (450..750 step 2)",
+  "normalisation": "/255 -> float32 on the fly from float16 cache (FIXED); inter-patient train-fit statistics are NOT applied in this pilot (25a QC stats are available for that)",
+  "input_mode": {
+   "roi": "X = roi/255 (main branch; padding stays 0, documented in 25a QC, it is NOT treated as a physical zero in the statistics)",
+   "masked": "X = roi * mask_lesion / 255 (background -> 0; control)",
+   "bg": "X = roi * (1 - mask_lesion) * mask_valid / 255 (lesion AND padding -> 0; control)",
+   "mask_only": "X = mask_lesion[None] as {0,1} float, C=1, no /255 (binary input; control)"
+  }
+ },
+ "training": {
+  "optimizer": "AdamW",
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "batch": 8,
+  "effective_batch": "= batch (no gradient accumulation)",
+  "amp": true,
+  "max_epochs": 50,
+  "patience": 10,
+  "selection": "inner-val balanced accuracy",
+  "ce_weights": "1/sqrt(n_c) computed on INNER TRAIN only, normalised to mean 1",
+  "inner_val": "StratifiedShuffleSplit test_size=0.15, random_state=SEED+split (as step9)",
+  "augmentation": "one spatial transform per sample (rot90 k in 0..3 + optional horizontal flip, uniform) applied to ALL channels and masks; no intensity / spectral / phase augmentation (phase = 25i)",
+  "seed": 42
+ },
+ "protocol": {
+  "blocks_screening": "0-14 (3 repeats of 5)",
+  "seeds": 1,
+  "repeats_screening": 3,
+  "oof": "p_BCC..p_SK after softmax; one prediction per patient per repeat = mean of probabilities over the repeat's test folds",
+  "control": "RF+H2 recomputed on the same 15 blocks (step25b_rf_control.csv, verified against step15a_folds)",
+  "family": "(3 CNN configs + RF+H2) x 3 metrics, Holm; SCREENING IS EXPLORATORY - strong conclusions only for finalists on 50 blocks",
+  "selection_rule": "never select by a single high fold"
+ },
+ "resume": {
+  "folds": "step25b_folds.csv (skip already-done (C,split))",
+  "probas": "step25b_cache/proba_C<C>.npz"
+ },
+ "run_args": {
+  "configs": [
+   151,
+   31,
+   3
+  ],
+  "blocks": "0:15",
+  "epochs": 50,
+  "batch": 8,
+  "input_mode": "roi"
+ }
+}

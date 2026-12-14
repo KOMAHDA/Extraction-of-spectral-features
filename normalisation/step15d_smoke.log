@@ -1,0 +1,46 @@
+﻿╬с∙шї ярЎшхэЄют тю тёхї Їрщырї: 467
+Med+ABCD: яЁшчэръют 157
+dMed+ABCD: яЁшчэръют 157
+Std+ABCD: яЁшчэръют 157
+[ctx] n_train=373.6 n_test=93.4
+    pixel matrices 100/467 (15s)
+    pixel matrices 200/467 (30s)
+    pixel matrices 300/467 (45s)
+    pixel matrices 400/467 (60s)
+  built 7 matrices in 74s
+[crosscheck 15g] ero1_rule15g vs pixmatrix_ero1.npy: max|diff|=0.000e+00
+[crosscheck 15g] ero3_rule15g vs pixmatrix_ero3.npy: max|diff|=0.000e+00
+[crosscheck 15g] sub_0 vs pixmatrix_sub0.npy: max|diff|=0.000e+00
+[crosscheck 15g] sub_1 vs pixmatrix_sub1.npy: max|diff|=0.000e+00
+[crosscheck 15g] sub_2 vs pixmatrix_sub2.npy: max|diff|=0.000e+00
+=== (a) reproduce step15g: SNV+ABCD 0.2993 -> 0.3071 -> 0.3243 ===
+[repro] repro__base_full_median/RF: bacc=0.2967+-0.0397 diag15=0.2967 ref=0.2993 diff=-0.0026 (15g kernel verbatim (EDT, keep dist>r, fallback<50))
+[repro] repro__ero1px/RF: bacc=0.3201+-0.0453 diag15=0.3201 ref=0.3071 diff=+0.0130 (15g kernel verbatim (EDT, keep dist>r, fallback<50))
+[repro] repro__ero3px/RF: bacc=0.3308+-0.0342 diag15=0.3308 ref=0.3243 diff=+0.0065 (15g kernel verbatim (EDT, keep dist>r, fallback<50))
+=== (b) control grid: {SNV+ABCD,H2} x {0,1,3 px} x RF ===
+[grid] SNVABCD_r0/RF: bacc=0.2967+-0.0397 diag15=0.2967 ref=0.2993 diff=-0.0026 (plan rule: fallback if kept<200px)
+[grid] SNVABCD_r1/RF: bacc=0.3244+-0.0232 diag15=0.3244 (plan rule: fallback if kept<200px)
+[grid] SNVABCD_r3/RF: bacc=0.3251+-0.0511 diag15=0.3251 (plan rule: fallback if kept<200px)
+[grid] H2_r0/RF: bacc=0.3716+-0.0637 diag15=0.3716 ref=0.3343 diff=+0.0373 (plan rule: fallback if kept<200px)
+[grid] H2_r1/RF: bacc=0.3711+-0.0522 diag15=0.3711 (plan rule: fallback if kept<200px)
+[grid] H2_r3/RF: bacc=0.3708+-0.0621 diag15=0.3708 (plan rule: fallback if kept<200px)
+[grid_desc] SNVABCD_r0/SVM: bacc=0.2886+-0.0464 diag15=0.2886 (descriptive only, not in the test family)
+[grid_desc] SNVABCD_r1/SVM: bacc=0.2992+-0.0464 diag15=0.2992 (descriptive only, not in the test family)
+[grid_desc] SNVABCD_r3/SVM: bacc=0.3085+-0.0371 diag15=0.3085 (descriptive only, not in the test family)
+[grid_desc] H2_r0/SVM: bacc=0.3418+-0.0241 diag15=0.3418 (descriptive only, not in the test family)
+[grid_desc] H2_r1/SVM: bacc=0.3437+-0.0159 diag15=0.3437 (descriptive only, not in the test family)
+[grid_desc] H2_r3/SVM: bacc=0.3398+-0.0239 diag15=0.3398 (descriptive only, not in the test family)
+[grid_desc] SNVABCD_r0/XGB: bacc=0.2974+-0.0215 diag15=0.2974 (descriptive only, not in the test family)
+[grid_desc] SNVABCD_r1/XGB: bacc=0.3108+-0.0272 diag15=0.3108 (descriptive only, not in the test family)
+[grid_desc] SNVABCD_r3/XGB: bacc=0.3132+-0.0208 diag15=0.3132 (descriptive only, not in the test family)
+[grid_desc] H2_r0/XGB: bacc=0.3467+-0.0188 diag15=0.3467 (descriptive only, not in the test family)
+[grid_desc] H2_r1/XGB: bacc=0.3384+-0.0334 diag15=0.3384 (descriptive only, not in the test family)
+[grid_desc] H2_r3/XGB: bacc=0.3282+-0.0328 diag15=0.3282 (descriptive only, not in the test family)
+=== (d) H2 with 200 real pixels x 3 seeds (quantile control) ===
+[quantile] H2_sub200_seed0/RF: bacc=0.3583+-0.0719 diag15=0.3583 (200 real pixels subsample, quantile-estimation control)
+[quantile] H2_sub200_seed1/RF: bacc=0.3401+-0.0808 diag15=0.3401 (200 real pixels subsample, quantile-estimation control)
+[quantile] H2_sub200_seed2/RF: bacc=0.3567+-0.0593 diag15=0.3567 (200 real pixels subsample, quantile-estimation control)
+=== (c) erosion QC ===
+[qc] r=1px: fallback(<200)=2 empty=0 small_orig(<200)=0 median area_ratio=0.9388 min=0.1464
+[qc] r=3px: fallback(<200)=7 empty=0 small_orig(<200)=0 median area_ratio=0.8213 min=0.0846
+[done] parts=['a', 'b', 'c', 'd', 'e'] smoke=3 total 289s

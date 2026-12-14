@@ -5,3 +5,7 @@ normalisation/_probe.log
 normalisation/_step15c_tail_probe.py
 
 normalisation/results_step1/step20_cache/pixel_pool*.npz
+
+normalisation/results_step1/step25a_precrop/
+normalisation/results_step1/step20b_fix_cache/
+normalisation/results_step1/*_cache_smoke/

@@ -1,0 +1,6 @@
+family,family_size,config,metric,n_blocks,ntr_mean,nte_mean,new,base,delta,t,p,p_holm,ci_method,note
+screening_descriptive_blocks0-14,0,ovr_rf,bacc,2,373.0,94.0,0.3420863858,0.382611955,-0.0405255692,,,,corrected_nadeau_benjio,DESCRIPTIVE only (plan): screening is not a test; promising = delta bacc >= +0.005 vs flat RF
+screening_descriptive_blocks0-14,0,ovr_svm,bacc,2,373.0,94.0,0.316257721,0.382611955,-0.066354234,,,,corrected_nadeau_benjio,DESCRIPTIVE only (plan): screening is not a test; promising = delta bacc >= +0.005 vs flat RF
+screening_descriptive_blocks0-14,0,ovo_rf,bacc,2,373.0,94.0,0.3640320872,0.382611955,-0.0185798678,,,,corrected_nadeau_benjio,DESCRIPTIVE only (plan): screening is not a test; promising = delta bacc >= +0.005 vs flat RF
+screening_descriptive_blocks0-14,0,ovo_svm,bacc,2,373.0,94.0,0.3266326402,0.382611955,-0.0559793148,,,,corrected_nadeau_benjio,DESCRIPTIVE only (plan): screening is not a test; promising = delta bacc >= +0.005 vs flat RF
+screening_descriptive_blocks0-14,0,hierarchy,bacc,2,373.0,94.0,0.3150254974,0.382611955,-0.0675864577,,,,corrected_nadeau_benjio,DESCRIPTIVE only (plan): screening is not a test; promising = delta bacc >= +0.005 vs flat RF

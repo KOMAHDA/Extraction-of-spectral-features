@@ -1,0 +1,23 @@
+section,metric,value,source
+multi_mask,patients_with_several_masks,4,patient_audit.csv (read-only)
+multi_mask,patient_385729,n_masks=2;class=SK;mask_area=2651,patient_audit.csv
+multi_mask,patient_451583,n_masks=2;class=BCC;mask_area=1428,patient_audit.csv
+multi_mask,patient_672113,n_masks=2;class=HE;mask_area=15990,patient_audit.csv
+multi_mask,patient_750854,n_masks=2;class=MM;mask_area=68230,patient_audit.csv
+multi_mask,mask_file_rule,pixels/<pid>.npz keeps ONE mask_file: first by alphabet (step6a_extract_pixels.py),step6a_extract_pixels.py
+hole_filling,patients_with_filled_holes,29,"pixels/extract_report.csv (step6a, read-only)"
+hole_filling,total_pixels_added,159482,pixels/extract_report.csv
+hole_filling,max_frac_added,4.1994,pixels/extract_report.csv
+hole_filling,patients_frac_added_gt_1pct,21,pixels/extract_report.csv
+hole_filling,top10_frac_added,688673=4.199;512961=0.704;688020=0.588;677957=0.327;645788=0.327;348940=0.238;236640=0.162;340030=0.150;686653=0.120;340682=0.115,pixels/extract_report.csv
+hole_filling,filling_method,binary_fill_holes on the >127 mask before pixel extraction (step6a),step6a_extract_pixels.py
+cohort,initial_patients_plan_602,602,COPIED from step15g_composition.csv: plan step 15/16 (602 files before QC); not re-derivable here
+cohort,patient_folders_after_qc_480,480,COPIED from step15g_composition.csv: raw dataset class folders (read-only count)
+cohort,in_sample_467,467,COPIED from step15g_composition.csv: patient_audit.csv / load_all
+cohort,candidates_for_return_13,13,"COPIED from step15g_composition.csv: step15b_candidates.csv (checked, not returned)"
+cohort,candidates_summary_row,total=480;in_sample=467;candidates=13,COPIED from step15g_composition.csv: step15b_candidates.csv
+cohort,excluded_rejected_final,675495,"COPIED from step15g_composition.csv: skin_spectra_v2.csv status=rejected_final (NE, scalp)"
+masks,patients_with_2_masks,4,COPIED from step15g_composition.csv: patient_audit.csv
+masks,mask_area_min_median_max,241/4245/297912,COPIED from step15g_composition.csv: patient_audit.csv
+transition,602_480_467_note,"602 = files before QC (plan, not re-derivable); 480 = raw class folders after QC; 467 = in-sample; 13 candidates checked and NOT returned",step15g_composition.csv (read-only)
+brightness,dedicated_column,none in patient_audit (step15g group G4 = EMPTY); ring_bright and cov live in the G3 skin-QC group; area is covered by mask_area (median split above),patient_audit.csv

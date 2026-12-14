@@ -1,0 +1,5 @@
+patient_id,n_masks,files_sorted,chosen_mask,chosen_is_first_sorted,step6a_pixels_mask,chosen_equals_step6a,extract_report_mask,chosen_equals_extract_report,audit_mask_area,area_gt0_file1,area_gt0_file2,area_gt127_file1,area_gt127_file2,audit_matches_file1,audit_matches_file2,audit_area_threshold,claim_first_of_sorted_confirmed
+385729,2,385729_1_574.00_nm.png | 385729_1_612.00_nm_mask_unet.png,385729_1_574.00_nm.png,1,385729_1_574.00_nm.png,1,385729_1_574.00_nm.png,1,2651.0,2787,1564,2651,1564,1,0,gt127,1
+451583,2,451583_1_502.00_nm.png | 451583_1_612.00_nm_mask_otsu.png,451583_1_502.00_nm.png,1,451583_1_502.00_nm.png,1,451583_1_502.00_nm.png,1,1428.0,1514,2781,1428,2781,1,0,gt127,1
+672113,2,672113_1_580.00_nm_mask_unet.png | 672113_1_600.00_nm.png,672113_1_580.00_nm_mask_unet.png,1,672113_1_580.00_nm_mask_unet.png,1,672113_1_580.00_nm_mask_unet.png,1,15990.0,15990,16463,15990,15979,1,0,gt127,1
+750854,2,750854_1_600.00_nm_mask_otsu.png | 750854_1_616.00_nm.png,750854_1_600.00_nm_mask_otsu.png,1,750854_1_600.00_nm_mask_otsu.png,1,750854_1_600.00_nm_mask_otsu.png,1,68230.0,68230,63270,68230,62613,1,0,gt127,1

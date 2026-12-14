@@ -1,0 +1,8 @@
+kind,variant,acc_mean,acc_std,bacc_mean,bacc_std,f1_mean,f1_std,pooled_bacc,pooled_acc,pooled_f1,delta_vs_H2,t_stat,p_value,ref_value,diff_vs_ref,note
+mean,skin_snv,0.253912,0.035644,0.173751,0.032956,0.166458,0.030257,0.172868,0.253863,0.168808,,,,,,"mean over 50 blocks, 466 cohort"
+std,skin_snv,0.035644,,0.032956,,0.030257,,,,,,,,,,sd over 50 blocks
+verify,skin_snv,,,,,,,,,,,,,0.173751,-0.0,vs step15g_skin_only.csv / step18
+mean,H2_control,0.407079,0.044039,0.331862,0.036267,0.31566,0.033788,0.331928,0.407082,0.318173,,,,,,"mean over 50 blocks, 466 cohort"
+std,H2_control,0.044039,,0.036267,,0.033788,,,,,,,,,,sd over 50 blocks
+verify,H2_control,,,,,,,,,,,,,0.331862,0.0,vs step15g_skin_only.csv / step18
+test,skin_vs_H2_corrected_t,,,,,,,,,,-0.158111,-5.972127,0.0,-0.158111,-0.0,"paired corrected t (Nadeau-Bengio), family=1, 466 patients, 50 blocks"

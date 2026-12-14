@@ -1,0 +1,25 @@
+{
+ "cache_version": "step20b_fix_binary_v1_no_padding",
+ "script": "step20b_fix_binary.py",
+ "pool_cache_version": "step20b_fix_v1_no_padding",
+ "zero_padding": false,
+ "k_list": [
+  16,
+  32,
+  64
+ ],
+ "feature_sets": [
+  "h2",
+  "bosw_only",
+  "h2_bosw"
+ ],
+ "models": [
+  "SVM",
+  "RF"
+ ],
+ "k_criterion": "inner 3-fold OOF AUC of SVM on h2_bosw, separately per task",
+ "main_family": "3 tasks x 2 vs h2 x 3 metrics = 18 (SVM)",
+ "seed": 42,
+ "splits": "0:50",
+ "tolerance_reproduction": 0.005
+}

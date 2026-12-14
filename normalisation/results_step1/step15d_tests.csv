@@ -1,0 +1,13 @@
+family,family_size,feature_set,radius,metric,model,n_blocks,delta_mean,t_stat,p_value,note,p_holm,significant_holm_05
+15d_erosion_grid,12,SNVABCD,1,acc,RF,50,0.006866,0.354777,0.724279,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,SNVABCD,1,bacc,RF,50,0.008139,0.51068,0.611868,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,SNVABCD,1,f1,RF,50,0.008386,0.511574,0.611247,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,SNVABCD,3,acc,RF,50,0.025074,1.18696,0.240966,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,SNVABCD,3,bacc,RF,50,0.025042,1.420586,0.16177,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,SNVABCD,3,f1,RF,50,0.02514,1.397923,0.168433,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,H2,1,acc,RF,50,0.007069,0.455518,0.650749,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,H2,1,bacc,RF,50,0.006952,0.598572,0.552216,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,H2,1,f1,RF,50,0.005779,0.460523,0.647178,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,H2,3,acc,RF,50,0.013736,0.774562,0.44232,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,H2,3,bacc,RF,50,0.013981,0.85495,0.39674,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False
+15d_erosion_grid,12,H2,3,f1,RF,50,0.012976,0.827191,0.412139,vs radius 0 on the same blocks; BoSW rows NOT included -- added after step20b-fix (full family then 24),1.0,False

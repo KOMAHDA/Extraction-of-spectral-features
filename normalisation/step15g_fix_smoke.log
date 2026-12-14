@@ -1,0 +1,37 @@
+﻿╬с∙шї ярЎшхэЄют тю тёхї Їрщырї: 467
+Med+ABCD: яЁшчэръют 157
+dMed+ABCD: яЁшчэръют 157
+Std+ABCD: яЁшчэръют 157
+[ctx] n_train=373.6 n_test=93.4
+=== PART a: new permutation null (global shuffle + re-split) ===
+[perm] observed (true labels, own splits, 1 repeat(s) = blocks 0-4): pooled bacc=0.1747, folds missing class=0
+[perm] empirical p = (1 + 0)/(1 + 3) = 0.2500
+[perm] null mean=0.1288 std=0.0137 q95=0.1388 max=0.1393 (old incomplete protocol: obs=0.1733, p=0.015)
+[perm] permutations with a fold missing a class: 0/3
+[perm] done: obs=0.1747 p=0.2500 (old protocol p=0.015)
+=== PART b: skin-only on the 466 cohort ===
+[check] cohort466: 50 blocks, blocks without all 8 classes: 0
+[skin] skin_snv bacc=0.1705 (ref 0.1738, diff=-0.003203)
+[skin] H2_control bacc=0.3730 (ref 0.3319, diff=+0.041175)
+[skin] delta vs H2=-0.2025 (ref -0.1581, diff=-0.044378) t=-4.039 p=0.056176
+=== PART c: QC groups (fixed in advance) ===
+[check] ncc_ge_0.8: 3 blocks, blocks without all 8 classes: 0
+[qc] ncc_ge_0.8/H2_RF_control: n=283 bacc=0.3443+-0.0158 classes=8 (1s)
+[qc] ncc_ge_0.8/tech_RF_12col: n=283 bacc=0.1367+-0.0346 classes=8 (2s)
+[check] ncc_lt_0.8: 3 blocks, blocks without all 8 classes: 1
+[qc] ncc_lt_0.8/H2_RF_control: n=183 bacc=0.3249+-0.0155 classes=8 (4s)
+[qc] ncc_lt_0.8/tech_RF_12col: n=183 bacc=0.1515+-0.0517 classes=8 (5s)
+[check] sat_roi64_gt_5pct: 3 blocks, blocks without all 8 classes: 3
+[qc] sat_roi64_gt_5pct/H2_RF_control: n=14 bacc=0.1667+-0.2887 classes=7 (6s)
+[qc] sat_roi64_gt_5pct/tech_RF_12col: n=14 bacc=0.4167+-0.1443 classes=7 (7s)
+[check] sat_roi64_le_5pct: 3 blocks, blocks without all 8 classes: 0
+[qc] sat_roi64_le_5pct/H2_RF_control: n=452 bacc=0.3635+-0.0147 classes=8 (8s)
+[qc] sat_roi64_le_5pct/tech_RF_12col: n=452 bacc=0.1656+-0.0340 classes=8 (9s)
+[check] area_lo_median: 3 blocks, blocks without all 8 classes: 2
+[qc] area_lo_median/H2_RF_control: n=233 bacc=0.2926+-0.1369 classes=8 (10s)
+[qc] area_lo_median/tech_RF_12col: n=233 bacc=0.1339+-0.0783 classes=8 (11s)
+[check] area_hi_median: 3 blocks, blocks without all 8 classes: 0
+[qc] area_hi_median/H2_RF_control: n=233 bacc=0.4086+-0.0490 classes=8 (13s)
+[qc] area_hi_median/tech_RF_12col: n=233 bacc=0.2140+-0.1076 classes=8 (14s)
+=== PART d: composition clarifications ===
+[done] parts=['a', 'b', 'c', 'd'] smoke=3 total 25s

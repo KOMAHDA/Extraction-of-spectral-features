@@ -1,0 +1,9 @@
+check,config,value,note
+shape,C3,"(2, 8)","input (2, 3, 64, 64) params=28072 OK"
+shape,C31,"(2, 8)","input (2, 31, 64, 64) params=28520 OK"
+shape,C151,"(2, 8)","input (2, 151, 64, 64) params=30440 OK"
+grad_sum,C151,230.582,"14 tensors with grad, loss=2.0463 OK"
+overfit_loss,C151,2.0841 1.9138 1.8443 1.7958 1.7454,"ep1 2.0841 -> ep5 1.7454 OK (lr=1e-3, n=24, 5 epochs)"
+vram_train_mb,C151,62.8,"max_memory_allocated, batch=8, C=151, AMP on"
+timing,C151,2.46 s/epoch,"5 epochs on full block-0 train; ETA ~123 s/fold, ~30.8 min/config(15 folds), ~92.4 min for 3 configs (upper bound, early stopping helps)"
+smoke_fold_metrics,C151,acc=0.277 bacc=0.134 f1=0.082,"block 0, 5 epochs, vram 83 MB"

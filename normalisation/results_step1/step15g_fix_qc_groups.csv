@@ -1,0 +1,13 @@
+group_type,group,model,n_patients,n_classes,blocks_missing_class,n_BCC,n_DF,n_HE,n_MM,n_NE,n_PP,n_SCC,n_SK,acc_mean,acc_std,bacc_mean,bacc_std,f1_mean,f1_std,note
+ncc,ncc_ge_0.8,H2_RF_control,283,8,17,30,9,24,37,91,35,4,53,0.398068,0.055506,0.351426,0.05937,0.324962,0.051365,"descriptive only: class compositions differ between groups, no causality claimed"
+ncc,ncc_ge_0.8,tech_RF_12col,283,8,17,30,9,24,37,91,35,4,53,0.196117,0.042379,0.16548,0.045699,0.144612,0.038176,"descriptive only: class compositions differ between groups, no causality claimed"
+ncc,ncc_lt_0.8,H2_RF_control,183,8,18,57,11,10,12,38,17,5,33,0.363095,0.073056,0.261618,0.067739,0.233791,0.061842,"descriptive only: class compositions differ between groups, no causality claimed"
+ncc,ncc_lt_0.8,tech_RF_12col,183,8,18,57,11,10,12,38,17,5,33,0.179428,0.05712,0.149203,0.066412,0.125615,0.044363,"descriptive only: class compositions differ between groups, no causality claimed"
+saturation,sat_roi64_gt_5pct,H2_RF_control,14,7,50,1,1,1,1,4,3,0,3,0.167708,0.213199,0.172569,0.22075,0.111872,0.173094,"descriptive only: class compositions differ between groups, no causality claimed"
+saturation,sat_roi64_gt_5pct,tech_RF_12col,14,7,50,1,1,1,1,4,3,0,3,0.357292,0.302548,0.356655,0.297396,0.265873,0.287403,"descriptive only: class compositions differ between groups, no causality claimed"
+saturation,sat_roi64_le_5pct,H2_RF_control,452,8,0,86,19,33,48,125,49,9,83,0.406209,0.041762,0.334214,0.034541,0.319175,0.033218,"descriptive only: class compositions differ between groups, no causality claimed"
+saturation,sat_roi64_le_5pct,tech_RF_12col,452,8,0,86,19,33,48,125,49,9,83,0.222148,0.038094,0.17977,0.041032,0.168516,0.034898,"descriptive only: class compositions differ between groups, no causality claimed"
+mask_area,area_lo_median,H2_RF_control,233,8,33,46,11,16,10,63,35,2,50,0.407098,0.064968,0.305407,0.071695,0.284441,0.065129,"descriptive only: class compositions differ between groups, no causality claimed"
+mask_area,area_lo_median,tech_RF_12col,233,8,33,46,11,16,10,63,35,2,50,0.182823,0.04463,0.135754,0.04501,0.126733,0.035464,"descriptive only: class compositions differ between groups, no causality claimed"
+mask_area,area_hi_median,H2_RF_control,233,8,5,41,9,18,39,66,17,7,36,0.416667,0.067089,0.351691,0.049338,0.320428,0.04827,"descriptive only: class compositions differ between groups, no causality claimed"
+mask_area,area_hi_median,tech_RF_12col,233,8,5,41,9,18,39,66,17,7,36,0.23583,0.047938,0.215393,0.062419,0.186836,0.044477,"descriptive only: class compositions differ between groups, no causality claimed"
