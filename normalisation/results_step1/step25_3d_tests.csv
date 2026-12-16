@@ -1,0 +1,7 @@
+pair,metric,a_mean,b_mean,delta,t,p,n_folds,family,p_holm,note
+3D vs RF+H2,acc,0.36254,0.41026,-0.04772,-1.70045,0.11114,15,HOLM_FAMILY_3,0.11114,"HOLM family = 3 (3D vs RF+H2 x acc/bacc/f1); SCREENING = exploratory, strong conclusions only for finalists on 50 blocks"
+3D vs RF+H2,bacc,0.19482,0.33241,-0.13759,-5.18061,0.00014,15,HOLM_FAMILY_3,0.00028,"HOLM family = 3 (3D vs RF+H2 x acc/bacc/f1); SCREENING = exploratory, strong conclusions only for finalists on 50 blocks"
+3D vs RF+H2,f1,0.13256,0.31573,-0.18317,-8.09272,0.0,15,HOLM_FAMILY_3,0.0,"HOLM family = 3 (3D vs RF+H2 x acc/bacc/f1); SCREENING = exploratory, strong conclusions only for finalists on 50 blocks"
+3D vs 2D-CNN C151,acc,0.36254,0.35612,0.00642,0.28894,0.77686,15,DESCRIPTIVE_not_in_family,,"DESCRIPTIVE only: 3D vs 2D-CNN is NOT in the Holm family (task); p is raw, no claim of significance"
+3D vs 2D-CNN C151,bacc,0.19482,0.19213,0.00269,0.16744,0.86942,15,DESCRIPTIVE_not_in_family,,"DESCRIPTIVE only: 3D vs 2D-CNN is NOT in the Holm family (task); p is raw, no claim of significance"
+3D vs 2D-CNN C151,f1,0.13256,0.13379,-0.00122,-0.06231,0.9512,15,DESCRIPTIVE_not_in_family,,"DESCRIPTIVE only: 3D vs 2D-CNN is NOT in the Holm family (task); p is raw, no claim of significance"

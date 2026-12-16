@@ -386,3 +386,82 @@
 | Лог заполнения дыр (step6a) | Из `pixels/extract_report.csv`: 29 пациентов с n_added > 0 -- СОВПАДАЕТ с плановой пометкой «29 заполненных масок», ранее не воспроизводимой из patient_audit (шаг 15г это отмечал); всего добавлено 159 482 px; максимум frac_added = 4,199 (пациент 688673), 21 пациент с frac_added > 1%. Метод: binary_fill_holes над маской >127 до извлечения пикселей. |
 | Переход 602->480->467 | Ключевые строки скопированы (только чтение) из `step15g_composition.csv`: 602 (план, до QC), 480 (папки raw-датасета), 467 (в выборке), 13 кандидатов на возврат (проверены, не возвращены), исключён 675495 (rejected_final), mask_area min/med/max = 241/4245/297912. Яркость: выделенной колонки в patient_audit НЕТ (G4 пуст; ring_bright и cov в группе G3), площадь покрыта mask_area (разбиение по медиане выше). |
 | Выходы | `normalisation/step15g_fix.py`; `results_step1/step15g_fix_permutation.csv` (200 строк = obs + 199, с колонкой protocol), `step15g_fix_skin_summary.csv`, `step15g_fix_qc_groups.csv` (12 строк), `step15g_fix_qc_composition.csv` (22 строки); кэш `results_step1/step15g_fix_partial/`; логи `step15g_fix_smoke.log`, `step15g_fix_run.log`. Существующие файлы не изменялись. |
+
+---
+
+### 16.12.2026 - Шаг 19б (binary): SAM raw/SNV и индивидуальная PCA в MM/rest и MM/NE
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `step19b` |
+| Дата | 16.12.2026 |
+| Воспроизведение эталонов | SVM+H2 до основного прогона: MM_vs_rest AUC 0.7837 (ref 0.7837) AP 0.3448 (ref 0.3449); MM_vs_NE AUC 0.8195 (ref 0.8195) AP 0.6458 (ref 0.6458); допуск +/−0.005 -> ПРОЙДЕН. |
+| Данные | 467 пациентов (MM/rest) и 179 (MM/NE), 50 блоков splits.json (seed=42) с ремапом подмножеств; состав классов в каждом блоке проверялся (NA+count при отсутствии класса); признаки: H2 (250, контроль), H2+B_raw (SAM raw, 253), H2+B_snv (SAM snv, 253), H2+D (индивидуальная PCA, 17 -> 267) из `step19_features.npz`; scaler только на train. |
+| Метрики | ориентированная ROC AUC (положительный класс MM, без переворота), AP=average_precision (явно, не трапецеидальная PR-AUC), sens90 с порогом из внутренних 3-fold OOF (квантиль 0,90 по негативам train) и фактической spec; bacc/sens95 - описательно. |
+| Результат | MM_vs_rest/h2/SVM: AUC 0.7837 (d+0.0000) AP 0.3448 (d+0.0000) sens90 0.3802 (d+0.0000); MM_vs_rest/h2/RF: AUC 0.7777 (d+0.0000) AP 0.3227 (d+0.0000) sens90 0.3951 (d+0.0000); MM_vs_rest/h2_braw/SVM: AUC 0.7828 (d-0.0009) AP 0.3500 (d+0.0052) sens90 0.3740 (d-0.0062); MM_vs_rest/h2_braw/RF: AUC 0.7750 (d-0.0027) AP 0.3337 (d+0.0109) sens90 0.4198 (d+0.0247); MM_vs_rest/h2_bsnv/SVM: AUC 0.7822 (d-0.0016) AP 0.3485 (d+0.0037) sens90 0.3716 (d-0.0087); MM_vs_rest/h2_bsnv/RF: AUC 0.7743 (d-0.0034) AP 0.3253 (d+0.0026) sens90 0.4013 (d+0.0062); MM_vs_rest/h2_d/SVM: AUC 0.7847 (d+0.0010) AP 0.3549 (d+0.0101) sens90 0.3853 (d+0.0051); MM_vs_rest/h2_d/RF: AUC 0.7777 (d-0.0001) AP 0.3317 (d+0.0089) sens90 0.4082 (d+0.0131); MM_vs_NE/h2/SVM: AUC 0.8195 (d+0.0000) AP 0.6458 (d+0.0000) sens90 0.4409 (d+0.0000); MM_vs_NE/h2/RF: AUC 0.7727 (d+0.0000) AP 0.5363 (d+0.0000) sens90 0.2431 (d+0.0000); MM_vs_NE/h2_braw/SVM: AUC 0.8252 (d+0.0057) AP 0.6626 (d+0.0167) sens90 0.4573 (d+0.0164); MM_vs_NE/h2_braw/RF: AUC 0.7892 (d+0.0164) AP 0.5844 (d+0.0481) sens90 0.3047 (d+0.0616); MM_vs_NE/h2_bsnv/SVM: AUC 0.8232 (d+0.0037) AP 0.6562 (d+0.0104) sens90 0.4411 (d+0.0002); MM_vs_NE/h2_bsnv/RF: AUC 0.7811 (d+0.0083) AP 0.5615 (d+0.0251) sens90 0.2553 (d+0.0122); MM_vs_NE/h2_d/SVM: AUC 0.8200 (d+0.0005) AP 0.6566 (d+0.0107) sens90 0.4444 (d+0.0036); MM_vs_NE/h2_d/RF: AUC 0.7834 (d+0.0107) AP 0.5876 (d+0.0512) sens90 0.3409 (d+0.0978). |
+| Семейство 36 | 2 задачи × 3 сравнения с H2 (B_raw, B_snv, D) × 2 модели × 3 метрики (AUC, AP, sens90), один Holm family=`step19b_v36`: значимых 0/36 (p_holm<0.05): none. |
+| Правило ТЗ | «При отсутствии сигнала прекратить расширять ручные признаки» — если семейство 36 не даёт устойчивого выигрыша, линия ручных статистических признаков закрывается, дальнейшее расширение не производится. |
+| Артефакты | `normalisation/step19b_binary.py`; `results_step1/step19b_reproduction.csv`, `step19b_folds.csv` (800 строк), `step19b_summary.csv`, `step19b_tests.csv` (36), `step19b_oof.csv`; кэш `results_step1/step19b_binary_cache/`; лог `step19b_binary_run.log`. |
+
+---
+
+### 16.12.2026 - Шаг 25в: Компактная 3D-CNN (скрининг 15 блоков)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `step25_3d` |
+| дата | 16.12.2026 |
+| цель | Пилот компактной 3D-CNN на общем ROI-кэше 25а: вход B×1×151×64×64 (ось длины волны = глубина входа), честное сравнение с RF+H2 и 2D-CNN C=151 на тех же 15 блоках (0-14, 3 повтора, 1 seed). Скрининг ПОИСКОВЫЙ. |
+| smoke | shape=(3, 8); grad_sum=221.171; overfit_loss=2.0657 1.9404 1.8970 1.8109 1.7817; vram_train_mb=388.4; timing=2.26 s/epoch; smoke_fold_metrics=acc=0.277 bacc=0.131 f1=0.080 | форма, градиенты != 0, overfit, VRAM, время эпохи. |
+| архитектура | Conv3d 1→8 (7,3,3) stride (2,1,1) + GroupNorm(8) + GELU + MaxPool(2,2,2); Conv3d 8→16 (5,3,3) + GN(8) + GELU + MaxPool(2,2,2); Conv3d 16→32 (3,3,3) + GN(8) + GELU; AdaptiveAvgPool3d(4,1,1) → 128 → Linear→64 + GELU + Dropout 0.3 → Linear→8. GroupNorm(8): 8 делится на 8/16/32, как в 25б (N_GROUPS=8). Параметры: 29032. |
+| вход/нормализация | B×1×151×64×64, roi/255 → float32 на лету из float16-кэша (ИДЕНТИЧНО 25б для сопоставимости); одна геометрическая аугментация на образец (rot90+flip) для всех каналов, без фазовой (это 25и). |
+| обучение | AdamW lr 3e-4 wd 0.01, batch 8 (effective=batch), AMP, ≤50 эпох, patience 10 по val bacc, CE веса 1/√n_c (только inner train), inner stratified val 15% (random_state=SEED+split), seed 42. Один конфиг (вариантов каналов у 3D по ТЗ нет). |
+| кэш/возобновляемость | пофолдовый дозапуск в step25_3d_folds.csv + step25_3d_cache/proba_3d.npz, чекпоинты step25_3d_cache/ckpt_split*.pt; повторный запуск пропускает готовые (split). |
+| результат (15 блоков, mean±std) | 3D-CNN: acc 0.3625±0.0323, bacc 0.1948±0.0217, f1 0.1326±0.0232; RF+H2: acc 0.4103±0.0577, bacc 0.3324±0.0508, f1 0.3157±0.0445; 2D-CNN C=151 (дескриптивно): acc 0.3561, bacc 0.1921, f1 0.1338. |
+| повторы (OOF, среднее по 3 повторам) | 3D-CNN (step25_3d): acc 0.3626 bacc 0.1949 f1 0.1349; RF+H2 (control): acc 0.4104 bacc 0.3325 f1 0.3183; 2D-CNN C=151 (step25b): acc 0.3562 bacc 0.1924 f1 0.1415. |
+| тесты (семейство Холма = 3) | acc: delta=-0.0477 p_holm=0.1111; bacc: delta=-0.1376 p_holm=0.00028; f1: delta=-0.1832 p_holm=0 | 3D vs 2D-CNN - ДЕСКРИПТИВНО (вне семейства): acc: delta=+0.0064 p_raw=0.7769; bacc: delta=+0.0027 p_raw=0.8694; f1: delta=-0.0012 p_raw=0.9512. |
+| вывод | Сравнение конкретных конфигураций на 15 блоках (скрининг ПОИСКОВЫЙ). Если 3D проигрывает - это результат сравнения конкретных конфигураций, а не опровержение всех 3D-сетей. Не отбирать по одиночному высокому fold; сильные выводы - только для финалистов на 50 блоках. |
+| ресурс | GPU RTX 3060 Ti 8GB; обучение 43 мин суммарно, VRAM max 388 МБ, 15/15 фолдов. |
+| сохранено | `step25_3d_config.json`, `step25_3d_folds.csv`, `step25_3d_summary.csv`, `step25_3d_oof.csv`, `step25_3d_learning_curves.csv/.png`, `step25_3d_tests.csv`, `step25_3d_smoke.csv`, `step25_3d_cache/`; лог `step25_3d_run.log` |
+
+
+---
+
+### 16.12.2026 - Шаг 15д (дополнение): BoSW на эродированных масках, семейство 24
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `step15d_bosw` |
+| Дата | 16.12.2026 |
+| Задача | Дополнить контрольную сетку 15д строками исправленного BoSW (ТЗ, раздел 5, таблица контрольной сетки): 4 набора признаков x радиусы {1,3} x 3 метрики = 24 парных теста. |
+| K | K=64 ЗАФИКСИРОВАН по inner-CV шага 20б-fix (`step20b_fix_k_inner_summary.csv`: K64 inner bacc 0.3263, выбран); перебора K здесь НЕТ. |
+| Пул пикселей | Пересобран из ЭРОДИРОВАННЫХ наборов (EDT маски, keep dist>r строго, fallback если осталось <200 px), те же правила 20б-fix: n=min(1000,N_used), БЕЗ padding, SNV std+1e-12, float32. Кэш `results_step1/step15d_bosw_cache/`. |
+| r=0 (контроль) | Переиспользован из step20b-fix БЕЗ пересчёта; сверка бит-в-бит: пул пересобран из `pixels/*.npz` == `pixel_pool_fix.npz` (X/counts/offsets идентичны), F64 сплита 0 == `fold00.npz`, RF сплита 0 == `res_*_K64_RF.csv`/OOF. |
+| Результат (50 блоков, RF, bacc) | SNVABCD r0=0.2990 r1=0.3071 r3=0.3240 (d3=+0.0250); H2 r0=0.3344 r1=0.3413 r3=0.3483 (d3=+0.0140); BoSW r0=0.3606 r1=0.3484 r3=0.3559 (d3=-0.0047); H2+BoSW r0=0.3534 r1=0.3461 r3=0.3481 (d3=-0.0054) |
+| Направление r3-r0 | {'SNVABCD': True, 'H2': True, 'BoSW': False, 'H2+BoSW': False} (H2 эталон +0.0140). |
+| Семейство 24 | Холм по 24 от СЫРЫХ p (без округления): значимых 0/24 (p_holm<0.05): none. |
+| Внутренний CV радиуса (блоки 0-14, RF) | BoSW {0: 4, 1: 5, 3: 6}; H2+BoSW {0: 3, 1: 4, 3: 8}; сравнение: H2 в 15д -- r=3 в 28/50, SNV+ABCD -- 33/50 («почти всегда r=3»). |
+| Fallback / доли | Счётчики fallback для BoSW-пулов: r0=0; r1=2; r3=7 (15д: r1=2, r3=7 -- совпадает, assert со `step15d_mask_qc.csv` по n_kept/n_used/fallback); assert sum(долей)=1 во всех 50x3 матрицах фолдов, NaN нет. |
+| Приёмка | 6 вариантов x 50 блоков; OOF 467 пациентов x 50 блоков; семейство 24 записано с полной точностью p; существующие `step15d_*`/`step20b_fix_*` файлы НЕ изменялись (только чтение). |
+| Ограничения | Повторная CV -- не независимая валидация; K не перебирался здесь; BoSW-строки и 15д-строки считаются на разных реализациях матриц (H2 float64 здесь vs float32 в 15д), сравнение направления -- описательное. |
+| Артефакты | `normalisation/step15d_bosw.py`; `results_step1/step15d_bosw_folds.csv`, `step15d_bosw_summary.csv`, `step15d_bosw_oof.csv`, `step15d_bosw_tests_full24.csv`, `step15d_bosw_k_inner_radius.csv`, `step15d_bosw_pool_qc.csv`; кэш `results_step1/step15d_bosw_cache/`; лог `step15d_bosw_run.log`. |
+
+---
+
+### 16.12.2026 - Шаг 25и: Фазовая субдискретизация гиперкубов (идея научного руководителя)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `step25i` |
+| дата | 16.12.2026 |
+| цель | Четыре подрешётки с разными пространственными фазами (X[:, dy::2, dx::2], dy,dx in {0,1}) ДО resize из precrop-кэша; тест устойчивости к дискретизации, НЕ увеличение числа независимых пациентов. |
+| правило фаз | X[:, dy::2, dx::2] on the PRE-RESIZE precrop crop, the same (dy,dx) offset for all 151 channels; mask_lesion shifted identically; phase selection happens BEFORE the resize (the interpolated 64x64 is never the phase source); нечётные размеры: h2 = h - h%2, w2 = w - w%2 (drop last row/column when odd); ONE rule for all patients, logged; resize после отбора: fit into 64x64 preserving aspect (scale=min(64/w,64/h), round, centred zero padding), channels INTER_AREA, mask INTER_NEAREST - identical to step25a geometry; the subsequent resize still mixes spectra: 'no interpolation' applies ONLY to the phase selection itself; B is therefore compared against the anti-aliased A on the same 64x64 size (B-A). |
+| тест 4 фаз | восстановление чётной области из 4 фаз: max|diff| = 0 (кроп) / 0 (маска) -> PASS. |
+| QC фаз | пустых масок после фазы: 0 (потерянных: 0); деградация mean|L-H| = 1.331 uint8 (max 4.176); отношение доли очага фаза/оригинал 0.999; доля валидной области 0.817. |
+| варианты | A = шаг25б C=151 (bacc 0.1921, ПЕРЕИСПОЛЬЗОВАН, не переобучался); B = фикс. фаза (0,0); C = случайная фаза на обращение (тест (0,0)); D = C + TTA (среднее 4 фаз ДО метрик); E = E SKIPPED (task item 6): C-B bacc = -0.0031 <= 0 -> no phase-augmentation signal, the combination variant is not justified |
+| результат (15 блоков, mean±std) | A: bacc 0.1921±0.0239 (OOF 0.1924); B: bacc 0.1910±0.0260 (OOF 0.1914); C: bacc 0.1879±0.0249 (OOF 0.1882); D: bacc 0.1879±0.0249 (OOF 0.1882). |
+| семейство 9 (Холм) | нет значимых. |
+| проверки | пересечений пациентов в fold: 0; OOF по 1 строке на пациента/повтор: True; шаги/эпоху B==C: True. |
+| вывод | Скрининг ПОИСКОВЫЙ (15 блоков). Критерий ТЗ: при устойчивом выигрыше 0,008-0,015 bacc - проверка на 50 блоках (отдельным прогоном по команде, сейчас НЕ делалась); при отсутствии выигрыша - не включать в основной пайплайн. |
+| ресурс | генерация фаз (CPU) 103 с / 1.7 мин на 467 пациентов; обучение B+C 25.4 мин суммарно (GPU), VRAM max 63 МБ; ожидание GPU (шаг 25в) ~45 мин. |
+| сохранено | `step25i_config.json`, `step25i_phase_qc.csv`, `step25i_phase_examples.png`, `step25i_phases/` (npz), `step25i_folds.csv`, `step25i_summary.csv`, `step25i_oof.csv`, `step25i_phase_probs.csv`, `step25i_learning_curves.csv/.png`, `step25i_tests.csv`, `step25i_cache/`; лог `step25i_run.log` |

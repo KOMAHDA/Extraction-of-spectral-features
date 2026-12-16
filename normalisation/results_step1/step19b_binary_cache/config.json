@@ -1,0 +1,23 @@
+{
+ "cache_version": "step19b_binary_v1",
+ "script": "step19b_binary.py",
+ "features": "results_step1/step19_features.npz (A,B_raw,B_snv,C,D) + H2 from step13_features.npz",
+ "variants": [
+  "h2",
+  "h2_braw",
+  "h2_bsnv",
+  "h2_d"
+ ],
+ "models": [
+  "SVM",
+  "RF"
+ ],
+ "tasks": [
+  "MM_vs_rest",
+  "MM_vs_NE"
+ ],
+ "main_family": "2 tasks x 3 vs h2 x 2 models x 3 metrics = 36 (single Holm family step19b_v36)",
+ "seed": 42,
+ "splits": "0:50",
+ "tolerance_reproduction": 0.005
+}

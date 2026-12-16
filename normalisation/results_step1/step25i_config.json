@@ -1,0 +1,342 @@
+{
+ "experiment_id": "step25i",
+ "date": "16.12.2026",
+ "task": "phase sub-discretisation of the hypercubes (task section 8); a robustness test of the discretisation, NOT an increase of the number of independent patients",
+ "phase": {
+  "even_trim": "h2 = h - h%2, w2 = w - w%2 (drop last row/column when odd); ONE rule for all patients, logged",
+  "selection": "X[:, dy::2, dx::2] on the PRE-RESIZE precrop crop, the same (dy,dx) offset for all 151 channels; mask_lesion shifted identically; phase selection happens BEFORE the resize (the interpolated 64x64 is never the phase source)",
+  "resize": "fit into 64x64 preserving aspect (scale=min(64/w,64/h), round, centred zero padding), channels INTER_AREA, mask INTER_NEAREST - identical to step25a geometry",
+  "caveat": "the subsequent resize still mixes spectra: 'no interpolation' applies ONLY to the phase selection itself; B is therefore compared against the anti-aliased A on the same 64x64 size (B-A)",
+  "phases": [
+   {
+    "id": 0,
+    "name": "00",
+    "dy": 0,
+    "dx": 0
+   },
+   {
+    "id": 1,
+    "name": "01",
+    "dy": 0,
+    "dx": 1
+   },
+   {
+    "id": 2,
+    "name": "10",
+    "dy": 1,
+    "dx": 0
+   },
+   {
+    "id": 3,
+    "name": "11",
+    "dy": 1,
+    "dx": 1
+   }
+  ],
+  "channels": "all 151 kept; ONE spatial offset per phase for all channels (never per-channel offsets)",
+  "masks": "mask_lesion shifted by the same (dy,dx); validity at precrop = the whole crop (bbox+20% clipped to the frame); after resize validity = content box"
+ },
+ "variants": {
+  "A": "control: standard ROI + anti-aliasing resize - REUSED step25b C=151 (bacc 0.192131), never retrained",
+  "B": "fixed phase (0,0): train (0,0), test (0,0)",
+  "C": "phase augmentation: random phase per patient ACCESS in training, inner-val and test on (0,0)",
+  "D": "C + TTA: the same trained C net, test = mean of the 4 phase probability vectors, averaged BEFORE patient metrics",
+  "E": "only on a positive C-B signal: C net + TTA over 4 phases x 8 rot90/flip; geometric control without phase augmentation = B net + the same 8 transforms"
+ },
+ "training": {
+  "mirror": "step25b (FIXED)",
+  "optimizer": "AdamW",
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "batch": 8,
+  "effective_batch": "= batch (no grad accumulation)",
+  "amp": true,
+  "max_epochs": 50,
+  "patience": 10,
+  "selection": "inner-val balanced accuracy",
+  "ce_weights": "1/sqrt(n_c) on INNER TRAIN only",
+  "inner_val": "StratifiedShuffleSplit test_size=0.15, random_state=SEED+split (as step9/25b)",
+  "augmentation": "one spatial transform per sample (rot90 k in 0..3 + optional horizontal flip, uniform) applied to ALL channels and masks; no intensity / spectral / phase augmentation (phase = 25i); phase draw for C comes from a SEPARATE rng (SEED+split+7777) so the geometric stream is identical to B",
+  "seed": 42,
+  "budget_parity": "identical inner split + batch -> identical steps/epoch for B and C; identical epochs/patience/selection rule; 1 sample per patient per epoch in every variant; steps_epoch and steps_total recorded per fold"
+ },
+ "protocol": {
+  "blocks_screening": "0-14 (3 repeats of 5)",
+  "seeds": 1,
+  "oof": "mean of probabilities over the repeat's 5 test folds; ONE OOF row per patient per repeat per variant (phases of a patient never cross folds)",
+  "family": "3 comparisons (D-C, C-B, B-A) x 3 metrics (acc/bacc/f1) = 9, Holm",
+  "screening": "EXPLORATORY: strong conclusions only on 50 blocks; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks and binary tasks (separate run, on command)"
+ },
+ "inputs": {
+  "precrop": "results_step1/step25a_precrop (READ-ONLY)",
+  "roi": "results_step1/step25a_roi (A)",
+  "roi2": "results_step1/step25a_roi2",
+  "splits": "results_step1/splits.json",
+  "A_folds": "results_step1/step25b_folds.csv (config_C=151)"
+ },
+ "versions": {
+  "python": "3.12.4",
+  "torch": "2.15.0+cu132",
+  "cv2": "5.0.0",
+  "numpy": "2.5.1"
+ },
+ "run_args": {
+  "gen": false,
+  "smoke": false,
+  "train": false,
+  "finalize": true,
+  "variants": [
+   "B",
+   "C"
+  ],
+  "blocks": "0:15",
+  "epochs": 50,
+  "batch": 8
+ },
+ "gen": {
+  "patients": 467,
+  "rows": 1868,
+  "odd_trim_h": 237,
+  "odd_trim_w": 265,
+  "rebuild_maxdiff_crop": 0,
+  "rebuild_maxdiff_mask": 0,
+  "empty_masks": 0,
+  "lost_masks": 0,
+  "deg_mae_uint8_mean": 1.3306,
+  "deg_mae_norm_mean": 0.005218,
+  "lesion_ratio_mean": 0.9994,
+  "valid_frac_mean": 0.8169,
+  "seconds": 103.1
+ },
+ "results": {
+  "summary": [
+   {
+    "variant": "A",
+    "kind": "control-reused",
+    "n_folds": 15,
+    "acc_mean": 0.3561,
+    "acc_std": 0.0366,
+    "bacc_mean": 0.1921,
+    "bacc_std": 0.0239,
+    "f1_mean": 0.1338,
+    "f1_std": 0.0261,
+    "epochs_mean": 34.8,
+    "steps_total_mean": NaN,
+    "train_s_total": 1591.3,
+    "vram_max_mb": 63.0,
+    "rep_acc": 0.3562,
+    "rep_bacc": 0.1924,
+    "rep_f1": 0.1415,
+    "n_repeats": 3,
+    "source": "step25b C=151 (reused, never retrained)"
+   },
+   {
+    "variant": "B",
+    "kind": "variant",
+    "n_folds": 15,
+    "acc_mean": 0.3547,
+    "acc_std": 0.0417,
+    "bacc_mean": 0.191,
+    "bacc_std": 0.026,
+    "f1_mean": 0.1285,
+    "f1_std": 0.0241,
+    "epochs_mean": 34.5333,
+    "steps_total_mean": 1381.3333,
+    "train_s_total": 765.6,
+    "vram_max_mb": 63.1,
+    "rep_acc": 0.3547,
+    "rep_bacc": 0.1914,
+    "rep_f1": 0.1337,
+    "n_repeats": 3,
+    "source": "step25i"
+   },
+   {
+    "variant": "C",
+    "kind": "variant",
+    "n_folds": 15,
+    "acc_mean": 0.3454,
+    "acc_std": 0.0425,
+    "bacc_mean": 0.1879,
+    "bacc_std": 0.0249,
+    "f1_mean": 0.1284,
+    "f1_std": 0.0267,
+    "epochs_mean": 34.4,
+    "steps_total_mean": 1376.0,
+    "train_s_total": 756.6,
+    "vram_max_mb": 63.1,
+    "rep_acc": 0.3455,
+    "rep_bacc": 0.1882,
+    "rep_f1": 0.1374,
+    "n_repeats": 3,
+    "source": "step25i"
+   },
+   {
+    "variant": "D",
+    "kind": "variant",
+    "n_folds": 15,
+    "acc_mean": 0.3454,
+    "acc_std": 0.0425,
+    "bacc_mean": 0.1879,
+    "bacc_std": 0.0249,
+    "f1_mean": 0.1284,
+    "f1_std": 0.0267,
+    "epochs_mean": 34.4,
+    "steps_total_mean": 1376.0,
+    "train_s_total": 0.0,
+    "vram_max_mb": 63.1,
+    "rep_acc": 0.3455,
+    "rep_bacc": 0.1882,
+    "rep_f1": 0.1374,
+    "n_repeats": 3,
+    "source": "TTA over 4 phases of the trained C net"
+   }
+  ],
+  "tests": [
+   {
+    "comparison": "D-C",
+    "metric": "acc",
+    "mean_left": 0.3454453333333333,
+    "mean_right": 0.3454453333333333,
+    "delta": 0.0,
+    "t": NaN,
+    "p": 1.0,
+    "n_folds": 15,
+    "p_holm": 1.0,
+    "family": "9 = 3 comparisons x 3 metrics, Holm",
+    "note": "SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+   },
+   {
+    "comparison": "D-C",
+    "metric": "bacc",
+    "mean_left": 0.18790600000000002,
+    "mean_right": 0.18790600000000002,
+    "delta": 0.0,
+    "t": NaN,
+    "p": 1.0,
+    "n_folds": 15,
+    "p_holm": 1.0,
+    "family": "9 = 3 comparisons x 3 metrics, Holm",
+    "note": "SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+   },
+   {
+    "comparison": "D-C",
+    "metric": "f1",
+    "mean_left": 0.12841866666666665,
+    "mean_right": 0.12841866666666665,
+    "delta": 0.0,
+    "t": NaN,
+    "p": 1.0,
+    "n_folds": 15,
+    "p_holm": 1.0,
+    "family": "9 = 3 comparisons x 3 metrics, Holm",
+    "note": "SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+   },
+   {
+    "comparison": "C-B",
+    "metric": "acc",
+    "mean_left": 0.3454453333333333,
+    "mean_right": 0.35470199999999996,
+    "delta": -0.009256666666666668,
+    "t": -0.6214957203134701,
+    "p": 0.5442614211982849,
+    "n_folds": 15,
+    "p_holm": 1.0,
+    "family": "9 = 3 comparisons x 3 metrics, Holm",
+    "note": "SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+   },
+   {
+    "comparison": "C-B",
+    "metric": "bacc",
+    "mean_left": 0.18790600000000002,
+    "mean_right": 0.190984,
+    "delta": -0.0030779999999999974,
+    "t": -0.571244249760852,
+    "p": 0.576890114275842,
+    "n_folds": 15,
+    "p_holm": 1.0,
+    "family": "9 = 3 comparisons x 3 metrics, Holm",
+    "note": "SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+   },
+   {
+    "comparison": "C-B",
+    "metric": "f1",
+    "mean_left": 0.12841866666666665,
+    "mean_right": 0.12845399999999998,
+    "delta": -3.533333333333536e-05,
+    "t": -0.005963373354107348,
+    "p": 0.9953260872574989,
+    "n_folds": 15,
+    "p_holm": 1.0,
+    "family": "9 = 3 comparisons x 3 metrics, Holm",
+    "note": "SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+   },
+   {
+    "comparison": "B-A",
+    "metric": "acc",
+    "mean_left": 0.35470199999999996,
+    "mean_right": 0.35611999999999994,
+    "delta": -0.0014179999999999933,
+    "t": -0.06554087477609473,
+    "p": 0.9486700798330304,
+    "n_folds": 15,
+    "p_holm": 1.0,
+    "family": "9 = 3 comparisons x 3 metrics, Holm",
+    "note": "SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+   },
+   {
+    "comparison": "B-A",
+    "metric": "bacc",
+    "mean_left": 0.190984,
+    "mean_right": 0.19213133333333338,
+    "delta": -0.0011473333333333316,
+    "t": -0.12969034506496444,
+    "p": 0.8986563281157653,
+    "n_folds": 15,
+    "p_holm": 1.0,
+    "family": "9 = 3 comparisons x 3 metrics, Holm",
+    "note": "SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+   },
+   {
+    "comparison": "B-A",
+    "metric": "f1",
+    "mean_left": 0.12845399999999998,
+    "mean_right": 0.13378800000000002,
+    "delta": -0.005333999999999999,
+    "t": -0.7371791802239663,
+    "p": 0.47318786760103176,
+    "n_folds": 15,
+    "p_holm": 1.0,
+    "family": "9 = 3 comparisons x 3 metrics, Holm",
+    "note": "SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+   }
+  ],
+  "checks": {
+   "patient_overlap_in_folds": 0,
+   "oof_rows_per_patient_repeat": 1,
+   "oof_all_one": true,
+   "oof_n_variants": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "phase_cache_one_file_per_patient": true,
+   "phase_split_rule": "phases are generated PER PATIENT from splits.json; a patient's 4 phases are always in the same fold by construction",
+   "budget_parity": {
+    "steps_epoch_B": [
+     40.0
+    ],
+    "steps_epoch_C": [
+     40.0
+    ],
+    "steps_epoch_equal": true,
+    "steps_total_mean_B": 1381.3,
+    "steps_total_mean_C": 1376.0,
+    "epochs_mean_B": 34.5,
+    "epochs_mean_C": 34.4,
+    "note": "steps/epoch identical by construction (same inner split + batch); total steps differ only through the shared early-stopping rule; patient contribution = 1 sample per patient per epoch in every variant"
+   },
+   "E": "E SKIPPED (task item 6): C-B bacc = -0.0031 <= 0 -> no phase-augmentation signal, the combination variant is not justified"
+  }
+ }
+}

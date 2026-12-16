@@ -1,0 +1,5 @@
+variant,kind,n_folds,acc_mean,acc_std,bacc_mean,bacc_std,f1_mean,f1_std,epochs_mean,steps_total_mean,train_s_total,vram_max_mb,rep_acc,rep_bacc,rep_f1,n_repeats,source
+A,control-reused,15,0.3561,0.0366,0.1921,0.0239,0.1338,0.0261,34.8,,1591.3,63.0,0.3562,0.1924,0.1415,3,"step25b C=151 (reused, never retrained)"
+B,variant,15,0.3547,0.0417,0.191,0.026,0.1285,0.0241,34.5333,1381.3333,765.6,63.1,0.3547,0.1914,0.1337,3,step25i
+C,variant,15,0.3454,0.0425,0.1879,0.0249,0.1284,0.0267,34.4,1376.0,756.6,63.1,0.3455,0.1882,0.1374,3,step25i
+D,variant,15,0.3454,0.0425,0.1879,0.0249,0.1284,0.0267,34.4,1376.0,0.0,63.1,0.3455,0.1882,0.1374,3,TTA over 4 phases of the trained C net

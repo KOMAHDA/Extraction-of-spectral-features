@@ -1,0 +1,10 @@
+comparison,metric,mean_left,mean_right,delta,t,p,n_folds,p_holm,family,note
+D-C,acc,0.345445,0.345445,0.0,,1.0,15,1.0,"9 = 3 comparisons x 3 metrics, Holm","SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+D-C,bacc,0.187906,0.187906,0.0,,1.0,15,1.0,"9 = 3 comparisons x 3 metrics, Holm","SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+D-C,f1,0.128419,0.128419,0.0,,1.0,15,1.0,"9 = 3 comparisons x 3 metrics, Holm","SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+C-B,acc,0.345445,0.354702,-0.009257,-0.621496,0.544261,15,1.0,"9 = 3 comparisons x 3 metrics, Holm","SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+C-B,bacc,0.187906,0.190984,-0.003078,-0.571244,0.57689,15,1.0,"9 = 3 comparisons x 3 metrics, Holm","SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+C-B,f1,0.128419,0.128454,-3.5e-05,-0.005963,0.995326,15,1.0,"9 = 3 comparisons x 3 metrics, Holm","SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+B-A,acc,0.354702,0.35612,-0.001418,-0.065541,0.94867,15,1.0,"9 = 3 comparisons x 3 metrics, Holm","SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+B-A,bacc,0.190984,0.192131,-0.001147,-0.12969,0.898656,15,1.0,"9 = 3 comparisons x 3 metrics, Holm","SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"
+B-A,f1,0.128454,0.133788,-0.005334,-0.737179,0.473188,15,1.0,"9 = 3 comparisons x 3 metrics, Holm","SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)"

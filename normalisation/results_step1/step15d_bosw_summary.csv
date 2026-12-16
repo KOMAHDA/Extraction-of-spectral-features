@@ -1,0 +1,7 @@
+section,variant,model,n_cols,K,radius,feature_set,acc_mean,bacc_mean,f1_mean,acc_std,bacc_std,f1_std,note,diag15_bacc,pooled_acc,pooled_bacc_fixed8,pooled_f1,n_oof_rows
+bosw_grid,BoSW_r0,RF,67,64,0,BoSW,0.441336,0.36059,0.339616,0.047669,0.039838,0.038403,plan rule: fallback if kept<200 px; K=64 fixed by step20b-fix inner CV,0.360902,0.441328,0.360339,0.340799,4670
+bosw_grid,BoSW_r1,RF,67,64,1,BoSW,0.430625,0.348407,0.332152,0.050478,0.049119,0.046468,plan rule: fallback if kept<200 px; K=64 fixed by step20b-fix inner CV,0.347342,0.430621,0.347974,0.33337,4670
+bosw_grid,BoSW_r3,RF,67,64,3,BoSW,0.440046,0.355901,0.338166,0.050586,0.041559,0.039425,plan rule: fallback if kept<200 px; K=64 fixed by step20b-fix inner CV,0.359525,0.440043,0.355914,0.33893,4670
+bosw_grid,H2+BoSW_r0,RF,317,64,0,H2+BoSW,0.425655,0.353439,0.333309,0.048519,0.038202,0.037419,plan rule: fallback if kept<200 px; K=64 fixed by step20b-fix inner CV,0.346358,0.425696,0.353466,0.334648,4670
+bosw_grid,H2+BoSW_r1,RF,317,64,1,H2+BoSW,0.420277,0.346082,0.329377,0.040737,0.032044,0.033355,plan rule: fallback if kept<200 px; K=64 fixed by step20b-fix inner CV,0.339955,0.420343,0.34601,0.330239,4670
+bosw_grid,H2+BoSW_r3,RF,317,64,3,H2+BoSW,0.41773,0.34807,0.331106,0.04398,0.034993,0.035348,plan rule: fallback if kept<200 px; K=64 fixed by step20b-fix inner CV,0.351713,0.417773,0.34812,0.331926,4670

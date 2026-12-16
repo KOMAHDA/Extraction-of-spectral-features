@@ -1,0 +1,5 @@
+check,value,note
+shape,"(3, 151, 64, 64)",random-phase getter (C train) OK
+eval_phase0,True,"eval getter must be fixed phase (0,0) OK"
+grad_sum,311.209,loss=1.9965 OK
+phase_rng_deterministic,True,two getters with the same fold seed give the same phases OK

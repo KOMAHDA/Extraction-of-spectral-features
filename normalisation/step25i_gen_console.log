@@ -1,0 +1,20 @@
+﻿[start] step25i mode: gen  | variants=['B', 'C'] blocks=0:15 | device=cuda
+╬с∙шї ярЎшхэЄют тю тёхї Їрщырї: 467
+Med+ABCD: яЁшчэръют 157
+dMed+ABCD: яЁшчэръют 157
+Std+ABCD: яЁшчэръют 157
+[gen] 50/467 (10s)
+[gen] 100/467 (22s)
+[gen] 150/467 (32s)
+[gen] 200/467 (41s)
+[gen] 250/467 (54s)
+[gen] 300/467 (68s)
+[gen] 350/467 (83s)
+[gen] 400/467 (90s)
+[gen] 450/467 (99s)
+[gen] 1868 rows, 467 patients (102s); missing precrop: 0
+[gen] odd trims: h=237, w=265 (rule: h2 = h - h%2, w2 = w - w%2 (drop last row/column when odd); ONE rule for all patients, logged)
+[test] re-assembly of 4 phases -> even crop: max|diff| crop=0, mask=0 (PASS)
+[qc] empty masks after phase: 0 (467 patients, lost: 0); degradation mean|L-H| = 1.331 uint8 (norm 0.00522), max 4.176
+[qc] lesion fraction content/orig ratio: mean 0.9994, min 0.8010, max 1.1056; valid_frac mean 0.8169
+[save] step25i_phase_qc.csv, step25i_phase_examples.png, step25i_phases\ (467 npz)

@@ -1,0 +1,14 @@
+﻿[run] stage=['verify'] blocks=0:50 full=True cache=step15d_bosw_cache
+╨Ю╨▒╤Й╨╕╤Е ╨┐╨░╤Ж╨╕╨╡╨╜╤В╨╛╨▓ ╨▓╨╛ ╨▓╤Б╨╡╤Е ╤Д╨░╨╣╨╗╨░╤Е: 467
+Med+ABCD: ╨┐╤А╨╕╨╖╨╜╨░╨║╨╛╨▓ 157
+dMed+ABCD: ╨┐╤А╨╕╨╖╨╜╨░╨║╨╛╨▓ 157
+Std+ABCD: ╨┐╤А╨╕╨╖╨╜╨░╨║╨╛╨▓ 157
+[ctx] n_train=373.6 n_test=93.4 K=64 (fixed by step20b-fix inner CV)
+[check r=0] rebuilt pool == step20b-fix pool: X=True counts=True offsets=True max|diff|=0.000e+00 rows=450765
+[check r=0 fold00] rebuilt F64 == cached: exact=True max|dF|=0.000e+00 max|dC|=0.000e+00 max|dS|=0.000e+00 (5s)
+[check r=0 fold00] RF BoSW rebuilt == step20b-fix OOF: True (n=94, mismatches=0)
+[check r=0 fold00] RF H2+BoSW rebuilt == step20b-fix OOF: True (n=94, mismatches=0)
+[pool r=1] loaded pool_r1.npz rows=445099 manifest=467
+[pool r=3] loaded pool_r3.npz rows=431906 manifest=467
+[t+11s, stage 11s] pool (r=0 bitwise check: pool/fold00/RF + r=1,3 rebuild)
+[done] total 11s (0.2 min)

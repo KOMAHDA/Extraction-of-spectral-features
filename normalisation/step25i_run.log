@@ -1,0 +1,156 @@
+[start] step25i mode: gen  | variants=['B', 'C'] blocks=0:15 | device=cuda
+[gen] 50/467 (10s)
+[gen] 100/467 (22s)
+[gen] 150/467 (32s)
+[gen] 200/467 (41s)
+[gen] 250/467 (54s)
+[gen] 300/467 (68s)
+[gen] 350/467 (83s)
+[gen] 400/467 (90s)
+[gen] 450/467 (99s)
+[gen] 1868 rows, 467 patients (102s); missing precrop: 0
+[gen] odd trims: h=237, w=265 (rule: h2 = h - h%2, w2 = w - w%2 (drop last row/column when odd); ONE rule for all patients, logged)
+[test] re-assembly of 4 phases -> even crop: max|diff| crop=0, mask=0 (PASS)
+[qc] empty masks after phase: 0 (467 patients, lost: 0); degradation mean|L-H| = 1.331 uint8 (norm 0.00522), max 4.176
+[qc] lesion fraction content/orig ratio: mean 0.9994, min 0.8010, max 1.1056; valid_frac mean 0.8169
+[save] step25i_phase_qc.csv, step25i_phase_examples.png, step25i_phases\ (467 npz)
+[start] step25i mode: smoke  | variants=['B', 'C'] blocks=0:15 | device=cuda
+[smoke] shape = (3, 151, 64, 64) (random-phase getter (C train) OK)
+[smoke] eval_phase0 = True (eval getter must be fixed phase (0,0) OK)
+[smoke] grad_sum = 311.209 (loss=1.9965 OK)
+[smoke] phase_rng_deterministic = True (two getters with the same fold seed give the same phases OK)
+[smoke] ALL CHECKS PASSED
+[start] step25i mode: train  | variants=['B', 'C'] blocks=0:15 | device=cuda
+[data] loading phase cache (467 patients)...
+[data] X (467, 4, 151, 64, 64) uint8 (1.16 GB), device=cuda NVIDIA GeForce RTX 3060 Ti
+[variant] B: fixed phase (0,0) train+test
+[B] split 0: early stop at epoch 38 (best 28, val bacc 0.2375)
+[B] split 0: acc 0.404 bacc 0.217 f1 0.157 | ep 38 best 28 | steps 1520 | 63s vram 63MB | wall 65s
+[B] split 1: early stop at epoch 40 (best 30, val bacc 0.1953)
+[B] split 1: acc 0.362 bacc 0.198 f1 0.141 | ep 40 best 30 | steps 1600 | 58s vram 63MB | wall 59s
+[B] split 2: early stop at epoch 41 (best 31, val bacc 0.2152)
+[B] split 2: acc 0.344 bacc 0.184 f1 0.120 | ep 41 best 31 | steps 1640 | 60s vram 63MB | wall 61s
+[B] split 3: early stop at epoch 11 (best 1, val bacc 0.1250)
+[B] split 3: acc 0.280 bacc 0.125 f1 0.055 | ep 11 best 1 | steps 440 | 16s vram 63MB | wall 17s
+[B] split 4: early stop at epoch 32 (best 22, val bacc 0.2152)
+[B] split 4: acc 0.376 bacc 0.209 f1 0.141 | ep 32 best 22 | steps 1280 | 47s vram 63MB | wall 47s
+[B] split 5: early stop at epoch 45 (best 35, val bacc 0.2453)
+[B] split 5: acc 0.340 bacc 0.200 f1 0.145 | ep 45 best 35 | steps 1800 | 66s vram 63MB | wall 66s
+[B] split 6: early stop at epoch 36 (best 26, val bacc 0.2172)
+[B] split 6: acc 0.404 bacc 0.215 f1 0.142 | ep 36 best 26 | steps 1440 | 53s vram 63MB | wall 53s
+[B] split 7: early stop at epoch 31 (best 21, val bacc 0.2081)
+[B] split 7: acc 0.333 bacc 0.167 f1 0.113 | ep 31 best 21 | steps 1240 | 46s vram 63MB | wall 46s
+[B] split 8: early stop at epoch 43 (best 33, val bacc 0.1854)
+[B] split 8: acc 0.409 bacc 0.218 f1 0.141 | ep 43 best 33 | steps 1720 | 63s vram 63MB | wall 63s
+[B] split 9: early stop at epoch 30 (best 20, val bacc 0.2163)
+[B] split 9: acc 0.301 bacc 0.157 f1 0.117 | ep 30 best 20 | steps 1200 | 44s vram 63MB | wall 44s
+[B] split 10: early stop at epoch 24 (best 14, val bacc 0.1734)
+[B] split 10: acc 0.394 bacc 0.206 f1 0.142 | ep 24 best 14 | steps 960 | 35s vram 63MB | wall 35s
+[B] split 11: early stop at epoch 42 (best 32, val bacc 0.2234)
+[B] split 11: acc 0.287 bacc 0.171 f1 0.113 | ep 42 best 32 | steps 1680 | 61s vram 63MB | wall 62s
+[B] split 12: early stop at epoch 43 (best 33, val bacc 0.2102)
+[B] split 12: acc 0.344 bacc 0.192 f1 0.138 | ep 43 best 33 | steps 1720 | 63s vram 63MB | wall 63s
+[B] split 13: early stop at epoch 33 (best 23, val bacc 0.2081)
+[B] split 13: acc 0.376 bacc 0.201 f1 0.132 | ep 33 best 23 | steps 1320 | 48s vram 63MB | wall 48s
+[B] split 14: early stop at epoch 29 (best 19, val bacc 0.2234)
+[B] split 14: acc 0.366 bacc 0.204 f1 0.130 | ep 29 best 19 | steps 1160 | 43s vram 63MB | wall 43s
+[variant] C: random phase per access, test (0,0)
+[C] split 0: acc 0.330 bacc 0.195 f1 0.161 | ep 50 best 50 | steps 2000 | 73s vram 63MB | wall 74s
+[C] split 1: early stop at epoch 28 (best 18, val bacc 0.1875)
+[C] split 1: acc 0.362 bacc 0.193 f1 0.123 | ep 28 best 18 | steps 1120 | 41s vram 63MB | wall 42s
+[C] split 2: early stop at epoch 37 (best 27, val bacc 0.2195)
+[C] split 2: acc 0.344 bacc 0.182 f1 0.117 | ep 37 best 27 | steps 1480 | 54s vram 63MB | wall 56s
+[C] split 3: early stop at epoch 11 (best 1, val bacc 0.1250)
+[C] split 3: acc 0.280 bacc 0.125 f1 0.055 | ep 11 best 1 | steps 440 | 16s vram 63MB | wall 18s
+[C] split 4: early stop at epoch 32 (best 22, val bacc 0.2230)
+[C] split 4: acc 0.387 bacc 0.211 f1 0.136 | ep 32 best 22 | steps 1280 | 47s vram 63MB | wall 48s
+[C] split 5: early stop at epoch 45 (best 35, val bacc 0.2453)
+[C] split 5: acc 0.340 bacc 0.198 f1 0.141 | ep 45 best 35 | steps 1800 | 66s vram 63MB | wall 67s
+[C] split 6: early stop at epoch 36 (best 26, val bacc 0.2172)
+[C] split 6: acc 0.404 bacc 0.215 f1 0.143 | ep 36 best 26 | steps 1440 | 52s vram 63MB | wall 54s
+[C] split 7: early stop at epoch 30 (best 20, val bacc 0.2081)
+[C] split 7: acc 0.355 bacc 0.182 f1 0.126 | ep 30 best 20 | steps 1200 | 44s vram 63MB | wall 45s
+[C] split 8: early stop at epoch 34 (best 24, val bacc 0.1818)
+[C] split 8: acc 0.409 bacc 0.213 f1 0.142 | ep 34 best 24 | steps 1360 | 50s vram 63MB | wall 51s
+[C] split 9: early stop at epoch 26 (best 16, val bacc 0.2195)
+[C] split 9: acc 0.312 bacc 0.152 f1 0.100 | ep 26 best 16 | steps 1040 | 38s vram 63MB | wall 40s
+[C] split 10: early stop at epoch 24 (best 14, val bacc 0.1734)
+[C] split 10: acc 0.394 bacc 0.206 f1 0.142 | ep 24 best 14 | steps 960 | 35s vram 63MB | wall 36s
+[C] split 11: early stop at epoch 42 (best 32, val bacc 0.2281)
+[C] split 11: acc 0.277 bacc 0.166 f1 0.109 | ep 42 best 32 | steps 1680 | 61s vram 63MB | wall 62s
+[C] split 12: early stop at epoch 42 (best 32, val bacc 0.2131)
+[C] split 12: acc 0.301 bacc 0.199 f1 0.162 | ep 42 best 32 | steps 1680 | 62s vram 63MB | wall 63s
+[C] split 13: acc 0.323 bacc 0.177 f1 0.141 | ep 50 best 46 | steps 2000 | 73s vram 63MB | wall 74s
+[C] split 14: early stop at epoch 29 (best 19, val bacc 0.2234)
+[C] split 14: acc 0.366 bacc 0.204 f1 0.130 | ep 29 best 19 | steps 1160 | 43s vram 63MB | wall 44s
+[run] variants ['B', 'C'] done in 25.9 min
+[E] E SKIPPED (task item 6): C-B bacc = -0.0031 <= 0 -> no phase-augmentation signal, the combination variant is not justified
+[save] step25i_folds.csv (60 rows: ['A', 'B', 'C', 'D'])
+[phase_probs] 5604 rows; mean std across phases: p_true 0.0003, all classes 0.0002
+[tests]
+comparison metric  mean_left  mean_right   delta       t      p  n_folds  p_holm                              family                                                                                                               note
+       D-C    acc     0.3454      0.3454  0.0000  1.4018 0.1828       15  1.0000 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       D-C   bacc     0.1879      0.1879  0.0000  2.8007 0.0142       15  0.1274 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       D-C     f1     0.1284      0.1284  0.0000  1.5400 0.1459       15  1.0000 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       C-B    acc     0.3454      0.3547 -0.0093 -0.6216 0.5442       15  1.0000 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       C-B   bacc     0.1879      0.1910 -0.0031 -0.5714 0.5768       15  1.0000 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       C-B     f1     0.1284      0.1285 -0.0000 -0.0061 0.9952       15  1.0000 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       B-A    acc     0.3547      0.3561 -0.0014 -0.0656 0.9487       15  1.0000 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       B-A   bacc     0.1910      0.1921 -0.0011 -0.1297 0.8986       15  1.0000 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       B-A     f1     0.1285      0.1338 -0.0053 -0.7370 0.4733       15  1.0000 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+[save] step25i_learning_curves.csv/.png
+[checks] {"patient_overlap_in_folds": 0, "oof_rows_per_patient_repeat": 1, "oof_all_one": true, "oof_n_variants": ["A", "B", "C", "D"], "phase_cache_one_file_per_patient": true, "phase_split_rule": "phases are generated PER PATIENT from splits.json; a patient's 4 phases are always in the same fold by construction", "budget_parity": {"steps_epoch_B": [40], "steps_epoch_C": [40], "steps_epoch_equal": true, "steps_total_mean_B": 1381.3, "steps_total_mean_C": 1376.0, "epochs_mean_B": 34.5, "epochs_mean_C": 34.4, "note": "steps/epoch identical by construction (same inner split + batch); total steps differ only through the shared early-stopping rule; patient contribution = 1 sample per patient per epoch in every variant"}}
+[summary]
+variant           kind  n_folds  acc_mean  acc_std  bacc_mean  bacc_std  f1_mean  f1_std  epochs_mean  steps_total_mean  train_s_total  vram_max_mb  rep_acc  rep_bacc  rep_f1  n_repeats                                  source
+      A control-reused       15    0.3561   0.0366     0.1921    0.0239   0.1338  0.0261      34.8000               NaN         1591.3         63.0   0.3562    0.1924  0.1415          3 step25b C=151 (reused, never retrained)
+      B        variant       15    0.3547   0.0417     0.1910    0.0260   0.1285  0.0241      34.5333         1381.3333          765.6         63.1   0.3547    0.1914  0.1337          3                                 step25i
+      C        variant       15    0.3454   0.0425     0.1879    0.0249   0.1284  0.0267      34.4000         1376.0000          756.6         63.1   0.3455    0.1882  0.1374          3                                 step25i
+      D        variant       15    0.3454   0.0425     0.1879    0.0249   0.1284  0.0267      34.4000         1376.0000            0.0         63.1   0.3455    0.1882  0.1374          3  TTA over 4 phases of the trained C net
+[log] appended step25i entry to experiments_log.md
+[E] E SKIPPED (task item 6): C-B bacc = -0.0031 <= 0 -> no phase-augmentation signal, the combination variant is not justified
+[save] step25i_folds.csv (60 rows: ['A', 'B', 'C', 'D'])
+[phase_probs] 5604 rows; mean std across phases: p_true 0.0003, all classes 0.0002
+[tests]
+comparison metric  mean_left  mean_right   delta       t      p  n_folds  p_holm                              family                                                                                                               note
+       D-C    acc     0.3454      0.3454 -0.0000 -1.3218 0.2074       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       D-C   bacc     0.1879      0.1879 -0.0000 -0.6427 0.5308       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       D-C     f1     0.1284      0.1284 -0.0000 -0.0136 0.9893       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       C-B    acc     0.3454      0.3547 -0.0093 -0.6215 0.5443       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       C-B   bacc     0.1879      0.1910 -0.0031 -0.5712 0.5769       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       C-B     f1     0.1284      0.1285 -0.0000 -0.0060 0.9953       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       B-A    acc     0.3547      0.3561 -0.0014 -0.0655 0.9487       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       B-A   bacc     0.1910      0.1921 -0.0011 -0.1297 0.8987       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       B-A     f1     0.1285      0.1338 -0.0053 -0.7371 0.4732       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+[save] step25i_learning_curves.csv/.png
+[checks] {"patient_overlap_in_folds": 0, "oof_rows_per_patient_repeat": 1, "oof_all_one": true, "oof_n_variants": ["A", "B", "C", "D"], "phase_cache_one_file_per_patient": true, "phase_split_rule": "phases are generated PER PATIENT from splits.json; a patient's 4 phases are always in the same fold by construction", "budget_parity": {"steps_epoch_B": [40.0], "steps_epoch_C": [40.0], "steps_epoch_equal": true, "steps_total_mean_B": 1381.3, "steps_total_mean_C": 1376.0, "epochs_mean_B": 34.5, "epochs_mean_C": 34.4, "note": "steps/epoch identical by construction (same inner split + batch); total steps differ only through the shared early-stopping rule; patient contribution = 1 sample per patient per epoch in every variant"}}
+[summary]
+variant           kind  n_folds  acc_mean  acc_std  bacc_mean  bacc_std  f1_mean  f1_std  epochs_mean  steps_total_mean  train_s_total  vram_max_mb  rep_acc  rep_bacc  rep_f1  n_repeats                                  source
+      A control-reused       15    0.3561   0.0366     0.1921    0.0239   0.1338  0.0261      34.8000               NaN         1591.3         63.0   0.3562    0.1924  0.1415          3 step25b C=151 (reused, never retrained)
+      B        variant       15    0.3547   0.0417     0.1910    0.0260   0.1285  0.0241      34.5333         1381.3333          765.6         63.1   0.3547    0.1914  0.1337          3                                 step25i
+      C        variant       15    0.3454   0.0425     0.1879    0.0249   0.1284  0.0267      34.4000         1376.0000          756.6         63.1   0.3455    0.1882  0.1374          3                                 step25i
+      D        variant       15    0.3454   0.0425     0.1879    0.0249   0.1284  0.0267      34.4000         1376.0000            0.0         63.1   0.3455    0.1882  0.1374          3  TTA over 4 phases of the trained C net
+[log] step25i entry already present -> not duplicated
+[start] step25i mode: finalize | variants=['B', 'C'] blocks=0:15 | device=cuda
+[E] E SKIPPED (task item 6): C-B bacc = -0.0031 <= 0 -> no phase-augmentation signal, the combination variant is not justified
+[save] step25i_folds.csv (60 rows: ['A', 'B', 'C', 'D'])
+[phase_probs] 5604 rows; mean std across phases: p_true 0.0003, all classes 0.0002
+[tests]
+comparison metric  mean_left  mean_right   delta       t      p  n_folds  p_holm                              family                                                                                                               note
+       D-C    acc     0.3454      0.3454  0.0000     NaN 1.0000       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       D-C   bacc     0.1879      0.1879  0.0000     NaN 1.0000       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       D-C     f1     0.1284      0.1284  0.0000     NaN 1.0000       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       C-B    acc     0.3454      0.3547 -0.0093 -0.6215 0.5443       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       C-B   bacc     0.1879      0.1910 -0.0031 -0.5712 0.5769       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       C-B     f1     0.1284      0.1285 -0.0000 -0.0060 0.9953       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       B-A    acc     0.3547      0.3561 -0.0014 -0.0655 0.9487       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       B-A   bacc     0.1910      0.1921 -0.0011 -0.1297 0.8987       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+       B-A     f1     0.1285      0.1338 -0.0053 -0.7372 0.4732       15     1.0 9 = 3 comparisons x 3 metrics, Holm SCREENING = exploratory; a stable 0.008-0.015 bacc gain must be re-checked on 50 blocks (separate run, on command)
+[save] step25i_learning_curves.csv/.png
+[checks] {"patient_overlap_in_folds": 0, "oof_rows_per_patient_repeat": 1, "oof_all_one": true, "oof_n_variants": ["A", "B", "C", "D"], "phase_cache_one_file_per_patient": true, "phase_split_rule": "phases are generated PER PATIENT from splits.json; a patient's 4 phases are always in the same fold by construction", "budget_parity": {"steps_epoch_B": [40.0], "steps_epoch_C": [40.0], "steps_epoch_equal": true, "steps_total_mean_B": 1381.3, "steps_total_mean_C": 1376.0, "epochs_mean_B": 34.5, "epochs_mean_C": 34.4, "note": "steps/epoch identical by construction (same inner split + batch); total steps differ only through the shared early-stopping rule; patient contribution = 1 sample per patient per epoch in every variant"}}
+[summary]
+variant           kind  n_folds  acc_mean  acc_std  bacc_mean  bacc_std  f1_mean  f1_std  epochs_mean  steps_total_mean  train_s_total  vram_max_mb  rep_acc  rep_bacc  rep_f1  n_repeats                                  source
+      A control-reused       15    0.3561   0.0366     0.1921    0.0239   0.1338  0.0261      34.8000               NaN         1591.3         63.0   0.3562    0.1924  0.1415          3 step25b C=151 (reused, never retrained)
+      B        variant       15    0.3547   0.0417     0.1910    0.0260   0.1285  0.0241      34.5333         1381.3333          765.6         63.1   0.3547    0.1914  0.1337          3                                 step25i
+      C        variant       15    0.3454   0.0425     0.1879    0.0249   0.1284  0.0267      34.4000         1376.0000          756.6         63.1   0.3455    0.1882  0.1374          3                                 step25i
+      D        variant       15    0.3454   0.0425     0.1879    0.0249   0.1284  0.0267      34.4000         1376.0000            0.0         63.1   0.3455    0.1882  0.1374          3  TTA over 4 phases of the trained C net
+[log] step25i entry already present -> not duplicated

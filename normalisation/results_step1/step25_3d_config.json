@@ -1,0 +1,67 @@
+{
+ "experiment_id": "step25_3d",
+ "date": "16.12.2026",
+ "task": "pilot compact 3D-CNN, screening blocks 0-14",
+ "architecture": {
+  "layers": [
+   "Input B x 1 x 151 x 64 x 64 (wavelength axis = depth)",
+   "Conv3d 1->8, (7,3,3), stride (2,1,1), pad (3,1,1) + GroupNorm(8) + GELU + MaxPool3d(2,2,2)",
+   "Conv3d 8->16, (5,3,3), pad (2,1,1) + GroupNorm(8) + GELU + MaxPool3d(2,2,2)",
+   "Conv3d 16->32, (3,3,3), pad (1,1,1) + GroupNorm(8) + GELU",
+   "AdaptiveAvgPool3d(4,1,1) -> Flatten(128) -> Linear 128->64 + GELU + Dropout(0.3) -> Linear 64->8"
+  ],
+  "n_groups": 8,
+  "dropout": 0.3,
+  "n_params": 29032,
+  "group_norm_justification": "8 divides every channel count (8/16/32) and matches step25b N_GROUPS=8; 1/2/4 channels per group in conv1/2/3 (conv1 is instance-norm-like with affine)"
+ },
+ "input": {
+  "shape": "B x 1 x 151 x 64 x 64",
+  "wavelength_axis": "depth of the 3D input (NOT tissue depth)",
+  "normalisation": "/255 -> float32 on the fly from float16 cache (IDENTICAL to step25b for comparability)",
+  "source": "results_step1/step25a_roi/<pid>.npz (roi + mask)"
+ },
+ "training": {
+  "optimizer": "AdamW",
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "batch": 8,
+  "effective_batch": "= batch (no gradient accumulation; reduced and recorded if OOM)",
+  "amp": true,
+  "max_epochs": 50,
+  "patience": 10,
+  "selection": "inner-val balanced accuracy",
+  "ce_weights": "1/sqrt(n_c) on INNER TRAIN only, normalised to mean 1",
+  "inner_val": "StratifiedShuffleSplit test_size=0.15, random_state=SEED+split (as step9)",
+  "augmentation": "one rot90/flip per sample, same for all channels (no phase aug = 25i)",
+  "seed": 42
+ },
+ "protocol": {
+  "configs": "single: C=151 IS the 3D input (the task defines no channel variants for 3D)",
+  "blocks_screening": "0-14 (3 repeats of 5)",
+  "seeds": 1,
+  "oof": "mean of probabilities over the repeat's 5 test folds (same scheme as step25b)",
+  "controls": "RF+H2 (step25b_rf_control.csv, bacc 0.3324) and 2D-CNN C=151 (step25b, bacc 0.1921) on the SAME 15 blocks",
+  "family": "Holm family = 3: (3D vs RF+H2) x acc/bacc/f1; 3D vs 2D-CNN is DESCRIPTIVE only",
+  "screening": "EXPLORATORY: strong conclusions only for finalists on 50 blocks",
+  "selection_rule": "never select by a single high fold; a 3D loss = these concrete configurations, not a refutation of all 3D nets"
+ },
+ "resume": {
+  "folds": "step25_3d_folds.csv (skip done splits)",
+  "probas": "step25_3d_cache/proba_3d.npz",
+  "checkpoints": "step25_3d_cache/ckpt_split*.pt"
+ },
+ "run_args": {
+  "blocks": "0:15",
+  "epochs": 50,
+  "batch": 8
+ },
+ "results": {
+  "blocks": "0-14",
+  "n_folds": 15,
+  "n_params": 29032,
+  "vram_max_mb": 388.5,
+  "train_s_total": 1013.2,
+  "batch_recorded": 8
+ }
+}

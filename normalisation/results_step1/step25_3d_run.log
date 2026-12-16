@@ -1,0 +1,56 @@
+[save] step25_3d_config.json
+[smoke] device=cuda NVIDIA GeForce RTX 3060 Ti
+[smoke] in (3, 1, 151, 64, 64) -> out (3, 8), params=29032 OK
+[smoke] grad sum |g| = 221.171 over 16 tensors (loss 2.0778)
+[smoke] overfit losses: 2.0657 1.9404 1.8970 1.8109 1.7817 OK
+[smoke] VRAM (max_memory_allocated) = 388.4 MB
+[smoke] 2.26 s/epoch -> ETA ~28.3 min / 15 folds
+[save] step25_3d_smoke.csv
+[smoke] ALL CHECKS PASSED
+[save] step25_3d_config.json
+[cfg] 3D-CNN params=29032 batch=8 epochs<=50 blocks 0-14 seed 42 mode=roi(/255)
+[3D] split 0: early stop at epoch 37 (best 27, val bacc 0.2203)
+[3D] split 0: acc 0.340 bacc 0.188 f1 0.127 | ep 37 best 27 | 84s vram 388MB | wall 85s
+[3D] split 1: early stop at epoch 27 (best 17, val bacc 0.1719)
+[3D] split 1: acc 0.351 bacc 0.191 f1 0.119 | ep 27 best 17 | 61s vram 388MB | wall 61s
+[3D] split 2: early stop at epoch 36 (best 26, val bacc 0.2038)
+[3D] split 2: acc 0.344 bacc 0.187 f1 0.132 | ep 36 best 26 | 81s vram 388MB | wall 82s
+[3D] split 3: early stop at epoch 31 (best 21, val bacc 0.2422)
+[3D] split 3: acc 0.398 bacc 0.211 f1 0.137 | ep 31 best 21 | 68s vram 388MB | wall 68s
+[3D] split 4: acc 0.387 bacc 0.237 f1 0.195 | ep 50 best 47 | 108s vram 388MB | wall 108s
+[3D] split 5: early stop at epoch 25 (best 15, val bacc 0.2250)
+[3D] split 5: acc 0.404 bacc 0.217 f1 0.143 | ep 25 best 15 | 53s vram 388MB | wall 54s
+[3D] split 6: early stop at epoch 34 (best 24, val bacc 0.2141)
+[3D] split 6: acc 0.404 bacc 0.215 f1 0.140 | ep 34 best 24 | 73s vram 388MB | wall 73s
+[3D] split 7: early stop at epoch 47 (best 37, val bacc 0.2081)
+[3D] split 7: acc 0.344 bacc 0.177 f1 0.120 | ep 47 best 37 | 101s vram 388MB | wall 101s
+[3D] split 8: early stop at epoch 20 (best 10, val bacc 0.1662)
+[3D] split 8: acc 0.376 bacc 0.191 f1 0.128 | ep 20 best 10 | 42s vram 388MB | wall 43s
+[3D] split 9: early stop at epoch 24 (best 14, val bacc 0.2038)
+[3D] split 9: acc 0.290 bacc 0.148 f1 0.094 | ep 24 best 14 | 51s vram 388MB | wall 51s
+[3D] split 10: early stop at epoch 33 (best 23, val bacc 0.1906)
+[3D] split 10: acc 0.404 bacc 0.218 f1 0.163 | ep 33 best 23 | 71s vram 388MB | wall 71s
+[3D] split 11: early stop at epoch 28 (best 18, val bacc 0.2422)
+[3D] split 11: acc 0.351 bacc 0.180 f1 0.119 | ep 28 best 18 | 60s vram 388MB | wall 60s
+[3D] split 12: early stop at epoch 35 (best 25, val bacc 0.2074)
+[3D] split 12: acc 0.355 bacc 0.192 f1 0.133 | ep 35 best 25 | 75s vram 388MB | wall 75s
+[3D] split 13: early stop at epoch 16 (best 6, val bacc 0.1960)
+[3D] split 13: acc 0.344 bacc 0.189 f1 0.121 | ep 16 best 6 | 34s vram 388MB | wall 35s
+[3D] split 14: early stop at epoch 24 (best 14, val bacc 0.2266)
+[3D] split 14: acc 0.344 bacc 0.182 f1 0.115 | ep 24 best 14 | 52s vram 388MB | wall 52s
+[save] step25_3d_oof.csv
+[tests]              pair metric  a_mean  b_mean   delta       t      p  n_folds                    family  p_holm                                                                                                                     note
+      3D vs RF+H2    acc  0.3625  0.4103 -0.0477 -1.7004 0.1111       15             HOLM_FAMILY_3  0.1111 HOLM family = 3 (3D vs RF+H2 x acc/bacc/f1); SCREENING = exploratory, strong conclusions only for finalists on 50 blocks
+      3D vs RF+H2   bacc  0.1948  0.3324 -0.1376 -5.1806 0.0001       15             HOLM_FAMILY_3  0.0003 HOLM family = 3 (3D vs RF+H2 x acc/bacc/f1); SCREENING = exploratory, strong conclusions only for finalists on 50 blocks
+      3D vs RF+H2     f1  0.1326  0.3157 -0.1832 -8.0927 0.0000       15             HOLM_FAMILY_3  0.0000 HOLM family = 3 (3D vs RF+H2 x acc/bacc/f1); SCREENING = exploratory, strong conclusions only for finalists on 50 blocks
+3D vs 2D-CNN C151    acc  0.3625  0.3561  0.0064  0.2889 0.7769       15 DESCRIPTIVE_not_in_family     NaN                      DESCRIPTIVE only: 3D vs 2D-CNN is NOT in the Holm family (task); p is raw, no claim of significance
+3D vs 2D-CNN C151   bacc  0.1948  0.1921  0.0027  0.1674 0.8694       15 DESCRIPTIVE_not_in_family     NaN                      DESCRIPTIVE only: 3D vs 2D-CNN is NOT in the Holm family (task); p is raw, no claim of significance
+3D vs 2D-CNN C151     f1  0.1326  0.1338 -0.0012 -0.0623 0.9512       15 DESCRIPTIVE_not_in_family     NaN                      DESCRIPTIVE only: 3D vs 2D-CNN is NOT in the Holm family (task); p is raw, no claim of significance
+[save] step25_3d_learning_curves.csv/.png
+[summary]
+                 model        kind  n_folds  params  acc_mean  acc_std  bacc_mean  bacc_std  f1_mean  f1_std  train_s_total  vram_max_mb  rep_acc  rep_bacc  rep_f1  n_repeats
+    3D-CNN (step25_3d)        main       15 29032.0    0.3625   0.0323     0.1948    0.0217   0.1326  0.0232         1013.2        388.5   0.3626    0.1949  0.1349          3
+       RF+H2 (control)     control       15     NaN    0.4103   0.0577     0.3324    0.0508   0.3157  0.0445            NaN          NaN   0.4104    0.3325  0.3183          3
+2D-CNN C=151 (step25b) descriptive       15 30440.0    0.3561   0.0366     0.1921    0.0239   0.1338  0.0261         1591.3         63.0   0.3562    0.1924  0.1415          3
+[save] step25_3d_config.json (results block updated)
+[log] appended step25_3d entry to experiments_log.md

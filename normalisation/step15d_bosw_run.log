@@ -1,0 +1,202 @@
+﻿[run] stage=['all'] blocks=0:50 full=True cache=step15d_bosw_cache
+╨Ю╨▒╤Й╨╕╤Е ╨┐╨░╤Ж╨╕╨╡╨╜╤В╨╛╨▓ ╨▓╨╛ ╨▓╤Б╨╡╤Е ╤Д╨░╨╣╨╗╨░╤Е: 467
+Med+ABCD: ╨┐╤А╨╕╨╖╨╜╨░╨║╨╛╨▓ 157
+dMed+ABCD: ╨┐╤А╨╕╨╖╨╜╨░╨║╨╛╨▓ 157
+Std+ABCD: ╨┐╤А╨╕╨╖╨╜╨░╨║╨╛╨▓ 157
+[ctx] n_train=373.6 n_test=93.4 K=64 (fixed by step20b-fix inner CV)
+[check r=0] rebuilt pool == step20b-fix pool: X=True counts=True offsets=True max|diff|=0.000e+00 rows=450765
+[pool r=1] loaded pool_r1.npz rows=445099 manifest=467
+[pool r=3] loaded pool_r3.npz rows=431906 manifest=467
+[t+5s, stage 5s] pool (r=0 bitwise check + r=1,3 rebuild)
+[pool r=1] loaded pool_r1.npz rows=445099 manifest=467
+[pool r=3] loaded pool_r3.npz rows=431906 manifest=467
+[fold r=1 02] PCA+KMeans K=64 done in 5s (train px=356403)
+[fold r=1 03] PCA+KMeans K=64 done in 3s (train px=357957)
+[fold r=1 04] PCA+KMeans K=64 done in 4s (train px=356025)
+[fold r=1 05] PCA+KMeans K=64 done in 3s (train px=354384)
+[fold r=1 06] PCA+KMeans K=64 done in 5s (train px=354242)
+[fold r=1 07] PCA+KMeans K=64 done in 4s (train px=356060)
+[fold r=1 08] PCA+KMeans K=64 done in 3s (train px=359388)
+[fold r=1 09] PCA+KMeans K=64 done in 4s (train px=356322)
+[fold r=1 10] PCA+KMeans K=64 done in 3s (train px=354955)
+[fold r=1 11] PCA+KMeans K=64 done in 3s (train px=357613)
+[fold r=1 12] PCA+KMeans K=64 done in 4s (train px=355459)
+[fold r=1 13] PCA+KMeans K=64 done in 2s (train px=353507)
+[fold r=1 14] PCA+KMeans K=64 done in 2s (train px=358862)
+[fold r=1 15] PCA+KMeans K=64 done in 3s (train px=355137)
+[fold r=1 16] PCA+KMeans K=64 done in 4s (train px=355487)
+[fold r=1 17] PCA+KMeans K=64 done in 3s (train px=356122)
+[fold r=1 18] PCA+KMeans K=64 done in 4s (train px=357405)
+[fold r=1 19] PCA+KMeans K=64 done in 4s (train px=356245)
+[fold r=1 20] PCA+KMeans K=64 done in 3s (train px=355512)
+[fold r=1 21] PCA+KMeans K=64 done in 3s (train px=353486)
+[fold r=1 22] PCA+KMeans K=64 done in 3s (train px=356664)
+[fold r=1 23] PCA+KMeans K=64 done in 4s (train px=359984)
+[fold r=1 24] PCA+KMeans K=64 done in 4s (train px=354750)
+[fold r=1 25] PCA+KMeans K=64 done in 4s (train px=358047)
+[fold r=1 26] PCA+KMeans K=64 done in 3s (train px=354674)
+[fold r=1 27] PCA+KMeans K=64 done in 4s (train px=354533)
+[fold r=1 28] PCA+KMeans K=64 done in 2s (train px=356313)
+[fold r=1 29] PCA+KMeans K=64 done in 3s (train px=356829)
+[fold r=1 30] PCA+KMeans K=64 done in 2s (train px=356033)
+[fold r=1 31] PCA+KMeans K=64 done in 3s (train px=353937)
+[fold r=1 32] PCA+KMeans K=64 done in 4s (train px=356106)
+[fold r=1 33] PCA+KMeans K=64 done in 3s (train px=356903)
+[fold r=1 34] PCA+KMeans K=64 done in 2s (train px=357417)
+[fold r=1 35] PCA+KMeans K=64 done in 4s (train px=354781)
+[fold r=1 36] PCA+KMeans K=64 done in 3s (train px=356084)
+[fold r=1 37] PCA+KMeans K=64 done in 3s (train px=356311)
+[fold r=1 38] PCA+KMeans K=64 done in 4s (train px=356922)
+[fold r=1 39] PCA+KMeans K=64 done in 4s (train px=356298)
+[fold r=1 40] PCA+KMeans K=64 done in 4s (train px=355008)
+[fold r=1 41] PCA+KMeans K=64 done in 3s (train px=356833)
+[fold r=1 42] PCA+KMeans K=64 done in 4s (train px=354501)
+[fold r=1 43] PCA+KMeans K=64 done in 4s (train px=357098)
+[fold r=1 44] PCA+KMeans K=64 done in 3s (train px=356956)
+[fold r=1 45] PCA+KMeans K=64 done in 3s (train px=356817)
+[fold r=1 46] PCA+KMeans K=64 done in 4s (train px=355158)
+[fold r=1 47] PCA+KMeans K=64 done in 3s (train px=354590)
+[fold r=1 48] PCA+KMeans K=64 done in 4s (train px=357993)
+[fold r=1 49] PCA+KMeans K=64 done in 4s (train px=355838)
+[fold r=3 02] PCA+KMeans K=64 done in 2s (train px=345105)
+[fold r=3 03] PCA+KMeans K=64 done in 4s (train px=347836)
+[fold r=3 04] PCA+KMeans K=64 done in 4s (train px=345352)
+[fold r=3 05] PCA+KMeans K=64 done in 3s (train px=342553)
+[fold r=3 06] PCA+KMeans K=64 done in 4s (train px=344150)
+[fold r=3 07] PCA+KMeans K=64 done in 2s (train px=346064)
+[fold r=3 08] PCA+KMeans K=64 done in 4s (train px=349857)
+[fold r=3 09] PCA+KMeans K=64 done in 3s (train px=345000)
+[fold r=3 10] PCA+KMeans K=64 done in 4s (train px=344620)
+[fold r=3 11] PCA+KMeans K=64 done in 2s (train px=346162)
+[fold r=3 12] PCA+KMeans K=64 done in 4s (train px=345803)
+[fold r=3 13] PCA+KMeans K=64 done in 3s (train px=342959)
+[fold r=3 14] PCA+KMeans K=64 done in 3s (train px=348080)
+[fold r=3 15] PCA+KMeans K=64 done in 4s (train px=344738)
+[fold r=3 16] PCA+KMeans K=64 done in 3s (train px=345051)
+[fold r=3 17] PCA+KMeans K=64 done in 4s (train px=345816)
+[fold r=3 18] PCA+KMeans K=64 done in 4s (train px=346789)
+[fold r=3 19] PCA+KMeans K=64 done in 3s (train px=345230)
+[fold r=3 20] PCA+KMeans K=64 done in 3s (train px=345138)
+[fold r=3 21] PCA+KMeans K=64 done in 2s (train px=342032)
+[fold r=3 22] PCA+KMeans K=64 done in 3s (train px=346733)
+[fold r=3 23] PCA+KMeans K=64 done in 3s (train px=349357)
+[fold r=3 24] PCA+KMeans K=64 done in 2s (train px=344364)
+[fold r=3 25] PCA+KMeans K=64 done in 4s (train px=349023)
+[fold r=3 26] PCA+KMeans K=64 done in 3s (train px=343582)
+[fold r=3 27] PCA+KMeans K=64 done in 3s (train px=343596)
+[fold r=3 28] PCA+KMeans K=64 done in 3s (train px=346037)
+[fold r=3 29] PCA+KMeans K=64 done in 2s (train px=345386)
+[fold r=3 30] PCA+KMeans K=64 done in 4s (train px=345988)
+[fold r=3 31] PCA+KMeans K=64 done in 4s (train px=342937)
+[fold r=3 32] PCA+KMeans K=64 done in 3s (train px=345724)
+[fold r=3 33] PCA+KMeans K=64 done in 3s (train px=346526)
+[fold r=3 34] PCA+KMeans K=64 done in 3s (train px=346449)
+[fold r=3 35] PCA+KMeans K=64 done in 2s (train px=343736)
+[fold r=3 36] PCA+KMeans K=64 done in 4s (train px=345697)
+[fold r=3 37] PCA+KMeans K=64 done in 3s (train px=346492)
+[fold r=3 38] PCA+KMeans K=64 done in 3s (train px=346821)
+[fold r=3 39] PCA+KMeans K=64 done in 3s (train px=344878)
+[fold r=3 40] PCA+KMeans K=64 done in 3s (train px=344025)
+[fold r=3 41] PCA+KMeans K=64 done in 3s (train px=347378)
+[fold r=3 42] PCA+KMeans K=64 done in 4s (train px=344496)
+[fold r=3 43] PCA+KMeans K=64 done in 2s (train px=345912)
+[fold r=3 44] PCA+KMeans K=64 done in 2s (train px=345813)
+[fold r=3 45] PCA+KMeans K=64 done in 3s (train px=346669)
+[fold r=3 46] PCA+KMeans K=64 done in 4s (train px=346159)
+[fold r=3 47] PCA+KMeans K=64 done in 3s (train px=342359)
+[fold r=3 48] PCA+KMeans K=64 done in 3s (train px=346749)
+[fold r=3 49] PCA+KMeans K=64 done in 3s (train px=345688)
+[t+321s, stage 316s] fold features (r=1,3 x 50 blocks)
+[pool r=1] loaded pool_r1.npz rows=445099 manifest=467
+[pool r=3] loaded pool_r3.npz rows=431906 manifest=467
+[check r=0 BoSW] folds vs step20b-fix res_bosw_only_K64: max|diff|=5.551e-17
+[summary] BoSW_r0: bacc=0.3606+-0.0398 acc=0.4413 f1=0.3396 diag15=0.3609
+    RF/BoSW r=1 block 10/50 (3s)
+    RF/BoSW r=1 block 20/50 (6s)
+    RF/BoSW r=1 block 30/50 (9s)
+    RF/BoSW r=1 block 40/50 (12s)
+    RF/BoSW r=1 block 50/50 (15s)
+[summary] BoSW_r1: bacc=0.3484+-0.0491 acc=0.4306 f1=0.3322 diag15=0.3473
+    RF/BoSW r=3 block 10/50 (3s)
+    RF/BoSW r=3 block 20/50 (6s)
+    RF/BoSW r=3 block 30/50 (9s)
+    RF/BoSW r=3 block 40/50 (12s)
+    RF/BoSW r=3 block 50/50 (15s)
+[summary] BoSW_r3: bacc=0.3559+-0.0416 acc=0.4400 f1=0.3382 diag15=0.3595
+[check r=0 H2+BoSW] folds vs step20b-fix res_h2_bosw_K64: max|diff|=5.551e-17
+[summary] H2+BoSW_r0: bacc=0.3534+-0.0382 acc=0.4257 f1=0.3333 diag15=0.3464
+    RF/H2+BoSW r=1 block 10/50 (3s)
+    RF/H2+BoSW r=1 block 20/50 (6s)
+    RF/H2+BoSW r=1 block 30/50 (9s)
+    RF/H2+BoSW r=1 block 40/50 (12s)
+    RF/H2+BoSW r=1 block 50/50 (15s)
+[summary] H2+BoSW_r1: bacc=0.3461+-0.0320 acc=0.4203 f1=0.3294 diag15=0.3400
+    RF/H2+BoSW r=3 block 10/50 (3s)
+    RF/H2+BoSW r=3 block 20/50 (6s)
+    RF/H2+BoSW r=3 block 30/50 (9s)
+    RF/H2+BoSW r=3 block 40/50 (12s)
+    RF/H2+BoSW r=3 block 50/50 (15s)
+[summary] H2+BoSW_r3: bacc=0.3481+-0.0350 acc=0.4177 f1=0.3311 diag15=0.3517
+[save] step15d_bosw_folds.csv (300), step15d_bosw_summary.csv (6), step15d_bosw_oof.csv (28020 rows, variants=['BoSW_r0', 'BoSW_r1', 'BoSW_r3', 'H2+BoSW_r0', 'H2+BoSW_r1', 'H2+BoSW_r3'])
+[t+384s, stage 63s] main RF run
+[check] old-12 recomputed vs step15d_tests.csv: max|dp|=6.398e-06 max|ddelta|=4.000e-07
+[tests] family 'step15d_v2_24' (24): significant Holm<0.05 = 0/24
+    SNVABCD  r=3 bacc delta=+0.0250 t=+1.421 p=0.161769 holm=1.000000 
+    SNVABCD  r=3 f1   delta=+0.0251 t=+1.398 p=0.168433 holm=1.000000 
+    SNVABCD  r=3 acc  delta=+0.0251 t=+1.187 p=0.240965 holm=1.000000 
+    H2       r=3 bacc delta=+0.0140 t=+0.855 p=0.396740 holm=1.000000 
+    H2       r=3 f1   delta=+0.0130 t=+0.827 p=0.412138 holm=1.000000 
+    H2       r=3 acc  delta=+0.0137 t=+0.775 p=0.442317 holm=1.000000 
+    BoSW     r=1 bacc delta=-0.0122 t=-0.639 p=0.525819 holm=1.000000 
+    H2       r=1 bacc delta=+0.0070 t=+0.599 p=0.552210 holm=1.000000 
+    H2+BoSW  r=1 bacc delta=-0.0074 t=-0.545 p=0.588134 holm=1.000000 
+    SNVABCD  r=1 f1   delta=+0.0084 t=+0.512 p=0.611242 holm=1.000000 
+    SNVABCD  r=1 bacc delta=+0.0081 t=+0.511 p=0.611870 holm=1.000000 
+    BoSW     r=1 acc  delta=-0.0107 t=-0.498 p=0.620439 holm=1.000000 
+    H2+BoSW  r=3 acc  delta=-0.0079 t=-0.486 p=0.628932 holm=1.000000 
+    H2       r=1 f1   delta=+0.0058 t=+0.461 p=0.647179 holm=1.000000 
+    H2       r=1 acc  delta=+0.0071 t=+0.456 p=0.650747 holm=1.000000 
+    H2+BoSW  r=3 bacc delta=-0.0054 t=-0.389 p=0.698609 holm=1.000000 
+    BoSW     r=1 f1   delta=-0.0075 t=-0.387 p=0.700749 holm=1.000000 
+    SNVABCD  r=1 acc  delta=+0.0069 t=+0.355 p=0.724274 holm=1.000000 
+    H2+BoSW  r=1 acc  delta=-0.0054 t=-0.305 p=0.761561 holm=1.000000 
+    H2+BoSW  r=1 f1   delta=-0.0039 t=-0.295 p=0.769076 holm=1.000000 
+    BoSW     r=3 bacc delta=-0.0047 t=-0.268 p=0.789652 holm=1.000000 
+    H2+BoSW  r=3 f1   delta=-0.0022 t=-0.169 p=0.866392 holm=1.000000 
+    BoSW     r=3 f1   delta=-0.0015 t=-0.084 p=0.933274 holm=1.000000 
+    BoSW     r=3 acc  delta=-0.0013 t=-0.065 p=0.948219 holm=1.000000 
+[save] step15d_bosw_tests_full24.csv (24 rows, raw p, Holm over 24)
+[t+384s, stage 0s] family of 24
+[pool r=1] loaded pool_r1.npz rows=445099 manifest=467
+[pool r=3] loaded pool_r3.npz rows=431906 manifest=467
+[inner r] split 00 loaded from cache
+[inner r] split 01 loaded from cache
+[inner r] split 02 done in 27s
+[inner r] split 03 done in 27s
+[inner r] split 04 done in 26s
+[inner r] split 05 done in 27s
+[inner r] split 06 done in 26s
+[inner r] split 07 done in 26s
+[inner r] split 08 done in 26s
+[inner r] split 09 done in 27s
+[inner r] split 10 done in 27s
+[inner r] split 11 done in 26s
+[inner r] split 12 done in 26s
+[inner r] split 13 done in 25s
+[inner r] split 14 done in 27s
+[inner r] BoSW chosen radius counts over 15 blocks: {0: 4, 1: 5, 3: 6}
+[inner r] H2+BoSW chosen radius counts over 15 blocks: {0: 3, 1: 4, 3: 8}
+[save] step15d_bosw_k_inner_radius.csv (96 rows)
+[t+728s, stage 344s] inner-CV radius (blocks 0-14)
+[pool r=1] loaded pool_r1.npz rows=445099 manifest=467
+[pool r=3] loaded pool_r3.npz rows=431906 manifest=467
+[qc] eroded pixel sets vs step15d_mask_qc: n_kept equal=True n_used equal=True fallback equal=True
+[qc] r=0: fallback(<200 px)=0 -> - | empty=0 small_orig=0 median_area_ratio=1.0000 rows=450765
+[qc] r=1: fallback(<200 px)=2 -> 130739,317452 | empty=0 small_orig=0 median_area_ratio=0.9388 rows=445099
+[qc] r=3: fallback(<200 px)=7 -> 10412,130739,317452,42693,53258,671813,685169 | empty=0 small_orig=0 median_area_ratio=0.8213 rows=431906
+[qc] fallback counters r=1: 2 (step15d: 2), r=3: 7 (step15d: 7)
+[qc] sum(fractions)==1 verified for 150 fold x radius matrices (max |sum-1| = 2.220e-16), no NaN
+[save] step15d_bosw_pool_qc.csv (1401 rows)
+[t+729s, stage 1s] pool QC + sum(f)==1
+[log] experiments_log.md updated (experiment_id=step15d_bosw)
+[done] total 729s (12.2 min)
