@@ -25,6 +25,8 @@ DF_MAP = {
     "step22b_tests.csv": 49,
     "step2_tests.csv": 49,
     "step9b_G5_E30_w1.0_ls0.1_lr0.001_val_s1_b30-45_tests.csv": 14,
+    "step25b_tests.csv": 14,
+    "step25_3d_tests.csv": 14,
 }
 
 

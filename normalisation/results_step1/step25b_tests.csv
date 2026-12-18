@@ -1,10 +1,10 @@
 config,metric,cnn_mean,rf_mean,delta,t,p,n_folds,p_holm,note
-C151,acc,0.35612,0.41026,-0.05414,-1.81526,0.09096,15,0.18192,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
-C151,bacc,0.19213,0.33241,-0.14028,-5.01353,0.00019,15,0.00095,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
-C151,f1,0.13379,0.31573,-0.18194,-6.98934,1e-05,15,4e-05,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
-C31,acc,0.34266,0.41026,-0.0676,-1.69774,0.11166,15,0.18192,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
-C31,bacc,0.18387,0.33241,-0.14854,-4.3073,0.00072,15,0.00217,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
-C31,f1,0.12495,0.31573,-0.19078,-6.29126,2e-05,15,0.00012,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
-C3,acc,0.26336,0.41026,-0.14689,-4.78724,0.00029,15,0.00116,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
-C3,bacc,0.12568,0.33241,-0.20673,-7.12016,1e-05,15,4e-05,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
-C3,f1,0.05674,0.31573,-0.25899,-11.52401,0.0,15,0.0,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
+C151,acc,0.35612,0.41026,-0.05414,-1.81526,0.09096010112739264,15,0.18192020225478528,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
+C151,bacc,0.19213,0.33241,-0.14028,-5.01353,0.00018969773057835582,15,0.0009484886528917791,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
+C151,f1,0.13379,0.31573,-0.18194,-6.98934,6.354300134553161e-06,15,4.4480100941872124e-05,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
+C31,acc,0.34266,0.41026,-0.0676,-1.69774,0.1116638538914751,15,0.18192020225478528,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
+C31,bacc,0.18387,0.33241,-0.14854,-4.3073,0.0007232586318818074,15,0.002169775895645422,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
+C31,f1,0.12495,0.31573,-0.19078,-6.29126,1.9842414084729803e-05,15,0.00011905448450837881,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
+C3,acc,0.26336,0.41026,-0.14689,-4.78724,0.0002894253646412429,15,0.0011577014585649715,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
+C3,bacc,0.12568,0.33241,-0.20673,-7.12016,5.170927049117283e-06,15,4.136741639293826e-05,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
+C3,f1,0.05674,0.31573,-0.25899,-11.52401,1.5697302900130245e-08,15,1.412757261011722e-07,SCREENING = exploratory (task): strong conclusions only for finalists on 50 blocks
