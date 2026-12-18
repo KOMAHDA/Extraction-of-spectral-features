@@ -1,0 +1,20 @@
+check,expected,observed,ok
+"no duplicate keys (task,method,repeat,fold,patient_key)",0,0,True
+row count MM_vs_NE,7160,7160,True
+row count MM_vs_rest,18680,18680,True
+row count malignant_vs_benign,18680,18680,True
+each patient exactly 10 rows per method (MM_vs_rest),467 patients x 4 methods x 10,"1868 keys, min=10 max=10",True
+y_true constant per patient (MM_vs_rest),1,1,True
+chosen_threshold == thresholds.csv new rule (MM_vs_rest),max diff 0,0.000e+00,True
+spec/sens_realized recomputable from binary_oof (MM_vs_rest),max diff 0,0.000e+00,True
+each patient exactly 10 rows per method (MM_vs_NE),179 patients x 4 methods x 10,"716 keys, min=10 max=10",True
+y_true constant per patient (MM_vs_NE),1,1,True
+chosen_threshold == thresholds.csv new rule (MM_vs_NE),max diff 0,0.000e+00,True
+spec/sens_realized recomputable from binary_oof (MM_vs_NE),max diff 0,0.000e+00,True
+each patient exactly 10 rows per method (malignant_vs_benign),467 patients x 4 methods x 10,"1868 keys, min=10 max=10",True
+y_true constant per patient (malignant_vs_benign),1,1,True
+chosen_threshold == thresholds.csv new rule (malignant_vs_benign),max diff 0,0.000e+00,True
+spec/sens_realized recomputable from binary_oof (malignant_vs_benign),max diff 0,0.000e+00,True
+score_type is decision_function for all rows,decision_function,decision_function,True
+no NaN in the export,0,0,True
+y_pred == (score >= chosen_threshold),all rows,True,True

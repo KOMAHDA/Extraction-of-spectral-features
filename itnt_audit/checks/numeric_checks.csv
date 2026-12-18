@@ -1,0 +1,18 @@
+check,hypothesis,description,n_units,n_differing,n_total,n_cells_differing,n_cells_total,max_abs_diff,mean_of_repeats,sd_of_repeats,mean_of_50_blocks,diff
+a1_median_raw,(a) non-trimmed vs tmed,"per-patient median spectrum, features CSV vs step13 tmed (5% brightness trimming); threshold 1e-12",patient,419.0,467.0,5491.0,70517.0,82.0,,,,
+a2_snv_of_medians,(a) non-trimmed vs tmed,"SNV(median_CSV) vs SNV(tmed), i.e. the 151 spectral columns actually fed to RF; threshold 1e-12 (35 patients with identical medians show only <=7e-16 summation noise of the vectorised mean/std and are NOT counted)",patient,419.0,467.0,62971.0,70517.0,1.1564161691464685,,,,
+a3_abcd_identical,(a) control,ABCD block of B and H1 must be the same source column (features CSV),column,0.0,6.0,0.0,2802.0,0.0,,,,
+b1_snv_float32_vs_float64_patient1,(b) float,SNV(tmed[0]) in float64 vs the same values cast to float32 (ids[0]=first patient of load_all),feature,151.0,151.0,151.0,151.0,7.998733053682372e-08,,,,
+b2_snv_float32_vs_float64_cohort,(b) float,"SNV of the CSV median in float64 vs cast to float32, whole cohort (467 x 151)",patient,467.0,467.0,70512.0,70517.0,1.1906291375041178e-07,,,,
+b3_H1_matrix_float32_vs_float64,(b) float,the complete 157-col H1 matrix of step15g (float64) vs step15d (cast to float32),patient,467.0,467.0,72374.0,73319.0,1.8981933607165047e-06,,,,
+b4_H2_matrix_float32_vs_float64,(b) float,the complete 250-col H2 matrix of step15a (float64) vs step15d (cast to float32),patient,467.0,467.0,107501.0,116750.0,1.8981933607165047e-06,,,,
+c_pooled_vs_blocks_base,(c) mean of blocks vs pooled repeat,bacc of the 10 repeats with the 5 test parts pooled on 467 patients,,,,,,,0.29599273266767695,0.007128626351037936,0.2959444028194028,4.8329848274131226e-05
+c_pooled_vs_blocks_h2,(c) mean of blocks vs pooled repeat,bacc of the 10 repeats with the 5 test parts pooled on 467 patients,,,,,,,0.3342155403275368,0.015494811124698162,0.3342578434637258,-4.23031361889703e-05
+d6_patient_order,(d) row order,results_step1/patient_ids.csv vs load_all() order,patient,0.0,467.0,0.0,467.0,,,,,
+d7_splits_json,(d) splits,splits.json n=467 and 50 blocks,file,0.0,1.0,0.0,1.0,,,,,
+d8_class_order,(d) classes,classes.json vs le.classes_,class,0.0,8.0,0.0,8.0,,,,,
+d1_mask_area_vs_audit,(d) masks,PNG>127 area vs patient_audit.mask_area,patient,0.0,467.0,0.0,467.0,,,,,
+d2_mask_file_rule,(d) masks,pixels/<pid>.npz mask_file = first alphabetically among the patient's masks (step6a rule),patient,0.0,467.0,0.0,467.0,,,,,
+d3_n_masks_vs_audit,(d) masks,number of mask files on disk vs patient_audit.n_masks (4 patients must have 2),patient,0.0,467.0,0.0,467.0,,,,,
+d4_unique_mask_hashes,(d) masks,unique SHA-256 values among the 467 masks,patient,0.0,467.0,0.0,467.0,,,,,
+d5_hole_filling_patients,(d) masks,patients with n_added>0 in pixels/extract_report.csv (task: 29),patient,29.0,467.0,29.0,467.0,,,,,

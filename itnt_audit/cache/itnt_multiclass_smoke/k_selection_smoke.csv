@@ -1,0 +1,7 @@
+split,K,model,variant,inner_bacc_mean,inner_bacc_std,inner_bacc_p0,inner_bacc_p1,inner_bacc_p2,n_classes_inner_train,n_classes_inner_val,chosen,tie_rule,n_inner_parts,seed_rule
+0,16,RF,bosw_only,0.302506045153104,0.020381983628042378,0.32411742846525454,0.29977106227106226,0.2836296447229951,8;8;8,8;8;8,False,max mean inner bacc; exact tie -> smaller K,3,42 + split_id
+0,32,RF,bosw_only,0.32409757288273916,0.006387053019839246,0.3182081807081807,0.32319769602378295,0.3308868419162537,8;8;8,8;8;8,True,max mean inner bacc; exact tie -> smaller K,3,42 + split_id
+0,64,RF,bosw_only,0.3145256727737546,0.020260631458237675,0.316365397887137,0.2934079205818336,0.3338036998522932,8;8;8,8;8;8,False,max mean inner bacc; exact tie -> smaller K,3,42 + split_id
+1,16,RF,bosw_only,0.31946677221613284,0.05091034525647719,0.37474186441577745,0.30916016350798964,0.27449828872463145,8;8;8,8;8;8,False,max mean inner bacc; exact tie -> smaller K,3,42 + split_id
+1,32,RF,bosw_only,0.34081303275676683,0.03228935000234528,0.3677542867760259,0.30502136752136755,0.3496634439729069,8;8;8,8;8;8,False,max mean inner bacc; exact tie -> smaller K,3,42 + split_id
+1,64,RF,bosw_only,0.3587032248796955,0.028291121769347942,0.33087872272654884,0.38743894993895,0.3577920019735877,8;8;8,8;8;8,True,max mean inner bacc; exact tie -> smaller K,3,42 + split_id

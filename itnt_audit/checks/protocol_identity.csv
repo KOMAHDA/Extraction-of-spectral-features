@@ -1,0 +1,4 @@
+split,K,max_abs_diff_F,max_abs_diff_centroids,bitwise_identical,pool_rows,cache_version,note
+0,16,0.0,0.0,True,450765,step20b_fix_v1_no_padding,recomputed PCA(10)+MiniBatchKMeans with seed 42+0 on the REAL train pixels
+0,32,0.0,0.0,True,450765,step20b_fix_v1_no_padding,recomputed PCA(10)+MiniBatchKMeans with seed 42+0 on the REAL train pixels
+0,64,0.0,0.0,True,450765,step20b_fix_v1_no_padding,recomputed PCA(10)+MiniBatchKMeans with seed 42+0 on the REAL train pixels

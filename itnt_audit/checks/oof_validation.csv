@@ -1,0 +1,14 @@
+check,ok,detail
+rows_expected,1,got=28020 expected=28020
+unique_method_repeat_patient,1,duplicates=0
+no_missing_required_fields,1,missing=0
+y_true_constant_per_patient,1,patients with >1 label=0
+y_true_matches_source_labels,1,mismatch=0
+prob_columns_present_in_task_order,1,"order=NE,BCC,SK,PP,MM,HE,DF,SCC"
+probas_in_0_1,1,min=0 max=0.93
+probas_sum_1_tol_1e-6,1,max|sum-1|=2.22e-16
+each_patient_10x_per_method,1,min=10 max=10
+n_methods_6,1,"B,H,H1,HW,W,Wcv"
+chosen_K_empty_except_Wcv,1,non-empty=0
+chosen_K_in_16_32_64,1,"values=[np.int64(16), np.int64(32), np.int64(64)] (feature dims = K+3 = [np.int64(19), np.int64(35), np.int64(67)])"
+chosen_K_consistent_with_inner_cv,1,mismatch=0

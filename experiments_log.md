@@ -465,3 +465,133 @@
 | вывод | Скрининг ПОИСКОВЫЙ (15 блоков). Критерий ТЗ: при устойчивом выигрыше 0,008-0,015 bacc - проверка на 50 блоках (отдельным прогоном по команде, сейчас НЕ делалась); при отсутствии выигрыша - не включать в основной пайплайн. |
 | ресурс | генерация фаз (CPU) 103 с / 1.7 мин на 467 пациентов; обучение B+C 25.4 мин суммарно (GPU), VRAM max 63 МБ; ожидание GPU (шаг 25в) ~45 мин. |
 | сохранено | `step25i_config.json`, `step25i_phase_qc.csv`, `step25i_phase_examples.png`, `step25i_phases/` (npz), `step25i_folds.csv`, `step25i_summary.csv`, `step25i_oof.csv`, `step25i_phase_probs.csv`, `step25i_learning_curves.csv/.png`, `step25i_tests.csv`, `step25i_cache/`; лог `step25i_run.log` |
+
+---
+
+### 18.12.2026 - ИТНТ, разделы 01-02 (входные данные, выборка, разбиения) + экспорт статистики из 07
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `itnt_input` |
+| дата | 18.12.2026 |
+| шаг плана | ТЗ «ИТНТ_ТЗ_проверка_результатов», раздел 01 (п. «Восстановить состав выборки и разбиения») + пункт «Сверить экспорт статистики» из раздела 07 |
+| состояние проекта | git HEAD `9d0627e` (отчёт волн 5-6); код волны 6 - `4d023f3`; коммит волны 5 - `77d9fb9` |
+| что сделано | Создан каталог `itnt_audit/` (input, predictions, metrics, figures, checks, release). Новые скрипты `normalisation/itnt_audit_input.py`, `itnt_audit_splits.py`, `itnt_audit_stat.py` (исходные файлы и датасет читаются только для чтения). |
+| input/manifest.csv | 480 строк = 13 объектов (splits.json, метки features_median_abcde.csv, step13_features.npz H2 tmed/disp/idx, step19_features.npz, конфиги step20b_fix / 20b_fix_binary / 25б / 25в / 25и, прогнозы step15a_oof / 20b_fix_oof / 20b_fix_binary_oof / 15c_folds) + 467 масок; поля: relative_path, base, purpose, size_bytes, sha256 (hashlib, по байтам), version (git:9d0627e либо mtime). |
+| input/cohort.csv | 602 строки = 480 доступных (Изначальный датасет) + 122 «не установлено (нет на диске)»; included=467; 13 кандидатов с причинами (9 без регистрации куба, 3 в bad_ids, 1 - 467492, причина не установлена); 675495 - в 467, но исключён только из skin-ветки (rejected_final). Псевдонимы: patient_key=sha256(str(pid))[:12], lesion_key=patient_key_№ (у 4 пациентов с двумя масками оба ключа в lesion_keys_all, выбран - первый по sorted). |
+| input/key_mapping PRIVATE.csv | 480 строк pid<->key, помечен PRIVATE - не для статьи. |
+| checks/splits.csv | 50 блоков: n_train+n_test=467, пустое пересечение train/test (assert), числа 8 классов в train и test; 10 повторов: объединение 5 тестовых частей = 467 уникальных, каждый ровно 1 раз (assert). Нарушений: 0. |
+| checks/cohort_flow.csv | 602 -> 480 (-122: NE36 BCC27 SK24 PP7 MM15 HE5 DF6 SCC2) -> 467 (-13: BCC6 NE1 SK1 PP2 MM1 HE1 SCC1) -> 466 skin (-1: 675495). Итог: NE130 BCC87 SK86 PP52 MM49 HE34 DF20 SCC9 = 467. |
+| checks/stat_export.csv | 55 строк. (a) таблица 20: t=-8.09272, df=14 -> p=1.197237e-06 (ожидание ТЗ ~1.197e-06), p_Holm=3.591712e-06; в файле p=p_holm=0.0. (b) нулевые p: 4 ячейки в актуальных файлах (step25_3d_tests.csv, step25b_tests.csv), 29 в архивах *_before_pfix.csv (все совпали с исправленными файлами), 3 строки «< 1e-16» в docx-отчётах волн 5 и 5-6; в step22b_tests.csv и файлах, исправленных 14.12 (step2, step18, step21a, step22, step22b, step9b_b30-45), нулевых p нет - полная точность подтверждена. |
+| (c) атрибуция 4203 | ТЗ относит 4203 к шагу 25и - не подтверждается: step25_3d_oof=4203 (3x1401), step25b_oof=4203 (3x1401), step25i_oof=5604 (4x1401); 1401=467x3. «D-C = 0 из 4203» в отчёте не воспроизводится (C и D совпадают на всех 1401 парах). |
+| (d) размеры | step15a_oof: 6x4670=28020; step20b_fix_oof: 7x4670=32690; step20b_fix_binary_oof: 4670 (MM_vs_rest, malignant_vs_benign) и 1790 (MM_vs_NE=179x10); step15c_folds: 18x50=900; 25б/25в/25и: по 1401 на конфиг/модель/вариант. |
+| решение | Разделы 01-02 приняты: нарушений в разбиениях и составе выборки нет. Расхождения (нулевые p в 25б и 25в, атрибуция 4203, отсутствие списка 602 на диске, отсутствие сведений о подтверждении диагноза/источнике/съёмке/разрешении) зафиксированы в `itnt_audit/checks/stat_export.csv` и `itnt_audit/README.md`. |
+| артефакты | `itnt_audit/input/manifest.csv`, `input/cohort.csv`, `input/key_mapping PRIVATE.csv`, `checks/splits.csv`, `checks/cohort_flow.csv`, `checks/stat_export.csv`, `itnt_audit/README.md`; скрипты `normalisation/itnt_audit_{input,splits,stat,log}.py`. |
+| ограничения | 602 - протокольный список (отчёт v8), на диске отсутствует; 122 записи не идентифицируемы, классы приведены из отчёта и не перепроверяются. Каталоги predictions/metrics/figures/release оставлены под разделы 03-08. |
+
+
+---
+
+### 18.12.2026 - ИТНТ: раздел 07 (дополнительные проверки)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `itnt_qc` |
+| Дата | 18.12.2026 |
+| Задача | Проверка раздела 07 ТЗ «ИТНТ_ТЗ_проверка_результатов» (словарь, формула перестановок, NCC-группы, эрозия, семейство 24) по уже существующим артефактам, без перезапуска тяжёлых прогонов; датасет только чтение, новые файлы только с префиксом проверок. |
+| Словарь (step20b-fix) | real_rows=450765 (config.json = сумма pool_manifest), artificial/added=0, zero_rows=1 = n_const_real (РЕАЛЬНЫЕ постоянные спектры), cache_version=step20b_fix_v1_no_padding; по 50 блокам: пациентов в пуле 373–374, сумма долей 1.000000000000 (min/max по всем K, допуск 10⁻⁶), доля крупнейшего кластера K16≤0.1070 / K32≤0.0648 / K64≤0.0391 (min prominence из QC: 2.648 / 1.936 / 2.120); PCA и KMeans обучаются ТОЛЬКО на train-пациентах блока (`step20b_fix.py:338-346, 384-385`; inner: `1011-1013`; `step15d_bosw.py:403-404, 674-676`) + отрицательный контроль: пересборка fold00 по train дала max\|dF\|=0, по ВСЕМ 467 пациентам — max\|dF\|>0 (значит в кэше нет тест-пациентов). |
+| Перестановки (step15g-fix) | 200 строк (1 obs + 199 perm), obs bacc=0.174738, ge=1 → p=(1+1)/200=0.01 = сохранённому empirical_p; n_folds_missing_class=0 у всех 199 (в строке obs поле пустое/NaN, значение 0 лежит в `perm_observed_repeats1.csv`). |
+| NCC-группы | когорта 466 (исключение 675495), ncc≥0.8: 283, ncc<0.8: 183 (сумма 466); насыщение>5%: 15/467 (sat_frac_bbox, `step25a_qc_checks`) и 14/466 (sat_frac_roi64, `step15g_fix_qc_groups`); группы заданы ЗАРАНЕЕ по ncc_aligned / sat_frac_roi64 / mask_area (`step15g_fix.py:491-498`), не по качеству прогноза. |
+| Отклонения | (1) порядок из ТЗ «объединить прогнозы в пределах повтора ДО разбиения по группам» не реализован: `step15g_fix.py:509,516` сначала выделяет пациентов группы (и из train, и из test) и обучает RF на групповой выборке, таблица — среднее по 50 блокам (`:523`), pooled OOF в part c не применяется; (2) recall по каждому диагнозу с числом наблюдений в `step15g_fix_qc_groups.csv` ОТСУТСТВУЕТ (есть только n_<class>), в кэше — recall_c* по блокам с zero_division=0 (отсутствующий класс → 0, пустой блок → NaN); (3) 15/467 и 14/466 считаются разными столбцами (sat_frac_bbox vs sat_frac_roi64, 14 ⊂ 15). |
+| Эрозия | PNG>127, EDT, keep dist>r, r=1/3 (r=0 = исходная маска), fallback kept<200: 2 возврата (r=1) и 7 (r=3) в `step15d_mask_qc.csv` (1868 строк); r=0 бит-в-бит со step20b-fix (лог: pool True, fold00 F64 exact, RF pred True). |
+| Семейство 24 | 24 строки, family_size=24 (4×2×3), сырые p>0 (min=0.161769), Holm монотонен и p≤p_Holm≤1, пересчёт Holm max\|diff\|=0, отрицательных дельт=12 (BoSW, H2+BoSW). |
+| Выходы | `itnt_audit/checks/qc_dictionary.csv`, `itnt_audit/checks/qc.csv`, `itnt_audit/checks/deviations.csv`, `itnt_audit/checks/qc_groups_pooled_recall.csv`, `itnt_audit/checks/qc_groups_pooled_vs_delivered.csv`; скрипт `normalisation/itnt_qc_section07.py`. |
+| Источники | только чтение: `results_step1/` (pool_manifest.csv, step20b_fix_*, step15g_fix_*, step15d_*, step25a_qc_checks.csv), логи `step15d_bosw_*.log`. |
+
+
+---
+
+### 18.12.2026 - ИТНТ раздел 02: контроль воспроизводимости базы (8 эталонов)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `itnt_base` |
+| Дата | 18.12.2026 |
+| Задание | `ИТНТ_ТЗ_проверка_результатов.txt`, раздел 02 (КОНТРОЛЬ ВОСПРОИЗВОДИМОСТИ) |
+| Скрипт | `normalisation/itnt_baseline_diff.py` (новый; датасет и `results_step1/` - только чтение) |
+| Пересчёт 8 эталонов из сырых 50 блоков | RF base 0.2959 = 0.295944 OK; 15g r=0 0.2993 = 0.299332 OK; 15d r=0 0.2990 = 0.298971 OK; RF+H2 15a 0.3343 = 0.334258 OK; RF+H2 15d 0.3344 = 0.334360 OK; BoSW K16 0.3416 = 0.341645 OK; K32 0.3418 = 0.341798 OK; K64 0.3606 = 0.360590 OK - все 8 совпали ПОСЛЕ ОКРУГЛЕНИЯ до 4 знаков, средние считались из сырых значений |
+| Независимые перезапуски RF | B(snv CSV-медианы+ABCD, float64)=0.295944 (дельта к файлу 0.0); H1 float64=0.299328 (15g), H1 float32=0.298971 (15d); H2 float64=0.334258 (15a), H2 float32=0.334360 (15d); BoSW K16/32/64 = 0.341645/0.341798/0.360590 (дельта 0.0) |
+| Гипотеза (а) медиана | `features_median_abcde.csv` (медиана ВСЕХ пикселей, без отсечения) vs `step13 tmed` (отсечение 5% по яркости): различаются 419/467 пациентов (5491/70517 ячеек, max\|Δ\|=82.0 в сырых единицах); после SNV - 454/467 пациентов и 62971/70517 ячеек, max\|Δ\|=1.156. Это и есть разрыв 0.2959 (B) против 0.2993 (H1), Δ=+0.0034 |
+| Гипотеза (б) float | SNV одного пациента float64 vs cast в float32: 151/151 признаков различаются, max\|Δ\|=8.0e-08; по когорте 70512/70517 ячеек, max\|Δ\|=1.19e-07; полные матрицы: H1 72374/73319 ячеек и H2 107501/116750, max\|Δ\|=1.90e-06. Перезапуски подтверждают: одна и та же матрица в float64 даёт 0.2993/0.3343, в float32 - 0.2990/0.3344 |
+| Гипотеза (в) усреднение | среднее 10 повторов с пулингом 5 тестовых частей на 467: base 0.2960+-0.0071 (к блочному 0.2959, Δ+0.00005), h2 0.3342+-0.0155 (к 0.3343, Δ-0.00004); опубликованные цифры - СРЕДНИЕ ПО 50 БЛОКАМ, два способа усреднения не смешивать |
+| Гипотеза (г) порядок/маски | порядок строк patient_ids.csv == load_all: 0 расхождений; splits.json n=467; classes.json совпадает; SHA-256 467 масок - все уникальны; площадь PNG>127 == patient_audit.mask_area у 467/467; n_masks совпадает у 467/467 (4 пациента с 2 масками - выбрана первая по алфавиту, 0 нарушений); заполнено отверстий у 29 пациентов (ожидание 29) |
+| Канонические реализации | B (157) = `step15a_reproduce.py:86-91` snv(немедианная медиана из features CSV)+6 ABCD, float64, bacc 0.2959; H (250) = `step15a_reproduce.py:114` snv(tmed)+ABCD+93 disp из `step13_features.npz`, float64, bacc 0.3343; H1 (157) = snv(tmed)+ABCD (float64 0.2993); W (67) = `step20b_fix_cache/foldXX.npz` F64, K16/32/64 = 0.3416/0.3418/0.3606 |
+| Артефакты | `itnt_audit/checks/baseline_diff.csv` (8 строк), `checks/decision.md`, `checks/numeric_checks.csv` (17 проверок), `checks/mask_hashes_467.csv`; кэш перезапусков `itnt_audit/cache/itnt_base/`; лог `itnt_audit/cache/itnt_base/run.log` |
+| Ограничения | различия float32/float64 подтверждены численно, но каждая опубликованная цифра воспроизведена из СВОЕГО исходного файла - смешение реализаций не допускается; перезапуски делались в текущем окружении (n_jobs=4 вместо -1 в `s1.make_models` - на результат не влияет) |
+
+---
+
+### 18.12.2026 - ИТНТ раздел 06: бинарные задачи, пороги без теста
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `itnt_binary` |
+| Дата | 18.12.2026 |
+| Задачи | MM_vs_rest (49/418), MM_vs_NE (49/130), malignant_vs_benign (145/322); 50 блоков splits.json (seed=42). |
+| Матрицы | B=157 (snv median + ABCD), H=250 (step13_features.npz), W=67 (BoSW K64, F64 из `step20b_fix_cache/foldXX.npz`, только чтение; словарь PCA+KMeans -- на пикселях ВНЕШНЕГО train блока), HW=317. |
+| Модели | SVM (основная), RF (описательная, role=descriptive, n_jobs=4). |
+| Порог (новое правило ТЗ) | внутренний OOF StratifiedKFold(3, SEED+split), scaler+модель только на внутреннем train; порог = МАКСИМАЛЬНАЯ чувствительность при специфичности >=90%; при равенстве -- большая специфичность, затем больший порог; правило `score >= порога`; к тестовым диагнозам доступа нет. |
+| Сопоставимость шкал | внутренние и внешние оценки -- от одного и того же estimator/decision_function; mean/std обеих шкал записаны в thresholds.csv; систематического сдвига нет (realized spec ~ inner spec). |
+| Старое правило (сравнение) | quantile(oof_neg, 0.90) c правилом `score > порога` (step15c). |
+| Результат (SVM) | MM_vs_rest/B: AUC 0.6708+-0.0790 AP 0.2516 sens90 0.2271 (old 0.2558, d-0.0287) spec90 0.9014 (old 0.8895, d+0.0120); MM_vs_rest/H: AUC 0.7837+-0.0576 AP 0.3449 sens90 0.3411 (old 0.3802, d-0.0391) spec90 0.9108 (old 0.9002, d+0.0105); MM_vs_rest/W: AUC 0.7702+-0.0756 AP 0.3730 sens90 0.3976 (old 0.4282, d-0.0307) spec90 0.8857 (old 0.8737, d+0.0120); MM_vs_rest/HW: AUC 0.7944+-0.0575 AP 0.3797 sens90 0.4529 (old 0.4713, d-0.0184) spec90 0.8928 (old 0.8852, d+0.0076); MM_vs_NE/B: AUC 0.6904+-0.0821 AP 0.5026 sens90 0.2122 (old 0.2353, d-0.0231) spec90 0.9069 (old 0.8954, d+0.0115); MM_vs_NE/H: AUC 0.8195+-0.0609 AP 0.6458 sens90 0.4107 (old 0.4409, d-0.0302) spec90 0.9131 (old 0.8985, d+0.0146); MM_vs_NE/W: AUC 0.7692+-0.0955 AP 0.6161 sens90 0.4273 (old 0.4667, d-0.0393) spec90 0.8892 (old 0.8738, d+0.0154); MM_vs_NE/HW: AUC 0.8371+-0.0641 AP 0.6801 sens90 0.4582 (old 0.4909, d-0.0327) spec90 0.9169 (old 0.9062, d+0.0108); malignant_vs_benign/B: AUC 0.7506+-0.0417 AP 0.6310 sens90 0.4239 (old 0.4390, d-0.0151) spec90 0.9018 (old 0.8963, d+0.0056); malignant_vs_benign/H: AUC 0.7935+-0.0412 AP 0.6650 sens90 0.4853 (old 0.5013, d-0.0160) spec90 0.9043 (old 0.8994, d+0.0050); malignant_vs_benign/W: AUC 0.7640+-0.0456 AP 0.6327 sens90 0.4740 (old 0.4858, d-0.0119) spec90 0.9009 (old 0.8957, d+0.0053); malignant_vs_benign/HW: AUC 0.7975+-0.0416 AP 0.6745 sens90 0.5128 (old 0.5259, d-0.0131) spec90 0.8984 (old 0.8953, d+0.0031). |
+| Направление оценок | синтетический тест 1.0/0.0/0.5 пройден; правило sign(decision_function)=classes_[1], столбец predict_proba по classes_, инверсия при classes_[0] -- зафиксировано; пары step21a сверены: DF/MM 0.161889, HE/MM 0.144254, BCC/MM 0.111020 (ожидание 0.1619/0.1443/0.1110) -- AUC<0.5 при positive=MM означает ориентацию скорa на classes_[1] (не-MM), НЕ переворачивать по величине AUC. |
+| Артефакты | `normalisation/itnt_bin_direction.py`, `itnt_bin_thresholds.py`, `itnt_bin_stats.py`; `itnt_audit/predictions/binary_oof.csv` (44520 строк), `itnt_audit/metrics/binary_summary.csv`, `itnt_audit/metrics/thresholds.csv`, `itnt_audit/checks/auc_direction.csv`, `itnt_audit/checks/tests_15v.csv`, `itnt_audit/checks/binary_oof_qc.csv`; кэш `itnt_audit/cache/` (task x method x model x split). |
+
+
+
+
+---
+
+### 18.12.2026 - ИТНТ: раздел 07, строгие группы (pooled-повтор -> группы)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `itnt_qc_groups_strict` |
+| Дата | 18.12.2026 |
+| Задача | Доработка отклонения `groups.pool_before_split`: таблицы групп NCC / площадь / насыщение СТРОГО по ТЗ — объединение прогнозов в пределах повтора ДО разбиения по группам, полнота по каждому диагнозу с числом наблюдений, «нет данных» при отсутствии класса, усреднение по явно названному одинаковому составу классов. |
+| Модели (когорта 466, исключение 675495) | H2 = полно-когортный OOF RF+H2 из кэша `step15g_fix_partial/skinfix__H2_control.npz` (50×466, каждый пациент ровно 10 раз, только чтение); tech = RF на 12 техпризнаках `patient_audit` (медиан-импьютация и scaler на train каждого блока, RF 200 деревьев, balanced, seed=42, n_jobs=4), 50 блоков, OOF закеширован в `itnt_qc_groups_strict_tech_oof.npz`. |
+| Строгие числа H2 (STRICT vs delivered) | ncc_ge_0.8: 0.3338 vs 0.3514 (-0.0176); ncc_lt_0.8: 0.2861 vs 0.2616 (+0.0245); sat_roi64_gt_5pct: 0.3202 vs 0.1726 (+0.1477); sat_roi64_le_5pct: 0.3322 vs 0.3342 (-0.0020); area_lo_median: 0.3150 vs 0.3054 (+0.0096); area_hi_median: 0.3299 vs 0.3517 (-0.0218) |
+| Строгие числа tech (STRICT vs delivered) | ncc_ge_0.8: 0.1641 vs 0.1655 (-0.0014); ncc_lt_0.8: 0.1509 vs 0.1492 (+0.0017); sat_roi64_gt_5pct: 0.1798 vs 0.3567 (-0.1769); sat_roi64_le_5pct: 0.1795 vs 0.1798 (-0.0003); area_lo_median: 0.1321 vs 0.1358 (-0.0037); area_hi_median: 0.1848 vs 0.2154 (-0.0306) |
+| Правило одинакового состава | внутри повтора pooled покрывает всю группу → состав классов одинаков во всех 10 повторах (`classes_full_all_repeats=True`), поэтому strict_bacc_all_repeats == strict_bacc_full_repeats; у delivered те же числа получены средним по 50 блокам, где полный состав группы только в n_full_class_blocks блоках (колонки `delivered_bacc_full_class_blocks`, `n_full_class_blocks`); для групп с отсутствующим классом — `n_classes_used` и `strict_bacc_fixed8` отдельно. |
+| «нет данных» | SCC в группе насыщения>5% (n=0) → строка `нет данных`, в среднее не входит (2 строки: H2 и tech). |
+| Статус отклонений | `groups.pool_before_split` → **FIXED_STRICT** (старая строка DEVIATION сохранена, добавлена строка-результат); `groups.per_class_recall` → **FIXED_STRICT**; `groups.blocks_missing_class` остаётся **DEVIATION** (для групп неизбежно при подсчёте по блокам, решается пометками n_classes_used и строгими pooled-таблицами). |
+| Что цитировать в статье | `itnt_qc_groups_strict_comparison.csv`, колонки STRICT (`strict_bacc_all_repeats`); delivered-числа из `step15g_fix_qc_groups.csv` приводить только с пометкой «среднее по 50 блокам, RF обучен на выборке группы». |
+| Выходы | `itnt_audit/checks/itnt_qc_groups_strict_h2.csv`, `itnt_qc_groups_strict_tech.csv`, `itnt_qc_groups_strict_comparison.csv`, `itnt_qc_groups_strict_tech_oof.npz`, обновлён `deviations.csv`; скрипт `normalisation/itnt_qc_groups_strict.py`. |
+| Источники | только чтение: `results_step1/` (patient_audit, step25a_roi_manifest, splits.json, step15g_fix_qc_groups, step15g_fix_partial/qcfix_*), `skin_norm/skin_spectra_v2.csv`, `alignment_comprehensive_comparison.csv`. |
+
+
+---
+
+### 18.12.2026 - ИТНТ раздел 03: главный многоклассовый опыт (6 вариантов, 50 блоков)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `itnt_multiclass` |
+| Дата | 18.12.2026 |
+| Задание | `ИТНТ_ТЗ_проверка_результатов.txt`, раздел 03 (МНОГОКЛАССОВАЯ ЗАДАЧА) |
+| Скрипт | `normalisation/itnt_multiclass.py` (новый; датасет, `results_step1/` и `step20b_fix_cache/` - только чтение) |
+| Условия | одна когорта 467, те же 50 внешних блоков `splits.json` (seed 42), ЕДИНЫЙ RF для всех вариантов: StandardScaler только на train, RandomForest(200 деревьев, class_weight=balanced, random_state=42, n_jobs=4), predict_proba один раз на внешний тест |
+| Варианты (bacc, среднее 50 блоков +- sd) | B(157)=0.2959+-0.0345; H(250)=0.3343+-0.0372; W(67,K=64)=0.3606+-0.0398; HW(317)=0.3534+-0.0382; Wcv(19/35/67)=0.3503+-0.0399; H1(157)=0.2993+-0.0329 |
+| Те же варианты (среднее 10 повторов +- sd, 5 частей слиты на 467) | B=0.2960+-0.0071; H=0.3342+-0.0155; W=0.3603+-0.0158; HW=0.3535+-0.0169; Wcv=0.3499+-0.0114; H1=0.2992+-0.0098 (Macro-F1 и Acc - в `metrics/summary.csv`; два способа усреднения НЕ смешивать) |
+| Воспроизведение эталонов | покадровое сравнение с исходными файлами: B == `step15a_folds.csv` RF/base (max\|Δ\|=0), H == step15a RF/h2 (max\|Δ\|=0), W == `step20b_fix_cache/res_bosw_only_K64_RF.csv` (max\|Δ\|=0), HW == `res_h2_bosw_K64_RF.csv` (max\|Δ\|=0, HW буквально равен варианту h2_bosw K64), H1 == `step15g_mask_sensitivity_folds.csv` после округления до 4 знаков (max\|Δ\|=4.96e-05 из-за округления источника) |
+| Подбор K (Wcv) | внутренняя стратифицированная 3-fold по пациентам (seed=42+split_id), на каждом внутреннем train ЗАНОВО PCA(10)+MiniBatchKMeans для K=16/32/64 на реальных пикселях пула `step20b_fix` (450765 строк, без padding), метрика - средняя внутренняя BAcc RF по 3 частям, ничья -> меньший K; все части содержат все 8 классов (нет NA); время 831 c на 50 блоков |
+| Распределение выбранного K | bosw_only: K16 - 9 блоков, K32 - 14, K64 - 27 (размерности 19/35/67); средние внутренние BAcc: K16=0.3292, K32=0.3353, K64=0.3407 |
+| Сверка с `step20b_fix_k_inner.csv` | там вариант h2_bosw: выбрано K16 - 11, K32 - 20, K64 - 19; средние 0.3210/0.3250/0.3263; совпадение выбора в 13 из 50 блоков, средняя разница внутренних оценок +0.0110 (диапазон -0.0366..+0.0731); оба варианта зафиксированы в `checks/k_selection.csv` (колонки ref_*) |
+| Идентичность протокола | пересборка фич фолда 0 (PCA(10)+MiniBatchKMeans, seed 42+0) дала max\|Δ\|=0 по F16/F32/F64 и центроидам - кэш `step20b_fix_cache` используется для внешних train без пересборки (`checks/protocol_identity.csv`) |
+| Отсутствие классов | 0 блоков missing_class среди 6x50 (SCC=9 на 5 фолдов стратификации попадает в каждый тест); правило остановки НЕ сработало, восьмиклассовое сравнение не останавливалось |
+| H1 vs B (общие столбцы) | 151 общий спектральный столбец различается у 419/467 пациентов (62971/70517 ячеек, max\|Δ\|=1.156 после SNV); 6 столбцов ABCD совпадают точно (max\|Δ\|=0) - `checks/h1_vs_b_columns.csv` |
+| H - H1 (описательно, без тестов) | средняя разность BAcc по блокам +0.0349 +- 0.0371 (дельты по 50 блокам в `metrics/h_h1_deltas.csv`) - вклад 93 показателей разброса при ОДИНАКОВОЙ медиане/фильтрации/ABCD |
+| multi_oof | 28020 строк (6x467x10), поля ТЗ: task/method/repeat/fold/patient_key(sha256[:12])/y_true/y_pred/score_type/seed/config_hash + p_NE..p_SCC (порядок NE,BCC,SK,PP,MM,HE,DF,SCC переставлен из le.classes_) + chosen_K; все 13 проверок OK: уникальность (method,repeat,patient_key), нет пропусков, y_true неизменен, вероятности в [0,1], max\|Σ-1\|=2.22e-16, у каждого пациента 10 предсказаний на метод, chosen_K только у Wcv и совпадает с внутренним выбором |
+| Ключи пациентов | `input/key_mapping PRIVATE.csv` (создан другим агентом) и временный `input/key_mapping_PRIVATE.csv` (создан этим агентом, помечен в колонке status) дают СОВПАДАЮЩИЕ ключи для всех 467 пациентов |
+| Артефакты | `itnt_audit/metrics/folds.csv` (300 строк), `metrics/repeats.csv` (60), `metrics/summary.csv`, `metrics/h_h1_deltas.csv`; `predictions/multi_oof.csv` (28020); `checks/k_selection.csv` (150), `checks/oof_validation.csv`, `checks/h1_vs_b_columns.csv`, `checks/protocol_identity.csv`; кэш возобновляемости `itnt_audit/cache/itnt_multiclass/` (innerk__bosw_only__fXX, rf__<variant>__fXX); логи `cache/itnt_multiclass/run.log` |
+| Ограничения | Wcv и все внешние оценки - внутренняя проверка на ЗНАКОМОЙ когорте 467 (не независимая валидация); единого K по среднему внутренних оценок НЕ использовалось - 50 отдельных решений; парные тесты и поправка Холма не считались (раздел 04 ТЗ, отдельное задание); RF n_jobs=4 вместо -1 в `s1.make_models` (на результат не влияет) |

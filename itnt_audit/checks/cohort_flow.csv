@@ -1,0 +1,10 @@
+step,from_n,to_n,delta,class_breakdown,reason,source
+0_602_protocol,,602,,NE=167 BCC=120 SK=111 PP=61 MM=65 HE=40 DF=26 SCC=12,protocol list before QC (report v8 section 1); identity of records NOT on disk,"otchet_shagi_1-14_v8.docx, cited in plan_sag15-24"
+1_602_to_480,602,480,-122,NE=36 BCC=27 SK=24 PP=7 MM=15 HE=5 DF=6 SCC=2,не установлено (нет на диске); папки Изначальный датасет посчитаны как пациенты (488 папок = 480 пациентов + 8 служебных FINAL_MASKS),Изначальный датасет (read-only count)
+2_480_to_467,480,467,-13,NE=1 BCC=6 SK=1 PP=2 MM=1 HE=1 DF=0 SCC=1,"13 локальных кандидатов проверены, НЕ возвращены: 9 без регистрации (has_registered_fft=0), 3 куба в bad_ids (541640,709722,716157), 1 не установлено (467492)",results_step1/step15b_candidates.csv
+3_467_to_466_skin,467,466,-1,NE=1,"patient 675495 excluded from the skin branch only: skin_spectra_v2.csv status=rejected_final (NE, scalp)",skin_norm/skin_spectra_v2.csv; step15g_composition.csv
+4_final_cohort,,467,,NE=130 BCC=87 SK=86 PP=52 MM=49 HE=34 DF=20 SCC=9,main multiclass cohort; sum of 8 classes = 467,features/features_median_abcde.csv
+4b_masks,,467,,with_1_mask=463; with_2_masks=4; without_mask=0,"4 patients with two masks (385729,451583,672113,750854): both keys kept, chosen mask = first of sorted",patient_audit.csv n_masks; FINAL_MASKS_ALL
+4c_skin_coverage,,466,,"in cohort 467: ok=442, recovered=18, recovered_lowconf=6, rejected_final=1 (675495); in skin_spectra_v2.csv one more row (467492, recovered_lowconf) belongs to a candidate, file total = 468",skin branch cohort = 466 (usable statuses only),skin_norm/skin_spectra_v2.csv
+4d_ncc_split,,466,,"patient_audit (467): ncc>=0.8 -> 284, ncc<0.8 -> 183; common cohort 466 (without 675495, ncc=0.8021): ncc>=0.8 -> 283, ncc<0.8 -> 183",threshold 0.8 fixed in advance; 283/183 matches the TZ (table 11),patient_audit.csv; step15g_composition.csv
+5_nesting,,,,,"602 — протокольный список, на диске отсутствует; вложенность 480 ⊃ 467 подтверждена по ключам; 13 кандидатов — в 480 и не в 467 (для 122 недостающих записей вложенность 602 ⊃ 480 не проверяема)",cohort.csv + step15b_candidates.csv
