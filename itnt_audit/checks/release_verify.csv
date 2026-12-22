@@ -1,0 +1,24 @@
+check,expectation,fact,status,source
+rebuild_T2,max |diff| <= 1e-12 vs release/T2_multiclass.csv,max_abs_diff=0.000e+00,OK,normalisation/itnt_release_verify.py (clean dir C:\Users\Admin\AppData\Local\Temp\itnt_release_verify_ex65_n3n)
+rebuild_T3,max |diff| <= 1e-12 vs release/T3_contrasts.csv,max_abs_diff=0.000e+00,OK,normalisation/itnt_release_verify.py (clean dir C:\Users\Admin\AppData\Local\Temp\itnt_release_verify_ex65_n3n)
+release_csv_no_identifiers,no patient_id / absolute paths / dataset folder names in release/*.csv,"12 files scanned, 0 hits",OK,release/*.csv
+figures_no_identifiers,no patient_id / absolute paths in figures/* (SVG text + PNG bytes),"8 files scanned, 0 hits",OK,figures/*
+patient_key_allowed,patient_key (de-identified hash) may stay,columns found in: none of the release files,OK,release/*.csv headers
+sum_8_classes_467,467,467,OK,release/T1_cohort.csv
+binary_oof_rows_MM_vs_NE,1790 per method,1790,OK,predictions/binary_oof.csv
+binary_oof_rows_MM_vs_rest,4670 per method,4670,OK,predictions/binary_oof.csv
+binary_oof_rows_malignant_vs_benign,4670 per method,4670,OK,predictions/binary_oof.csv
+T1_matches_binary_oof,T1 binary_task rows equal the OOF counts,"{'MM_vs_NE': 1790.0, 'MM_vs_rest': 4670.0, 'malignant_vs_benign': 4670.0}",OK,release/T1_cohort.csv
+multi_oof_28020,28020 rows (6 methods x 467 x 10),28020,OK,predictions/multi_oof.csv
+file_rows/claims.csv,readable csv,36 rows,OK,release/claims.csv
+file_rows/F2_data.csv,readable csv,5 rows,OK,release/F2_data.csv
+file_rows/F3_data.csv,readable csv,128 rows,OK,release/F3_data.csv
+file_rows/F4_pr_data.csv,readable csv,1212 rows,OK,release/F4_pr_data.csv
+file_rows/F4_roc_data.csv,readable csv,1212 rows,OK,release/F4_roc_data.csv
+file_rows/F4_scale_check.csv,readable csv,3 rows,OK,release/F4_scale_check.csv
+file_rows/T1_cohort.csv,readable csv,22 rows,OK,release/T1_cohort.csv
+file_rows/T2_multiclass.csv,readable csv,7 rows,OK,release/T2_multiclass.csv
+file_rows/T3_contrasts.csv,readable csv,5 rows,OK,release/T3_contrasts.csv
+file_rows/T4_diagnoses.csv,readable csv,24 rows,OK,release/T4_diagnoses.csv
+file_rows/T5_binary.csv,readable csv,24 rows,OK,release/T5_binary.csv
+file_rows/T6_checks.csv,readable csv,55 rows,OK,release/T6_checks.csv

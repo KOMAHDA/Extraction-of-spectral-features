@@ -1,0 +1,31 @@
+ITNT stage 05 / 04 - PRE-REGISTERED FAMILY OF PAIRED CHECKS
+Source: TZ section '05 / 04' (STATISTIKA), file
+  ITNT_TZ_proverka_rezultatov.txt, lines 84-95.
+This file is written BEFORE the new p-values are computed.
+
+metric            : bacc (balanced accuracy = mean recall of the 8 classes)
+unit of analysis  : 50 external blocks (split_id 0..49)
+                    bacc per block taken from itnt_audit/metrics/folds.csv
+family size       : 5 raw p-values, Holm correction over the FULL family
+correction        : Holm step-down (monotone), alpha = 0.05
+
+Family members (in the order given by the TZ):
+  1. H  - B
+  2. W  - B
+  3. HW - B
+  4. W  - H
+  5. Wcv - H
+
+STATUS: ретроспективный анализ (RETROSPECTIVE ANALYSIS).
+        The TZ states that these five comparisons were viewed in
+        earlier reports, therefore this is a retrospective, exploratory
+        analysis (поисковый характер), not a confirmatory one. The list
+        itself is fixed here before the new computation, as the TZ
+        requires: 'Список записать до нового расчёта. Ранее просмотренные
+        результаты означают, что это ретроспективный анализ.'
+        The same mark is repeated in metrics/paired_tests.csv (column
+        family = itnt_bacc_5_pairs, column conclusion carries the
+        'поисковый характер' wording).
+
+Historical families are NOT recomputed here; they are only listed in
+checks/historical_families.csv (status: reproduced earlier).

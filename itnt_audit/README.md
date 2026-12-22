@@ -121,3 +121,55 @@ recovered_lowconf 6, rejected_final 1 = 675495); разрез по NCC — на 
   `input/key_mapping PRIVATE.csv` и не предназначено для публикации.
 * Новые файлы создаются исключительно внутри `itnt_audit/`; скрипты имеют
   префикс `itnt_` и лежат в `normalisation/`.
+
+## 8. Release (раздел 08 ТЗ «комплект для статьи»)
+
+Каталог `release/` содержит таблицы и исходные данные рисунков, `figures/` —
+рисунки F1–F4 (SVG + PNG). Ничего не пересчитывается: только агрегация и
+оформление готовых CSV из `input/`, `checks/`, `metrics/`, `predictions/`.
+
+### 8.1 Порядок запуска всех скриптов `itnt_*` по этапам
+
+| Этап | Скрипт (запуск из корня проекта, `venv\Scripts\python.exe normalisation\...`) | Основные выходы |
+|---|---|---|
+| 01–02 вход, выборка, разбиения | `itnt_audit_input.py` → `itnt_audit_splits.py` → `itnt_audit_stat.py` → `itnt_audit_log.py` | `input/manifest.csv`, `input/cohort.csv`, `checks/splits.csv`, `checks/cohort_flow.csv`, `checks/stat_export.csv` |
+| 03 эталонная база | `itnt_baseline_diff.py` | `checks/baseline_diff.csv`, `checks/decision.md` |
+| 04 мультикласс B/H/W/HW/Wcv/H1 | `itnt_multiclass.py` | `predictions/multi_oof.csv` (28 020), `metrics/folds.csv` (300), `metrics/repeats.csv` (60), `metrics/summary.csv`, `checks/k_selection.csv` |
+| 05 статистика 5 контрастов | `itnt_stats_stage05.py` | `metrics/paired_tests.csv` (5 строк), `checks/stages05_*.csv` |
+| 06 бинарные задачи | `itnt_bin_direction.py` → `itnt_bin_stats.py` → `itnt_bin_thresholds.py` | `predictions/binary_oof.csv` (44 520), `metrics/binary_summary.csv`, `metrics/thresholds.csv`, `checks/auc_direction.csv`, `checks/tests_15v.csv` |
+| 07 QC-секции, ошибки, группы | `itnt_qc_section07.py` → `itnt_errors.py` → `itnt_qc_groups_strict.py` | `checks/qc.csv`, `checks/deviations.csv`, `metrics/per_class.csv`, `confusion_counts/rates.csv`, `class_contributions.csv`, `disagreements.csv`, `checks/itnt_qc_groups_strict_*.csv` |
+| 08 передача (release) | `itnt_release_tables.py` → `itnt_release_figures.py` → `itnt_release_claims.py` → `itnt_release_verify.py` → `itnt_release_log.py` | `release/T1…T6`, `release/F*_data.csv`, `release/claims.csv`, `figures/F1…F4`, `checks/release_verify.csv` |
+
+`results_step1/` и датасет читаются только на чтение; модели не переобучаются.
+Запуск этапа 08 идемпотентен: повторный запуск перезаписывает те же файлы.
+
+### 8.2 Ожидаемые размеры файлов (фактически измерено 22.12.2026)
+
+| Файл `release/` | Строк | Байт |
+|---|---|---|
+| `T1_cohort.csv` | 22 | 3 622 |
+| `T2_multiclass.csv` | 7 | 2 911 |
+| `T3_contrasts.csv` | 5 | 1 473 |
+| `T4_diagnoses.csv` | 24 | 4 656 |
+| `T5_binary.csv` | 24 | 7 865 |
+| `T6_checks.csv` | 55 | 17 532 |
+| `claims.csv` | 36 | 12 500 |
+| `F2_data.csv` | 5 | 1 251 |
+| `F3_data.csv` | 128 | 12 355 |
+| `F4_roc_data.csv` | 1 212 | 310 485 |
+| `F4_pr_data.csv` | 1 212 | 399 765 |
+| `F4_scale_check.csv` | 3 | 433 |
+
+| Файл `figures/` | SVG, байт | PNG, байт |
+|---|---|---|
+| `F1_scheme` (схема, исходной таблицы нет) | 22 737 | 229 113 |
+| `F2_delta_bacc` (источник `release/F2_data.csv`) | 16 360 | 91 425 |
+| `F3_confusion` (источник `release/F3_data.csv`) | 63 680 | 218 272 |
+| `F4_roc_pr` (источники `release/F4_roc_data.csv`, `F4_pr_data.csv`) | 145 175 | 719 343 |
+
+Контроль: `checks/release_verify.csv` — 23 строки, 0 FAIL (пересборка T2/T3 в
+чистом временном каталоге совпала с release-файлами до 1e-12, фактический
+максимум 0.0; утечек идентификаторов и путей в `release/*.csv` и `figures/*`
+нет; контрольные суммы 467, 1790/4670/4670, 28020 — подтверждены).
+`claims.csv` связывает 36 утверждений со строками таблиц T1–T6, метрикой,
+значением, ограничением и файлом-источником.

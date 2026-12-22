@@ -1,0 +1,28 @@
+check,ok,detail
+oof_rows,1,rows=28020 expected=28020
+folds_rows,1,rows=300 expected=300
+repeats_rows,1,rows=60 expected=60
+blocks_per_method,1,n blocks per method=[50]
+test_patients_per_block,1,"rows per block=[93, 94] (467/5 = 93.4, so the 5 test parts of a repeat are 93 or 94 patients), sum over 50 blocks=4670 (=467x10)"
+block_sizes_identical_across_methods,1,blocks whose test size differs between methods = 0
+missing_true_class_blocks,1,"blocks with <8 true classes = 0 of 300 (recomputed from multi_oof, per method x block)"
+no_predicted_class_blocks,1,blocks with zero distinct predicted classes = 0; min distinct predicted classes over blocks = 6
+missing_class_column_agrees,1,folds.csv missing_class sum=0; independent recount=0
+rule_missing_true_class,1,"TZ: if a TRUE class is absent in a test block the recall of that class is undefined -> the 8-class comparison must be STOPPED on that block, the cause found and kept in a report; the block must not be dropped silently. Such blocks found: 0 -> gate not triggered."
+rule_missing_predicted_class,1,If a class is never PREDICTED its recall is 0 and its precision is undefined -> macro-F1 uses zero_division=0 (recall side is defined because all 8 true classes are present); at least one distinct predicted class is required per block (satisfied: min=6).
+repeat_covers_467_once,1,repeats where the 5 test parts do not cover 467 patients exactly once = 0/10
+repeat_parts_disjoint,1,repeats with overlapping test parts = 0/10
+folds_join_complete,1,joined rows=300 expected=300
+folds_acc_recomputed,1,max|diff|=5.551e-17 over 300 rows (folds.csv vs recomputation from multi_oof)
+folds_bacc_recomputed,1,max|diff|=8.327e-17 over 300 rows (folds.csv vs recomputation from multi_oof)
+folds_f1_recomputed,1,max|diff|=8.327e-17 over 300 rows (folds.csv vs recomputation from multi_oof)
+repeats_join_complete,1,joined rows=60 expected=60
+repeats_acc_recomputed,1,max|diff|=5.551e-17 over 60 rows (repeats.csv vs recomputation from multi_oof pooling 5 test parts -> 467 patients)
+repeats_bacc_recomputed,1,max|diff|=5.551e-17 over 60 rows (repeats.csv vs recomputation from multi_oof pooling 5 test parts -> 467 patients)
+repeats_f1_recomputed,1,max|diff|=5.551e-17 over 60 rows (repeats.csv vs recomputation from multi_oof pooling 5 test parts -> 467 patients)
+averaging_schemes_differ,1,max over methods of |mean over 10 repeats (pooled 467) - mean over 50 blocks| = 3.190886e-04 -> the two averaging schemes are kept separate as the TZ requires
+summary_vs_folds_H_B,1,mean(d) folds=0.038313440644 summary=0.038313440644 |diff|=1.110e-16 (tol 1e-06)
+summary_vs_folds_W_B,1,mean(d) folds=0.064645156314 summary=0.064645156314 |diff|=5.551e-17 (tol 1e-06)
+summary_vs_folds_HW_B,1,mean(d) folds=0.057494342259 summary=0.057494342259 |diff|=0.000e+00 (tol 1e-06)
+summary_vs_folds_W_H,1,mean(d) folds=0.026331715670 summary=0.026331715670 |diff|=1.665e-16 (tol 1e-06)
+summary_vs_folds_Wcv_H,1,mean(d) folds=0.015999201779 summary=0.015999201779 |diff|=1.665e-16 (tol 1e-06)

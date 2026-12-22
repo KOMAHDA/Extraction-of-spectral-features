@@ -1,0 +1,14 @@
+check,ok,detail
+q_definition,1,"q = mean over 50 blocks of n_test/n_train = 0.2500021505; per-block n_test=[93.0, 94.0], n_train=[373.0, 374.0]; ratio range [0.2486631016, 0.2520107239]; TZ expects ~0.25"
+q_near_quarter,1,"q=0.2500021505 vs 0.25 (diff 0.0000); TZ: 'pri pyati chastyah q blizko k 0,25'"
+q_old_code_formula,1,"TZ prescribes the MEAN OF RATIOS q=0.2500021505; the old code step1_protocol.corrected_ttest uses n_test/n_train with n_train=mean(len(tr))=mean, n_test=mean(len(te)) -> ratio of means 0.2500000000; difference=2.151e-06 (the 50 test parts are 93/94 patients, so the two ways differ only in the 6th digit)"
+holm_monotone,1,p_holm non-decreasing in the sorted order of raw p: True
+holm_bounds,1,p <= p_holm <= 1 for all 5 rows: True
+no_zero_p,1,"raw p values: 5.786837e-02, 4.064466e-03, 8.961139e-04, 3.045126e-01, 5.474767e-01 (none is 0)"
+old_code_p_equivalence,1,"p with q=mean(n_test/n_train) (TZ) vs p from step1_protocol.corrected_ttest with n_train=mean, n_test=mean (old code, q=0.25 exactly): max|dp|=1.905e-06 - the same p to 6 significant digits, the residual comes from q differing by 2.2e-6"
+p_oldcode_H_B,1,"H-B: p(TZ,q=0.2500021505)=5.7868367294e-02 vs p(old code,q=0.2500000000)=5.7867405843e-02, |dp|=9.615e-07"
+p_oldcode_W_B,1,"W-B: p(TZ,q=0.2500021505)=4.0644657830e-03 vs p(old code,q=0.2500000000)=4.0643304001e-03, |dp|=1.354e-07"
+p_oldcode_HW_B,1,"HW-B: p(TZ,q=0.2500021505)=8.9611394830e-04 vs p(old code,q=0.2500000000)=8.9607595374e-04, |dp|=3.799e-08"
+p_oldcode_W_H,1,"W-H: p(TZ,q=0.2500021505)=3.0451264392e-01 vs p(old code,q=0.2500000000)=3.0451073879e-01, |dp|=1.905e-06"
+p_oldcode_Wcv_H,1,"Wcv-H: p(TZ,q=0.2500021505)=5.4747669195e-01 vs p(old code,q=0.2500000000)=5.4747510281e-01, |dp|=1.589e-06"
+q_used_in_se,1,"SE = sqrt((1/m + q) * s2) with m=50, q=0.2500021505 (mean ratio); 1/m + q = 0.2700021505"

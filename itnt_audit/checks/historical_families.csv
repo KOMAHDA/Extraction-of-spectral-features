@@ -1,0 +1,11 @@
+family,family_id,source_file,n_rows,n_in_family,status,note
+step15d_v2_24,step15d_v2_24,normalisation/results_step1/step15d_bosw_tests_full24.csv,24,24,reproduced earlier,"listed only, not recomputed at stage 05 (TZ: reproduce the original composition separately)"
+h2_vs_base (step15c),h2_vs_base,normalisation/results_step1/step15c_tests.csv,36,9,reproduced earlier,"listed only, not recomputed at stage 05 (TZ: reproduce the original composition separately)"
+step20b_fix_6x3=18,step20b_fix_6x3=18,normalisation/results_step1/step20b_fix_tests.csv,18,18,reproduced earlier,"listed only, not recomputed at stage 05 (TZ: reproduce the original composition separately)"
+step20b_fix_binary_3x2x3=18,step20b_fix_binary_3x2x3=18,normalisation/results_step1/step20b_fix_binary_tests.csv,36,18,reproduced earlier,"listed only, not recomputed at stage 05 (TZ: reproduce the original composition separately)"
+step19b_v36,step19b_v36,normalisation/results_step1/step19b_tests.csv,36,36,reproduced earlier,"listed only, not recomputed at stage 05 (TZ: reproduce the original composition separately)"
+step22b_12,step22b_12,normalisation/results_step1/step22b_tests.csv,18,12,reproduced earlier,"listed only, not recomputed at stage 05 (TZ: reproduce the original composition separately)"
+step16_v2_27,step16_v2_27,normalisation/results_step1/step16_tests.csv,30,27,reproduced earlier,"listed only, not recomputed at stage 05 (TZ: reproduce the original composition separately)"
+"models_descriptive (step15c, descriptive)",models_descriptive,normalisation/results_step1/step15c_tests.csv,36,27,reproduced earlier,"descriptive companion, listed only"
+descriptive_rf_18 (step20b_fix_binary),descriptive_rf_18,normalisation/results_step1/step20b_fix_binary_tests.csv,36,18,reproduced earlier,"descriptive companion, listed only"
+15d_erosion_grid,15d_erosion_grid,normalisation/results_step1/step15d_tests.csv,12,12,reproduced earlier,"descriptive companion, listed only"

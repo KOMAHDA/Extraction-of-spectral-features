@@ -1,0 +1,19 @@
+check,ok,detail
+rows_total,1,got=28020 expected=28020
+rows_per_method_4670,1,"got=B=4670,H=4670,H1=4670,HW=4670,W=4670,Wcv=4670"
+unique_method_repeat_patient,1,duplicates=0
+no_missing_required_fields,1,missing=0
+y_true_constant_per_patient,1,patients with >1 label=0
+cohort_counts,1,"NE=130,BCC=87,SK=86,PP=52,MM=49,HE=34,DF=20,SCC=9"
+each_method_repeat_467_patients,1,min=467 max=467
+each_method_467_patients,1,min=467 max=467
+each_method_10_repeats,1,min=10 max=10
+score_type_proba_all_rows,1,values=['proba'] (no raw SVM scores in this file)
+probas_in_0_1,1,min=0 max=0.93
+probas_sum_1_tol_1e-6,1,max|sum-1|=2.22e-16
+prob_column_order_NE_BCC_SK_PP_MM_HE_DF_SCC,1,"NE,BCC,SK,PP,MM,HE,DF,SCC"
+y_pred_in_class_set,1,bad=0
+methods_set,1,"B,H,H1,HW,W,Wcv"
+fold_values_0_4,1,"values=[0, 1, 2, 3, 4]"
+block_bacc_matches_folds_csv,1,max|bacc_folds-bacc_oof|=1.11e-16 over 300 blocks
+folds_missing_class_zero,1,missing_class sum=0 (8-class comparison never blocked)

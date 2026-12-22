@@ -1,0 +1,141 @@
+section,pair,method,repeat,key,count,share,n_unique_union,note
+agreement_repeat,W-H,,0,both_correct,151.0,0.3233404710920771,,
+agreement_repeat,W-H,,0,only_first_correct,71.0,0.15203426124197003,,
+agreement_repeat,W-H,,0,only_second_correct,55.0,0.11777301927194861,,
+agreement_repeat,W-H,,0,both_wrong,190.0,0.4068522483940043,,
+agreement_repeat,W-H,,1,both_correct,140.0,0.29978586723768735,,
+agreement_repeat,W-H,,1,only_first_correct,69.0,0.14775160599571735,,
+agreement_repeat,W-H,,1,only_second_correct,50.0,0.10706638115631692,,
+agreement_repeat,W-H,,1,both_wrong,208.0,0.44539614561027835,,
+agreement_repeat,W-H,,2,both_correct,132.0,0.2826552462526767,,
+agreement_repeat,W-H,,2,only_first_correct,64.0,0.13704496788008566,,
+agreement_repeat,W-H,,2,only_second_correct,47.0,0.1006423982869379,,
+agreement_repeat,W-H,,2,both_wrong,224.0,0.4796573875802998,,
+agreement_repeat,W-H,,3,both_correct,145.0,0.31049250535331907,,
+agreement_repeat,W-H,,3,only_first_correct,65.0,0.139186295503212,,
+agreement_repeat,W-H,,3,only_second_correct,45.0,0.09635974304068523,,
+agreement_repeat,W-H,,3,both_wrong,212.0,0.4539614561027837,,
+agreement_repeat,W-H,,4,both_correct,140.0,0.29978586723768735,,
+agreement_repeat,W-H,,4,only_first_correct,69.0,0.14775160599571735,,
+agreement_repeat,W-H,,4,only_second_correct,53.0,0.11349036402569593,,
+agreement_repeat,W-H,,4,both_wrong,205.0,0.43897216274089934,,
+agreement_repeat,W-H,,5,both_correct,136.0,0.291220556745182,,
+agreement_repeat,W-H,,5,only_first_correct,74.0,0.15845824411134904,,
+agreement_repeat,W-H,,5,only_second_correct,52.0,0.11134903640256959,,
+agreement_repeat,W-H,,5,both_wrong,205.0,0.43897216274089934,,
+agreement_repeat,W-H,,6,both_correct,126.0,0.2698072805139186,,
+agreement_repeat,W-H,,6,only_first_correct,75.0,0.16059957173447537,,
+agreement_repeat,W-H,,6,only_second_correct,52.0,0.11134903640256959,,
+agreement_repeat,W-H,,6,both_wrong,214.0,0.4582441113490364,,
+agreement_repeat,W-H,,7,both_correct,144.0,0.3083511777301927,,
+agreement_repeat,W-H,,7,only_first_correct,51.0,0.10920770877944326,,
+agreement_repeat,W-H,,7,only_second_correct,50.0,0.10706638115631692,,
+agreement_repeat,W-H,,7,both_wrong,222.0,0.4753747323340471,,
+agreement_repeat,W-H,,8,both_correct,141.0,0.3019271948608137,,
+agreement_repeat,W-H,,8,only_first_correct,63.0,0.1349036402569593,,
+agreement_repeat,W-H,,8,only_second_correct,53.0,0.11349036402569593,,
+agreement_repeat,W-H,,8,both_wrong,210.0,0.44967880085653106,,
+agreement_repeat,W-H,,9,both_correct,139.0,0.29764453961456105,,
+agreement_repeat,W-H,,9,only_first_correct,66.0,0.14132762312633834,,
+agreement_repeat,W-H,,9,only_second_correct,58.0,0.12419700214132762,,
+agreement_repeat,W-H,,9,both_wrong,204.0,0.43683083511777304,,
+agreement_mean,W-H,,mean,both_correct,139.4,0.2985010706638116,217.0,count/share = mean over 10 repeats; n_unique_union = patients in this group in >=1 repeat (union)
+agreement_mean,W-H,,mean,only_first_correct,66.7,0.14282655246252676,185.0,count/share = mean over 10 repeats; n_unique_union = patients in this group in >=1 repeat (union)
+agreement_mean,W-H,,mean,only_second_correct,51.5,0.11027837259100642,140.0,count/share = mean over 10 repeats; n_unique_union = patients in this group in >=1 repeat (union)
+agreement_mean,W-H,,mean,both_wrong,209.4,0.44839400428265525,294.0,count/share = mean over 10 repeats; n_unique_union = patients in this group in >=1 repeat (union)
+agreement_repeat,H-B,,0,both_correct,149.0,0.31905781584582443,,
+agreement_repeat,H-B,,0,only_first_correct,57.0,0.12205567451820129,,
+agreement_repeat,H-B,,0,only_second_correct,38.0,0.08137044967880086,,
+agreement_repeat,H-B,,0,both_wrong,223.0,0.47751605995717344,,
+agreement_repeat,H-B,,1,both_correct,139.0,0.29764453961456105,,
+agreement_repeat,H-B,,1,only_first_correct,51.0,0.10920770877944326,,
+agreement_repeat,H-B,,1,only_second_correct,42.0,0.08993576017130621,,
+agreement_repeat,H-B,,1,both_wrong,235.0,0.5032119914346895,,
+agreement_repeat,H-B,,2,both_correct,132.0,0.2826552462526767,,
+agreement_repeat,H-B,,2,only_first_correct,47.0,0.1006423982869379,,
+agreement_repeat,H-B,,2,only_second_correct,49.0,0.10492505353319058,,
+agreement_repeat,H-B,,2,both_wrong,239.0,0.5117773019271948,,
+agreement_repeat,H-B,,3,both_correct,140.0,0.29978586723768735,,
+agreement_repeat,H-B,,3,only_first_correct,50.0,0.10706638115631692,,
+agreement_repeat,H-B,,3,only_second_correct,45.0,0.09635974304068523,,
+agreement_repeat,H-B,,3,both_wrong,232.0,0.49678800856531047,,
+agreement_repeat,H-B,,4,both_correct,142.0,0.30406852248394006,,
+agreement_repeat,H-B,,4,only_first_correct,51.0,0.10920770877944326,,
+agreement_repeat,H-B,,4,only_second_correct,40.0,0.08565310492505353,,
+agreement_repeat,H-B,,4,both_wrong,234.0,0.5010706638115632,,
+agreement_repeat,H-B,,5,both_correct,136.0,0.291220556745182,,
+agreement_repeat,H-B,,5,only_first_correct,52.0,0.11134903640256959,,
+agreement_repeat,H-B,,5,only_second_correct,35.0,0.07494646680942184,,
+agreement_repeat,H-B,,5,both_wrong,244.0,0.5224839400428265,,
+agreement_repeat,H-B,,6,both_correct,130.0,0.278372591006424,,
+agreement_repeat,H-B,,6,only_first_correct,48.0,0.10278372591006424,,
+agreement_repeat,H-B,,6,only_second_correct,54.0,0.11563169164882227,,
+agreement_repeat,H-B,,6,both_wrong,235.0,0.5032119914346895,,
+agreement_repeat,H-B,,7,both_correct,141.0,0.3019271948608137,,
+agreement_repeat,H-B,,7,only_first_correct,53.0,0.11349036402569593,,
+agreement_repeat,H-B,,7,only_second_correct,36.0,0.07708779443254818,,
+agreement_repeat,H-B,,7,both_wrong,237.0,0.5074946466809421,,
+agreement_repeat,H-B,,8,both_correct,142.0,0.30406852248394006,,
+agreement_repeat,H-B,,8,only_first_correct,52.0,0.11134903640256959,,
+agreement_repeat,H-B,,8,only_second_correct,42.0,0.08993576017130621,,
+agreement_repeat,H-B,,8,both_wrong,231.0,0.49464668094218417,,
+agreement_repeat,H-B,,9,both_correct,139.0,0.29764453961456105,,
+agreement_repeat,H-B,,9,only_first_correct,58.0,0.12419700214132762,,
+agreement_repeat,H-B,,9,only_second_correct,36.0,0.07708779443254818,,
+agreement_repeat,H-B,,9,both_wrong,234.0,0.5010706638115632,,
+agreement_mean,H-B,,mean,both_correct,139.0,0.29764453961456105,223.0,count/share = mean over 10 repeats; n_unique_union = patients in this group in >=1 repeat (union)
+agreement_mean,H-B,,mean,only_first_correct,51.9,0.11113490364025695,152.0,count/share = mean over 10 repeats; n_unique_union = patients in this group in >=1 repeat (union)
+agreement_mean,H-B,,mean,only_second_correct,41.7,0.08929336188436832,136.0,count/share = mean over 10 repeats; n_unique_union = patients in this group in >=1 repeat (union)
+agreement_mean,H-B,,mean,both_wrong,234.4,0.5019271948608137,317.0,count/share = mean over 10 repeats; n_unique_union = patients in this group in >=1 repeat (union)
+error_direction_top10,,H,mean,NE->SK,24.2,0.05182012847965738,50.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,H,mean,NE->MM,22.0,0.047109207708779445,37.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,H,mean,SK->NE,20.4,0.0436830835117773,43.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,H,mean,NE->PP,18.3,0.039186295503211996,37.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,H,mean,PP->NE,14.4,0.030835117773019272,27.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,H,mean,BCC->SK,12.1,0.02591006423982869,21.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,H,mean,SK->BCC,11.6,0.024839400428265525,19.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,H,mean,NE->BCC,10.6,0.022698072805139184,21.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,H,mean,PP->SK,10.5,0.022483940042826552,19.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,H,mean,SK->PP,9.8,0.020985010706638118,27.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,W,mean,NE->SK,22.2,0.04753747323340471,53.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,W,mean,SK->NE,19.2,0.041113490364025694,41.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,W,mean,NE->PP,13.8,0.02955032119914347,31.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,W,mean,SK->BCC,13.7,0.029336188436830835,22.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,W,mean,NE->MM,13.0,0.027837259100642397,29.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,W,mean,NE->BCC,12.1,0.02591006423982869,25.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,W,mean,PP->NE,11.5,0.02462526766595289,25.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,W,mean,SK->MM,11.3,0.024197002141327625,20.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,W,mean,BCC->NE,8.7,0.018629550321199142,20.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+error_direction_top10,,W,mean,MM->NE,8.6,0.01841541755888651,15.0,mean count over 10 repeats; n_unique_union = patients with this error in >=1 repeat; n_repeats_seen=10
+mm_agreement_mean,W-H,,mean,both_correct,16.7,0.3408163265306122,24.0,among the 49 MM patients; count/share = mean over 10 repeats; n_unique_union = MM patients in this group in >=1 repeat (union)
+mm_agreement_mean,W-H,,mean,only_first_correct,7.4,0.1510204081632653,19.0,among the 49 MM patients; count/share = mean over 10 repeats; n_unique_union = MM patients in this group in >=1 repeat (union)
+mm_agreement_mean,W-H,,mean,only_second_correct,8.0,0.16326530612244897,16.0,among the 49 MM patients; count/share = mean over 10 repeats; n_unique_union = MM patients in this group in >=1 repeat (union)
+mm_agreement_mean,W-H,,mean,both_wrong,16.9,0.34489795918367344,25.0,among the 49 MM patients; count/share = mean over 10 repeats; n_unique_union = MM patients in this group in >=1 repeat (union)
+mm_agreement_mean,H-B,,mean,both_correct,6.9,0.14081632653061224,16.0,among the 49 MM patients; count/share = mean over 10 repeats; n_unique_union = MM patients in this group in >=1 repeat (union)
+mm_agreement_mean,H-B,,mean,only_first_correct,17.8,0.363265306122449,27.0,among the 49 MM patients; count/share = mean over 10 repeats; n_unique_union = MM patients in this group in >=1 repeat (union)
+mm_agreement_mean,H-B,,mean,only_second_correct,2.1,0.04285714285714286,7.0,among the 49 MM patients; count/share = mean over 10 repeats; n_unique_union = MM patients in this group in >=1 repeat (union)
+mm_agreement_mean,H-B,,mean,both_wrong,22.2,0.4530612244897959,33.0,among the 49 MM patients; count/share = mean over 10 repeats; n_unique_union = MM patients in this group in >=1 repeat (union)
+mm_predicted_as,,W,mean,NE,8.6,0.17551020408163265,15.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,W,mean,BCC,5.6,0.11428571428571428,8.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,W,mean,SK,3.6,0.07346938775510205,9.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,W,mean,PP,3.7,0.07551020408163266,7.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,W,mean,MM,24.1,0.49183673469387756,34.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,W,mean,HE,2.7,0.05510204081632653,5.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,W,mean,DF,0.4,0.00816326530612245,3.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,W,mean,SCC,0.3,0.006122448979591836,1.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,H,mean,NE,6.4,0.1306122448979592,14.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,H,mean,BCC,5.8,0.1183673469387755,11.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,H,mean,SK,4.2,0.08571428571428572,11.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,H,mean,PP,4.7,0.09591836734693877,10.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,H,mean,MM,24.7,0.5040816326530612,30.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,H,mean,HE,2.5,0.05102040816326531,4.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,H,mean,DF,0.0,0.0,0.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,H,mean,SCC,0.7,0.014285714285714285,2.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,B,mean,NE,14.9,0.3040816326530612,26.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,B,mean,BCC,8.1,0.16530612244897958,13.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,B,mean,SK,6.5,0.1326530612244898,12.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,B,mean,PP,6.8,0.13877551020408163,19.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,B,mean,MM,9.0,0.1836734693877551,21.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,B,mean,HE,2.3,0.046938775510204075,4.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,B,mean,DF,0.5,0.01020408163265306,3.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
+mm_predicted_as,,B,mean,SCC,0.9,0.018367346938775512,4.0,MM patients predicted as this class; count/share = mean over 10 repeats; n_unique_union = MM patients ever predicted as this class (union)
