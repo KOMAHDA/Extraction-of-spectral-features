@@ -1,0 +1,69 @@
+﻿== 7.1 multi_oof ==
+[7.1] OK   | multi_oof rows | exp=28020 | fact=28020
+[7.1] OK   | multi_oof key (method,task,repeat,patient) unique | exp=duplicates = 0 | fact=duplicates = 0
+[7.1] OK   | multi_oof rows per method | exp=4670 (467 x 10) for each of 6 methods | fact=B=4670; H=4670; H1=4670; HW=4670; W=4670; Wcv=4670
+[7.1] OK   | 467 patients exactly once per repeat per method | exp=6 methods x 10 repeats, each 467 unique patients | fact=groups=60, min/max rows=467/467, min/max unique=467/467
+[7.1] OK   | multi_oof patient_key coverage vs key mapping / patient_ids | exp=exactly 467 cohort keys, no unknown keys | fact=unique keys in OOF = 467, missing = 0, unknown = 0
+[7.1] OK   | y_true constant per patient | exp=0 patients with >1 label | fact=patients with >1 label = 0
+[7.1] OK   | y_true class counts (T1_cohort / release) | exp=NE130 BCC87 SK86 PP52 MM49 HE34 DF20 SCC9 | fact=BCC=87 DF=20 HE=34 MM=49 NE=130 PP=52 SCC=9 SK=86
+[7.1] OK   | repeat / fold ranges | exp=repeat in 0..9, fold in 0..4 | fact=repeat 0..9, fold 0..4
+[7.1] OK   | split_id = repeat*5+fold matches splits.json test parts (multi) | exp=300 (method,repeat,fold) groups == splits.json entries | fact=groups checked = 300, mismatched test sets = 0
+[7.1] OK   | same fold assignment for all 6 methods | exp=0 methods with a different split | fact=methods differing from B: none
+[7.1] OK   | checks/splits.csv block rows vs splits.json | exp=50 blocks, block_id = repeat*5+fold, n_test = len(test part) | fact=blocks = 50, inconsistent = 0
+[7.1] OK   | probability column order p_NE..p_SCC | exp=p_NE,p_BCC,p_SK,p_PP,p_MM,p_HE,p_DF,p_SCC (project order) | fact=columns = p_NE,p_BCC,p_SK,p_PP,p_MM,p_HE,p_DF,p_SCC
+[7.1] OK   | sum of 8 probabilities == 1 +/- 1e-6 | exp=all 28020 rows within 1e-6 | fact=rows within tolerance = 28020/28020, max|sum-1| = 2.220e-16
+[7.1] OK   | probabilities inside [0,1] | exp=0 <= p <= 1 | fact=min = 0.0, max = 0.93
+[7.1] OK   | y_pred = argmax(p_NE..p_SCC), tie -> first class | exp=no row where y_pred is strictly below the stored maximum probability | fact=rows where argmax != y_pred = 224/28020, of which ties at the stored maximum = 224, strictly worse = 0 (probabilities are stored rounded to 3 dp; ties are broken on the full-precision scores), argmax/y_pred agreement over all rows = 0.9920
+[7.1] OK   | class order vs splits/classes (results_step1/classes.json) | exp=p-column order resolves to the same class labels as classes.json | fact=classes.json = BCC,DF,HE,MM,NE,PP,SCC,SK (alphabetical, used for the label vector), p-columns follow the project order NE,BCC,SK,PP,MM,HE,DF,SCC; column identity confirmed by y_pred == argmax of the p-columns up to 3-dp ties (y_true accuracy 0.4132 vs mean block accuracy 0.4132) and by the T1 class counts
+[7.1] OK   | multi_oof score_type | exp=proba for all rows | fact=values = ['proba']
+[7.1] OK   | multi_oof seed | exp=single documented seed (42) | fact=seeds = [np.int64(42)]
+[7.1] OK   | chosen_K filled only for Wcv, values in {16,32,64} | exp=non-Wcv rows empty, Wcv rows in {16,32,64} | fact=non-Wcv non-empty = 0, Wcv empty = 0, values = [16.0, 32.0, 64.0]
+[7.1] OK   | Wcv chosen_K == checks/k_selection.csv chosen K per split | exp=50 blocks, chosen K identical | fact=mismatched blocks = 0/50
+[7.1] OK   | config_hash constant inside a block | exp=1 value per (method,repeat,fold) | fact=blocks with >1 config_hash = 0/300
+== 7.1 binary_oof ==
+[7.1] OK   | binary_oof rows | exp=44520 | fact=44520
+[7.1] OK   | binary_oof key (task,method,repeat,fold,patient) unique | exp=duplicates = 0 | fact=duplicates = 0
+[7.1] OK   | binary_oof rows per (task,method) | exp=MM_vs_NE 1790, MM_vs_rest 4670, malignant_vs_benign 4670 per method x 4 methods | fact=MM_vs_NE/B=1790; MM_vs_NE/H=1790; MM_vs_NE/HW=1790; MM_vs_NE/W=1790; MM_vs_rest/B=4670; MM_vs_rest/H=4670; MM_vs_rest/HW=4670; MM_vs_rest/W=4670; malignant_vs_benign/B=4670; malignant_vs_benign/H=4670; malignant_vs_benign/HW=4670; malignant_vs_benign/W=4670
+[7.1] OK   | binary_oof y_true constant per patient and task | exp=0 keys with >1 label | fact=keys with >1 label = 0
+[7.1] OK   | binary_oof class balance (T1_cohort) | exp=MM_vs_NE 49/130, MM_vs_rest 49/418, malignant_vs_benign 145/322 | fact=MM_vs_NE: 49/130; MM_vs_rest: 49/418; malignant_vs_benign: 145/322
+[7.1] OK   | binary y_true consistent with multiclass y_true | exp=MM_vs_NE / MM_vs_rest = 1 iff label MM; malignant_vs_benign constant per label | fact=mismatches = none; malignant labels = ['BCC', 'MM', 'SCC'], benign labels = ['DF', 'HE', 'NE', 'PP', 'SK']
+[7.1] OK   | binary_oof score_type | exp=decision_function for all rows | fact=values = ['decision_function']
+[7.1] OK   | chosen_threshold constant inside a block | exp=1 threshold per (task,method,repeat,fold) | fact=blocks with >1 threshold = 0/600
+[7.1] OK   | y_pred = (score >= chosen_threshold) | exp=all rows | fact=violations = 0/44520
+[7.1] OK   | chosen_threshold == metrics/thresholds.csv (rule new_maxspec90_ge) | exp=150 blocks x 3 tasks, max diff 0 | fact=matching model = SVM, mismatched blocks = 0
+[7.1] OK   | binary repeat / fold ranges | exp=repeat in 0..9, fold in 0..4 | fact=repeat 0..9, fold 0..4
+[7.1] OK   | binary split_id = repeat*5+fold matches splits.json test parts | exp=600 (task,method,repeat,fold) groups == splits.json entries | fact=groups checked = 600, mismatched test sets = 0
+[7.1] OK   | binary completeness: each patient once per repeat per method | exp=179 / 467 / 467 patients x 10 repeats x 4 methods | fact=tasks with a coverage problem = none
+[7.1] OK   | binary_oof has no missing values | exp=0 NaN | fact=NaN cells = 0
+== 7.1 summary: STOP=0 DIFF=0 OK=35 ==
+== 7.2 aggregation schemes ==
+[7.1] OK   | 7.2 recomputed block BAcc vs metrics/folds.csv | exp=300 values, max|delta| ~ 1e-16 | fact=rows = 300, max|delta| = 5.551e-17
+[7.1] OK   | 7.2 recomputed pooled-repeat BAcc vs metrics/repeats.csv | exp=60 values, max|delta| ~ 1e-16 | fact=rows = 60, max|delta| = 5.551e-17
+-- 7.2 pair table --
+  H-B    A=0.038313441 B=0.038222808 diff=+9.063e-05 sumA=0.038313441 (ok) sumB=0.038222808 (ok)
+  W-B    A=0.064645156 B=0.064346406 diff=+2.987e-04 sumA=0.064645156 (ok) sumB=0.064346406 (ok)
+  HW-B   A=0.057494342 B=0.057473501 diff=+2.084e-05 sumA=0.057494342 (ok) sumB=0.057473501 (ok)
+  W-H    A=0.026331716 B=0.026123599 diff=+2.081e-04 sumA=0.026331716 (ok) sumB=0.026123599 (ok)
+  Wcv-H  A=0.015999202 B=0.015722416 diff=+2.768e-04 sumA=0.015999202 (ok) sumB=0.015722416 (ok)
+  melanoma H-B: A=0.039916667 (T4 0.039916667) B=0.040051020 rounded-recall version=0.04005
+[7.1] OK   | 7.2 sum of 8 class contributions reproduces delta BAcc (tol 1e-9) | exp=5 pairs x 2 schemes, all PASS | fact=failures = 0/10
+[7.1] OK   | multi_oof row count | fact=28020
+[7.1] OK   | multi_oof key uniqueness and completeness | fact=duplicates = 0; per-method rows = 4670/4670/4670/4670/4670/4670
+[7.1] OK   | split identity (repeat*5+fold) vs splits.json | fact=multi mismatched groups = 0, binary mismatched groups = 0
+[7.1] OK   | y_true constancy per patient | fact=multi patients with >1 label = 0; binary keys with >1 label = 0
+[7.1] OK   | class order and probability sums | fact=order ok = True; max|sum-1| = 2.220e-16; classes.json order = BCC,DF,HE,MM,NE,PP,SCC,SK (alphabetical, labels are strings)
+[7.1] OK   | chosen_K | fact=non-Wcv non-empty = 0; Wcv values = [16.0, 32.0, 64.0]; mismatched blocks = 0
+[7.1] OK   | binary_oof row counts and keys | fact=rows = 44520; duplicates = 0; per (task,method) = 1790/1790/1790/1790/4670/4670/4670/4670/4670/4670/4670/4670
+[7.1] OK   | binary threshold rule | fact=violations = 0; matching model = SVM; mismatched blocks = 0
+[7.2] OK   | recompute scheme A (50 parts) from multi_oof | fact=max|delta| = 5.551e-17 over 300 rows
+[7.2] OK   | recompute scheme B (10 pooled repeats) from multi_oof | fact=max|delta| = 5.551e-17 over 60 rows
+[7.2] OK   | TZ control numbers H-B and W-H | fact=H-B: 0.038313441 / 0.038222808; W-H: 0.026331716 / 0.026123599
+[7.2] OK   | sum of 8 class contributions == delta BAcc (tol 1e-9) | fact=failures = 0/10; max |sum-delta| = 2.082e-17
+[7.2] OK   | melanoma H-B, scheme A (50 parts) vs T4 | fact=A = 0.039916667, T4 delivered = 0.039916667, delta = 6.245e-17
+[7.2] OK   | melanoma H-B, scheme B (10 repeats) vs TZ rounded-recall version | fact=B = 0.040051020, rounded-recall version = 0.04005, delta = +1.020e-06
+[7.2] DIFF | melanoma H-B: scheme A vs scheme B | fact=A = 0.039916667, B = 0.040051020, A - B = -1.344e-04
+== written: D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\vkr_next\audit\oof_verification.csv
+== written: D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\vkr_next\audit\reconciliation.csv
+== written: D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\vkr_next\metrics\aggregation_check.csv
+== 7.1: 38 checks, STOP=0, DIFF=0, OK=38
+== appended: D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\experiments_log.md

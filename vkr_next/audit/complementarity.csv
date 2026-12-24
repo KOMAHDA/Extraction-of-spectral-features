@@ -1,0 +1,249 @@
+section,method,repeat,item,count,share,n_patients,note
+four_shares_overall,W_vs_H,0,both_correct,151.0,0.3233404710920771,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,0,only_W,71.0,0.15203426124197003,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,0,only_H,55.0,0.11777301927194861,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,0,both_wrong,190.0,0.4068522483940043,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,1,both_correct,140.0,0.29978586723768735,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,1,only_W,69.0,0.14775160599571735,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,1,only_H,50.0,0.10706638115631692,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,1,both_wrong,208.0,0.44539614561027835,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,2,both_correct,132.0,0.2826552462526767,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,2,only_W,64.0,0.13704496788008566,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,2,only_H,47.0,0.1006423982869379,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,2,both_wrong,224.0,0.4796573875802998,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,3,both_correct,145.0,0.31049250535331907,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,3,only_W,65.0,0.139186295503212,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,3,only_H,45.0,0.09635974304068523,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,3,both_wrong,212.0,0.4539614561027837,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,4,both_correct,140.0,0.29978586723768735,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,4,only_W,69.0,0.14775160599571735,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,4,only_H,53.0,0.11349036402569593,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,4,both_wrong,205.0,0.43897216274089934,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,5,both_correct,136.0,0.291220556745182,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,5,only_W,74.0,0.15845824411134904,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,5,only_H,52.0,0.11134903640256959,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,5,both_wrong,205.0,0.43897216274089934,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,6,both_correct,126.0,0.2698072805139186,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,6,only_W,75.0,0.16059957173447537,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,6,only_H,52.0,0.11134903640256959,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,6,both_wrong,214.0,0.4582441113490364,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,7,both_correct,144.0,0.3083511777301927,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,7,only_W,51.0,0.10920770877944326,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,7,only_H,50.0,0.10706638115631692,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,7,both_wrong,222.0,0.4753747323340471,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,8,both_correct,141.0,0.3019271948608137,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,8,only_W,63.0,0.1349036402569593,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,8,only_H,53.0,0.11349036402569593,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,8,both_wrong,210.0,0.44967880085653106,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,9,both_correct,139.0,0.29764453961456105,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,9,only_W,66.0,0.14132762312633834,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,9,only_H,58.0,0.12419700214132762,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,9,both_wrong,204.0,0.43683083511777304,467,recomputed from multi_oof (TZ 7.4 cut a)
+four_shares_overall,W_vs_H,mean,both_correct,139.4,0.2985010706638116,467,mean over 10 repeats
+four_shares_overall,W_vs_H,report,both_correct,,0.299,467,TZ report line 84-85 (29.9/14.3/11.0/44.8 percent)
+four_shares_overall,W_vs_H,mean,only_W,66.7,0.14282655246252673,467,mean over 10 repeats
+four_shares_overall,W_vs_H,report,only_W,,0.143,467,TZ report line 84-85 (29.9/14.3/11.0/44.8 percent)
+four_shares_overall,W_vs_H,mean,only_H,51.5,0.11027837259100641,467,mean over 10 repeats
+four_shares_overall,W_vs_H,report,only_H,,0.11,467,TZ report line 84-85 (29.9/14.3/11.0/44.8 percent)
+four_shares_overall,W_vs_H,mean,both_wrong,209.4,0.4483940042826552,467,mean over 10 repeats
+four_shares_overall,W_vs_H,report,both_wrong,,0.448,467,TZ report line 84-85 (29.9/14.3/11.0/44.8 percent)
+oracle,W_vs_H,mean,at_least_one_correct,257.6,0.5516059957173447,467,= 1 - both_wrong; recomputed; report says about 55.2 percent
+oracle,W_vs_H,report,at_least_one_correct,,0.552,467,TZ line 86: 0.299+0.143+0.110 = 0.552 (undreachable without labels; not a BAcc estimate)
+confusion_NE_SK,H,0,NE->SK,20.0,0.15384615384615385,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,H,0,SK->NE,16.0,0.18604651162790697,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,H,1,NE->SK,26.0,0.2,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,H,1,SK->NE,18.0,0.20930232558139536,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,H,2,NE->SK,32.0,0.24615384615384617,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,H,2,SK->NE,23.0,0.26744186046511625,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,H,3,NE->SK,24.0,0.18461538461538463,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,H,3,SK->NE,21.0,0.2441860465116279,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,H,4,NE->SK,24.0,0.18461538461538463,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,H,4,SK->NE,27.0,0.313953488372093,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,H,5,NE->SK,24.0,0.18461538461538463,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,H,5,SK->NE,19.0,0.22093023255813954,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,H,6,NE->SK,21.0,0.16153846153846155,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,H,6,SK->NE,22.0,0.2558139534883721,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,H,7,NE->SK,26.0,0.2,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,H,7,SK->NE,22.0,0.2558139534883721,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,H,8,NE->SK,24.0,0.18461538461538463,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,H,8,SK->NE,20.0,0.23255813953488372,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,H,9,NE->SK,21.0,0.16153846153846155,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,H,9,SK->NE,16.0,0.18604651162790697,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,H,mean,NE->SK,24.2,0.18615384615384614,130,mean count over 10 full repeats (min=20 max=32)
+confusion_NE_SK,H,mean,SK->NE,20.4,0.23720930232558138,86,mean count over 10 full repeats (min=16 max=27)
+confusion_NE_MM,H,0,NE->MM,20.0,0.15384615384615385,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,H,0,MM->NE,5.0,0.10204081632653061,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,H,1,NE->MM,25.0,0.19230769230769232,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,H,1,MM->NE,7.0,0.14285714285714285,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,H,2,NE->MM,21.0,0.16153846153846155,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,H,2,MM->NE,7.0,0.14285714285714285,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,H,3,NE->MM,25.0,0.19230769230769232,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,H,3,MM->NE,10.0,0.20408163265306123,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,H,4,NE->MM,21.0,0.16153846153846155,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,H,4,MM->NE,4.0,0.08163265306122448,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,H,5,NE->MM,21.0,0.16153846153846155,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,H,5,MM->NE,4.0,0.08163265306122448,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,H,6,NE->MM,24.0,0.18461538461538463,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,H,6,MM->NE,6.0,0.12244897959183673,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,H,7,NE->MM,21.0,0.16153846153846155,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,H,7,MM->NE,6.0,0.12244897959183673,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,H,8,NE->MM,18.0,0.13846153846153847,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,H,8,MM->NE,8.0,0.16326530612244897,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,H,9,NE->MM,24.0,0.18461538461538463,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,H,9,MM->NE,7.0,0.14285714285714285,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,H,mean,NE->MM,22.0,0.16923076923076924,130,mean count over 10 full repeats (min=18 max=25)
+confusion_NE_MM,H,mean,MM->NE,6.4,0.1306122448979592,49,mean count over 10 full repeats (min=4 max=10)
+confusion_NE_SK,W,0,NE->SK,19.0,0.14615384615384616,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,W,0,SK->NE,16.0,0.18604651162790697,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,W,1,NE->SK,23.0,0.17692307692307693,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,W,1,SK->NE,18.0,0.20930232558139536,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,W,2,NE->SK,22.0,0.16923076923076924,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,W,2,SK->NE,25.0,0.29069767441860467,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,W,3,NE->SK,22.0,0.16923076923076924,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,W,3,SK->NE,16.0,0.18604651162790697,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,W,4,NE->SK,20.0,0.15384615384615385,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,W,4,SK->NE,17.0,0.19767441860465115,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,W,5,NE->SK,22.0,0.16923076923076924,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,W,5,SK->NE,19.0,0.22093023255813954,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,W,6,NE->SK,23.0,0.17692307692307693,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,W,6,SK->NE,17.0,0.19767441860465115,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,W,7,NE->SK,26.0,0.2,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,W,7,SK->NE,21.0,0.2441860465116279,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,W,8,NE->SK,21.0,0.16153846153846155,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,W,8,SK->NE,21.0,0.2441860465116279,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,W,9,NE->SK,24.0,0.18461538461538463,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,W,9,SK->NE,22.0,0.2558139534883721,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,W,mean,NE->SK,22.2,0.17076923076923076,130,mean count over 10 full repeats (min=19 max=26)
+confusion_NE_SK,W,mean,SK->NE,19.2,0.22325581395348837,86,mean count over 10 full repeats (min=16 max=25)
+confusion_NE_MM,W,0,NE->MM,15.0,0.11538461538461539,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,W,0,MM->NE,7.0,0.14285714285714285,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,W,1,NE->MM,9.0,0.06923076923076923,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,W,1,MM->NE,8.0,0.16326530612244897,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,W,2,NE->MM,13.0,0.1,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,W,2,MM->NE,8.0,0.16326530612244897,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,W,3,NE->MM,11.0,0.08461538461538462,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,W,3,MM->NE,8.0,0.16326530612244897,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,W,4,NE->MM,13.0,0.1,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,W,4,MM->NE,8.0,0.16326530612244897,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,W,5,NE->MM,13.0,0.1,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,W,5,MM->NE,8.0,0.16326530612244897,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,W,6,NE->MM,18.0,0.13846153846153847,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,W,6,MM->NE,9.0,0.1836734693877551,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,W,7,NE->MM,11.0,0.08461538461538462,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,W,7,MM->NE,11.0,0.22448979591836735,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,W,8,NE->MM,13.0,0.1,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,W,8,MM->NE,10.0,0.20408163265306123,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,W,9,NE->MM,14.0,0.1076923076923077,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,W,9,MM->NE,9.0,0.1836734693877551,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,W,mean,NE->MM,13.0,0.1,130,mean count over 10 full repeats (min=9 max=18)
+confusion_NE_MM,W,mean,MM->NE,8.6,0.17551020408163265,49,mean count over 10 full repeats (min=7 max=11)
+confusion_NE_SK,HW,0,NE->SK,25.0,0.19230769230769232,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,HW,0,SK->NE,21.0,0.2441860465116279,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,HW,1,NE->SK,28.0,0.2153846153846154,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,HW,1,SK->NE,20.0,0.23255813953488372,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,HW,2,NE->SK,27.0,0.2076923076923077,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,HW,2,SK->NE,24.0,0.27906976744186046,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,HW,3,NE->SK,32.0,0.24615384615384617,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,HW,3,SK->NE,22.0,0.2558139534883721,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,HW,4,NE->SK,22.0,0.16923076923076924,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,HW,4,SK->NE,22.0,0.2558139534883721,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,HW,5,NE->SK,28.0,0.2153846153846154,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,HW,5,SK->NE,17.0,0.19767441860465115,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,HW,6,NE->SK,25.0,0.19230769230769232,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,HW,6,SK->NE,22.0,0.2558139534883721,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,HW,7,NE->SK,28.0,0.2153846153846154,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,HW,7,SK->NE,19.0,0.22093023255813954,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,HW,8,NE->SK,26.0,0.2,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,HW,8,SK->NE,20.0,0.23255813953488372,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,HW,9,NE->SK,27.0,0.2076923076923077,130,count and share of the TRUE class NE (n=130)
+confusion_NE_SK,HW,9,SK->NE,23.0,0.26744186046511625,86,count and share of the TRUE class SK (n=86)
+confusion_NE_SK,HW,mean,NE->SK,26.8,0.20615384615384616,130,mean count over 10 full repeats (min=22 max=32)
+confusion_NE_SK,HW,mean,SK->NE,21.0,0.2441860465116279,86,mean count over 10 full repeats (min=17 max=24)
+confusion_NE_MM,HW,0,NE->MM,18.0,0.13846153846153847,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,HW,0,MM->NE,8.0,0.16326530612244897,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,HW,1,NE->MM,19.0,0.14615384615384616,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,HW,1,MM->NE,4.0,0.08163265306122448,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,HW,2,NE->MM,15.0,0.11538461538461539,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,HW,2,MM->NE,6.0,0.12244897959183673,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,HW,3,NE->MM,16.0,0.12307692307692308,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,HW,3,MM->NE,6.0,0.12244897959183673,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,HW,4,NE->MM,15.0,0.11538461538461539,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,HW,4,MM->NE,3.0,0.061224489795918366,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,HW,5,NE->MM,19.0,0.14615384615384616,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,HW,5,MM->NE,5.0,0.10204081632653061,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,HW,6,NE->MM,23.0,0.17692307692307693,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,HW,6,MM->NE,7.0,0.14285714285714285,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,HW,7,NE->MM,14.0,0.1076923076923077,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,HW,7,MM->NE,5.0,0.10204081632653061,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,HW,8,NE->MM,21.0,0.16153846153846155,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,HW,8,MM->NE,6.0,0.12244897959183673,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,HW,9,NE->MM,22.0,0.16923076923076924,130,count and share of the TRUE class NE (n=130)
+confusion_NE_MM,HW,9,MM->NE,6.0,0.12244897959183673,49,count and share of the TRUE class MM (n=49)
+confusion_NE_MM,HW,mean,NE->MM,18.2,0.13999999999999999,130,mean count over 10 full repeats (min=14 max=23)
+confusion_NE_MM,HW,mean,MM->NE,5.6,0.11428571428571428,49,mean count over 10 full repeats (min=3 max=8)
+melanoma_FN_FP,H,0,MM_FN,23.0,0.46938775510204084,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,H,0,MM_FP,39.0,0.09330143540669857,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,H,1,MM_FN,25.0,0.5102040816326531,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,H,1,MM_FP,52.0,0.12440191387559808,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,H,2,MM_FN,27.0,0.5510204081632653,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,H,2,MM_FP,45.0,0.1076555023923445,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,H,3,MM_FN,27.0,0.5510204081632653,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,H,3,MM_FP,45.0,0.1076555023923445,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,H,4,MM_FN,21.0,0.42857142857142855,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,H,4,MM_FP,40.0,0.09569377990430622,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,H,5,MM_FN,25.0,0.5102040816326531,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,H,5,MM_FP,42.0,0.10047846889952153,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,H,6,MM_FN,24.0,0.4897959183673469,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,H,6,MM_FP,50.0,0.11961722488038277,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,H,7,MM_FN,23.0,0.46938775510204084,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,H,7,MM_FP,41.0,0.09808612440191387,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,H,8,MM_FN,25.0,0.5102040816326531,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,H,8,MM_FP,41.0,0.09808612440191387,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,H,9,MM_FN,23.0,0.46938775510204084,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,H,9,MM_FP,51.0,0.12200956937799043,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,H,mean,MM_FN,24.3,0.4959183673469388,49,mean over 10 full repeats (min=21 max=27)
+melanoma_FN_FP,H,mean,MM_FP,44.6,0.10669856459330145,418,mean over 10 full repeats (min=39 max=52)
+melanoma_FN_FP,W,0,MM_FN,23.0,0.46938775510204084,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,W,0,MM_FP,43.0,0.10287081339712918,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,W,1,MM_FN,25.0,0.5102040816326531,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,W,1,MM_FP,43.0,0.10287081339712918,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,W,2,MM_FN,29.0,0.5918367346938775,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,W,2,MM_FP,36.0,0.0861244019138756,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,W,3,MM_FN,27.0,0.5510204081632653,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,W,3,MM_FP,36.0,0.0861244019138756,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,W,4,MM_FN,26.0,0.5306122448979592,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,W,4,MM_FP,41.0,0.09808612440191387,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,W,5,MM_FN,22.0,0.4489795918367347,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,W,5,MM_FP,48.0,0.11483253588516747,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,W,6,MM_FN,23.0,0.46938775510204084,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,W,6,MM_FP,51.0,0.12200956937799043,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,W,7,MM_FN,26.0,0.5306122448979592,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,W,7,MM_FP,44.0,0.10526315789473684,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,W,8,MM_FN,26.0,0.5306122448979592,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,W,8,MM_FP,43.0,0.10287081339712918,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,W,9,MM_FN,22.0,0.4489795918367347,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,W,9,MM_FP,46.0,0.11004784688995216,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,W,mean,MM_FN,24.9,0.5081632653061224,49,mean over 10 full repeats (min=22 max=29)
+melanoma_FN_FP,W,mean,MM_FP,43.1,0.10311004784688996,418,mean over 10 full repeats (min=36 max=51)
+melanoma_FN_FP,HW,0,MM_FN,22.0,0.4489795918367347,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,HW,0,MM_FP,40.0,0.09569377990430622,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,HW,1,MM_FN,21.0,0.42857142857142855,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,HW,1,MM_FP,43.0,0.10287081339712918,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,HW,2,MM_FN,28.0,0.5714285714285714,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,HW,2,MM_FP,35.0,0.08373205741626795,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,HW,3,MM_FN,23.0,0.46938775510204084,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,HW,3,MM_FP,36.0,0.0861244019138756,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,HW,4,MM_FN,20.0,0.40816326530612246,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,HW,4,MM_FP,34.0,0.08133971291866028,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,HW,5,MM_FN,22.0,0.4489795918367347,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,HW,5,MM_FP,43.0,0.10287081339712918,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,HW,6,MM_FN,23.0,0.46938775510204084,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,HW,6,MM_FP,48.0,0.11483253588516747,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,HW,7,MM_FN,23.0,0.46938775510204084,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,HW,7,MM_FP,34.0,0.08133971291866028,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,HW,8,MM_FN,22.0,0.4489795918367347,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,HW,8,MM_FP,44.0,0.10526315789473684,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,HW,9,MM_FN,21.0,0.42857142857142855,49,"missed melanoma (true MM, not predicted MM)"
+melanoma_FN_FP,HW,9,MM_FP,40.0,0.09569377990430622,418,"false alarm (predicted MM, true not MM; n=467-49=418)"
+melanoma_FN_FP,HW,mean,MM_FN,22.5,0.45918367346938777,49,mean over 10 full repeats (min=20 max=28)
+melanoma_FN_FP,HW,mean,MM_FP,39.7,0.09497607655502394,418,mean over 10 full repeats (min=34 max=48)

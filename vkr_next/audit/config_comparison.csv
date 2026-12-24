@@ -1,0 +1,14 @@
+factor,old_run,new_run,verdict,evidence
+script,step20b_fix_binary.py,itnt_bin_thresholds.py,differs,normalisation/step20b_fix_binary.py:1-675 vs normalisation/itnt_bin_thresholds.py:1-556
+cache_version,step20b_fix_binary_v1_no_padding (blk/task npz),itnt_binary_v1 (cache/{task}__{method}__{model}__fXX.npz),differs (descriptor source only),step20b_fix_binary.py:127 vs itnt_bin_thresholds.py:95
+pixel_pool,results_step1/step20b_fix_cache/pixel_pool_fix.npz (no padding),same pool via step20b_fix_cache/foldXX.npz F64 (read-only),SAME,"step20b_fix_binary.py:106,209 vs itnt_bin_thresholds.py:93,208-215; itnt_audit/checks/protocol_identity.csv bitwise=1"
+pixel_subsampling_inside_run,"none (pool is fixed once at pool build, PIX_MAX applied there)",none (F64 read from the same pool),SAME,step20b_fix.py build_pool; no resampling in either binary script
+dictionary_PCA_fit_pixels,PCA(10)+KMeans fit on the OUTER-TRAIN pixels of the TASK subset (per task; == full train for MM_vs_rest and malignant_vs_benign),F64 = PCA(10)+KMeans fit on the FULL outer-train pixels of the block (all 467-pool patients of that split),DIFFERS for MM_vs_NE; SAME for the two full-cohort tasks,"step20b_fix_binary.py:224-249,386 (fit_fold on task indices) vs itnt_bin_thresholds.py:208-215 (F64 cache); itnt_audit/checks/protocol_identity.csv"
+K,"per-task inner 3-fold CV in {16,32,64}, criterion = inner OOF AUC of SVM on h2_bosw (step20b_fix_binary.py:373)","fixed K=64 (F64), no selection",DIFFERS,"step20b_fix_binary.py:111,373 vs itnt_bin_thresholds.py:10-12"
+KMeans,"MiniBatchKMeans(n_init=10, random_state=42+split)","identical (same code, same seed; n_clusters = K above)",SAME except n_clusters,step20b_fix_binary.py:233 vs step20b_fix.py:345
+PCA,"PCA(n_components=10, random_state=42)","identical (same code, same seed; fit pixel set = dictionary factor)",SAME except fit pixel set,step20b_fix_binary.py:228 vs step20b_fix.py:339
+SVM,"SVC(rbf, C=1.0, gamma='scale', class_weight='balanced', random_state=42)",identical via s1.make_models()['SVM'],SAME,step20b_fix_binary.py:153-155 vs itnt_bin_thresholds.py:118-120 vs step1_protocol.py:102
+scaler,StandardScaler fit on the outer train only,same,SAME,"step20b_fix_binary.py:168,392 vs itnt_bin_thresholds.py:132,274"
+splits,"results_step1/splits.json, 50 blocks, seed 42",the same file,SAME,step20b_fix_binary.py:216 vs itnt_bin_thresholds.py:230; H (== h2) AUCs identical in both runs
+class_order_and_positive_class,"TASKS: MM_vs_rest(MM), MM_vs_NE(MM in MM/NE), malignant_vs_benign(MM/BCC/SCC)",identical TASKS dicts,SAME,step20b_fix_binary.py:116-120 vs itnt_bin_thresholds.py:98-102; H scores bitwise equal
+threshold_rule,"sens90 threshold = quantile(inner OOF neg, 0.90)",max sensitivity s.t. spec>=0.90 (and old rule kept as old_quantile90_gt),"DIFFERS, but AUC/AP are computed on raw scores in both runs -> cannot move ROC-AUC","step20b_fix_binary.py:260-262,432 vs itnt_bin_thresholds.py:137-167,286-287"

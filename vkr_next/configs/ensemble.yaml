@@ -1,0 +1,67 @@
+# VKR wave 7, stages 7.4-7.6 - PRE-REGISTERED ensemble configuration.
+# This file is written BEFORE any result computation (TZ "03 / OSNOVNOY OPYT",
+# stage 7.5: "Snachala sohranit configs/ensemble.yaml").
+# TZ file: VKR_TZ_volny7-9_24-12-2026.txt, section "03 / OSNOVNOY OPYT",
+# subsections 7.4, 7.5, 7.6 (lines 79-112).
+experiment_id: vkr7_ensemble
+date: "2026-12-24"
+tz_file: "VKR_TZ_volny7-9_24-12-2026.txt"
+tz_sections: ["7.4", "7.5", "7.6"]
+seed: 42
+
+source:
+  oof: "itnt_audit/predictions/multi_oof.csv"
+  oof_rows_expected: 28020
+  methods_used: ["H", "W"]
+  methods_cross_check_only: ["HW"]
+  n_patients: 467
+  n_repeats: 10
+  folds_per_repeat: 5
+  n_blocks: 50
+  class_order_source: "itnt_audit/release/T1_cohort.csv"
+  read_only_inputs: "itnt_audit/ and the dataset are read-only; all new files go to vkr_next/"
+
+ensemble:
+  formula: "P(c) = w_H * H(c) + w_W * W(c)"
+  weights:
+    H: 0.5
+    W: 0.5
+  scope: "each patient and each repeat separately; the ten repeats are NOT averaged before the choice"
+  selection: "class = argmax_c P(c)"
+  tie_rule: "on an exact tie choose the FIRST class in class_order (fixed order from T1)"
+  no_weight_tuning: "weights are fixed in advance; no search over weights on external predictions"
+
+# Fixed class order from T1 (TZ 7.5: "Zafixirovat poryadok NE, BCC, SK, PP,
+# MM, HE, DF, SCC"); NOT alphabetical.
+class_order: ["NE", "BCC", "SK", "PP", "MM", "HE", "DF", "SCC"]
+
+decision_criterion_7_6:
+  kind: "working cost threshold, NOT a statistical-significance criterion (TZ 7.6)"
+  metric: "bacc (balanced accuracy)"
+  min_delta_bacc_vs_W: 0.005
+  max_recall_MM_loss_vs_W: 0.02
+  pass_rule: "delta_bacc_vs_W >= 0.005 AND recall_MM_loss_vs_W <= 0.02"
+  sign_reported: "sign of the effect must be shown in all 10 repeats"
+  on_pass: "move to stage 8.2"
+  on_fail: "keep the negative result and move to stages 8.1 and 8.3 WITHOUT weight search"
+  extra_comparison: "additionally compare against H (descriptive, TZ 7.6)"
+
+statistics:
+  metric: "bacc"
+  unit: "50 external blocks (split_id = repeat * 5 + fold), recomputed from multi_oof.csv"
+  m: 50
+  q: 0.25000215050680274
+  q_source: "itnt_audit/metrics/paired_tests.csv column q (fixed value)"
+  df: 49
+  se_formula: "SE = sqrt((1/m + q) * s2)"
+  t_formula: "t = d_mean / SE"
+  p_formula: "p = 2 * stats.t.sf(abs(t), df)"
+  ci95_formula: "d_mean +/- t(0.975, df) * SE"
+  main_test: "ensemble_HW - W (one pre-specified test)"
+  descriptive_only: ["ensemble_HW - H", "ensemble_HW - HW"]
+  multiplicity: "a single pre-specified test -> Holm correction not needed"
+
+code:
+  git_commit: "44aed25fb3417010ac578b54dafbee6a67ee5ad8"
+  git_branch: "master"
+  script: "normalisation/vkr7_ensemble.py"

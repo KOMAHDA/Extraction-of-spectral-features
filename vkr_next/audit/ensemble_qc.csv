@@ -1,0 +1,44 @@
+check,ok,detail
+config_pre_registered,1,"ensemble.yaml read before computation: weights=0.5/0.5, order=NE,BCC,SK,PP,MM,HE,DF,SCC, tie=first-in-order, criterion d>=0.005 and MM-loss<=0.02, m=50, df=49, seed=42"
+git_head_matches_config,1,config=44aed25fb341 git HEAD=44aed25fb341
+q_source_paired_tests,1,"q=0.2500021505 read from paired_tests.csv, matches config (0.2500021505)"
+t1_class_order,1,"T1 order = NE,BCC,SK,PP,MM,HE,DF,SCC, n = {'NE': 130, 'BCC': 87, 'SK': 86, 'PP': 52, 'MM': 49, 'HE': 34, 'DF': 20, 'SCC': 9}, sum=467"
+oof_rows,1,rows=28020 expected=28020
+oof_methods,1,"methods=['B', 'H', 'H1', 'HW', 'W', 'Wcv']"
+seed_42_everywhere,1,unique seeds=[42]
+stored_y_pred_tie_rule,1,stored y_pred == alphabetical-first argmax on all 28020 rows (mismatches=0); NE-order argmax mismatches=224; exact tie rows=412
+hw_rows,1,rows H=4670 W=4670 HW=4670 (expected 4670 each)
+h_w_same_patients,1,joined rows=4670; fold equal=True; y_true equal=True
+source_p_sum_1,1,max|sum(p)-1|: H=2.220e-16 W=2.220e-16 (tol 1e-6)
+repeat_cohort_t1,1,repeats where 467 patients and class sizes != T1: 0/10
+report_shares_reproduced,1,mean shares x100: both=29.9 onlyW=14.3 onlyH=11.0 both_wrong=44.8 vs report 29.9/14.3/11.0/44.8
+oracle_reproduced,1,oracle = mean(both+onlyW+onlyH) = 0.551606 -> 55.2%; report 0.299+0.143+0.110 = 0.552 -> 55.2%
+four_shares_vs_disagreements,1,per-repeat counts vs disagreements.csv (W-H): max|diff|=0.0
+confusion_vs_itnt_H,1,full-repeat counts vs confusion_counts.csv: rows=640 max|diff|=0.0
+confusion_rates_vs_itnt_H,1,mean share vs confusion_rates.csv rate_mean: rows=64 (8x8 mean rows) max|diff|=1.110e-16
+confusion_vs_itnt_W,1,full-repeat counts vs confusion_counts.csv: rows=640 max|diff|=0.0
+confusion_rates_vs_itnt_W,1,mean share vs confusion_rates.csv rate_mean: rows=64 (8x8 mean rows) max|diff|=1.110e-16
+confusion_vs_itnt_HW,1,full-repeat counts vs confusion_counts.csv: rows=640 max|diff|=0.0
+confusion_rates_vs_itnt_HW,1,mean share vs confusion_rates.csv rate_mean: rows=64 (8x8 mean rows) max|diff|=1.110e-16
+melanoma_fn_fp_vs_per_class,1,mean FN/FP vs per_class.csv fn_mean/fp_mean: max|diff|=0.000e+00
+ensemble_p_sum_1,1,max|sum(P)-1| raw=3.331e-16 rounded12=3.331e-16 (tol 1e-6)
+ensemble_oof_rows,1,"rows=4670 unique (repeat,patient_key); fold/y_true copied from the aligned sources; seed=42; config_hash=8fb7cf41b81b"
+ensemble_pred_selfconsistent,1,y_pred re-derived from stored p columns: mismatches=0
+protection_p_exact_W,1,"weights (0,1): max|P - p_W| = 0.000 (bitwise identical)"
+protection_pred_alpha_tie_W,1,"weights (0,1) with the ORIGINAL alphabetical tie rule: 0 mismatches vs stored y_pred (0 = probabilities reproduce the source exactly)"
+protection_pred_tz_tie_W,1,"weights (0,1) with the TZ tie rule (first in NE..SCC): 27 mismatches vs stored y_pred; all on exact tie rows (mismatches not on ties = 0); tie rows in total = 48"
+protection_p_exact_H,1,"weights (1,0): max|P - p_H| = 0.000 (bitwise identical)"
+protection_pred_alpha_tie_H,1,"weights (1,0) with the ORIGINAL alphabetical tie rule: 0 mismatches vs stored y_pred (0 = probabilities reproduce the source exactly)"
+protection_pred_tz_tie_H,1,"weights (1,0) with the TZ tie rule (first in NE..SCC): 50 mismatches vs stored y_pred; all on exact tie rows (mismatches not on ties = 0); tie rows in total = 93"
+block_bacc_vs_folds_H,1,recomputed block bacc vs folds.csv: max|diff|=5.551e-17 (tol 1e-12)
+block_bacc_vs_folds_W,1,recomputed block bacc vs folds.csv: max|diff|=5.551e-17 (tol 1e-12)
+block_bacc_vs_folds_HW,1,recomputed block bacc vs folds.csv: max|diff|=5.551e-17 (tol 1e-12)
+formula_vs_corrected_ttest_ensemble-W,1,"p(TZ,q=0.2500021505)=8.6942158006e-01 vs step1_protocol.corrected_ttest p=8.6942106486e-01, |dp|=5.152e-07 (q differs in the 6th digit)"
+formula_vs_corrected_ttest_ensemble-H,1,"p(TZ,q=0.2500021505)=1.5144715884e-01 vs step1_protocol.corrected_ttest p=1.5144556370e-01, |dp|=1.595e-06 (q differs in the 6th digit)"
+formula_vs_corrected_ttest_ensemble-HW,1,"p(TZ,q=0.2500021505)=5.4370704911e-01 vs step1_protocol.corrected_ttest p=5.4370545059e-01, |dp|=1.599e-06 (q differs in the 6th digit)"
+main_test_m50,1,m=50 df=49 q=0.2500021505
+repeat_bacc_vs_repeats_H,1,pooled-467 repeat bacc vs repeats.csv: max|diff|=5.551e-17
+repeat_bacc_vs_repeats_W,1,pooled-467 repeat bacc vs repeats.csv: max|diff|=5.551e-17
+repeat_bacc_vs_repeats_HW,1,pooled-467 repeat bacc vs repeats.csv: max|diff|=5.551e-17
+per_class_recall_precision,1,mean recall (all classes) vs per_class.csv max|diff|=1.110e-16; precision_MM max|diff|=5.551e-17
+sign_all_10_repeats,1,sign per repeat (pooled 467): + + + + + - + + + - ; positive in 8/10; block-mean sign: + + + + + - + + + -

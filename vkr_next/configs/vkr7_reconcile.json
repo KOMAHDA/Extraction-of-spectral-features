@@ -1,0 +1,60 @@
+{
+  "experiment_id": "vkr7_reconcile",
+  "created": "2026-12-24T14:15:36",
+  "tz": "VKR_TZ_volny7-9_24-12-2026.txt, section 02, stages 7.1 and 7.2",
+  "code": "normalisation/vkr7_reconcile.py",
+  "python": "3.12.4",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "random_generators": {
+    "rng_used_by_this_script": "none (pure recomputation)",
+    "released_oof_seed_column_value": 42
+  },
+  "constants": {
+    "n_patients": 467,
+    "n_repeats": 10,
+    "n_blocks": 50,
+    "class_order_p_columns": [
+      "NE",
+      "BCC",
+      "SK",
+      "PP",
+      "MM",
+      "HE",
+      "DF",
+      "SCC"
+    ],
+    "probability_sum_tolerance": 1e-06,
+    "contribution_identity_tolerance": 1e-09
+  },
+  "inputs_sha256": {
+    "itnt_audit/predictions/multi_oof.csv": "d8cdd38b56dcfc1b0a0018f6dca3c22a0eb669e03a4191c2c68df9b0e1a0db40",
+    "itnt_audit/predictions/binary_oof.csv": "a1959ff431819dbfc0f9d2984d66d17d4c2416443aad4271917360565f8956f2",
+    "normalisation/results_step1/splits.json": "70ec06767b28cd3561c5b881c0d2cae1e25d8325dfd10f8cfa91b1d96145158f",
+    "normalisation/results_step1/patient_ids.csv": "b5710e09d5faa064561430ea19548e4739925386cdf8333aacd64219d2d51208",
+    "normalisation/results_step1/classes.json": "a78197768ed6bfba745c6f61888b4372f26a8a40113f80d4e45dc41fa4d3cab6",
+    "itnt_audit/input/key_mapping_PRIVATE.csv": "1685eb8c038daaec26857efa26522fb47c5e530402c59170ea98c63948a6bade",
+    "itnt_audit/metrics/folds.csv": "ced7e1d071df65cb9a58805f93500c9c63bc9b46c141df2e975f7003881f992d",
+    "itnt_audit/metrics/repeats.csv": "fe5c1fc2fbce8cd5e456a24ca8948e5646607aa8658cf78830c524dc5a3799b7",
+    "itnt_audit/metrics/per_class.csv": "f1dc490041cfd1fb9977ae36edb92eed95b844cd64db9454b676f69436621eae",
+    "itnt_audit/metrics/class_contributions.csv": "832702e935314739b50c5937d04f0dd398f48005624e5fa0ca8a30821ac16475",
+    "itnt_audit/checks/k_selection.csv": "f8f6ab296b2ac97efbfc4d13083d912404a06d4ed4bc1571dcc82386f02fd4b5",
+    "itnt_audit/checks/splits.csv": "d422d585d203be017687f6c8056df893f923e93539378d012173d957d3b5dd63",
+    "itnt_audit/metrics/thresholds.csv": "66f29b866276d45b7d3dd0c89febfd7450acf46b0592e315bf9377e73cd74092",
+    "itnt_audit/release/T3_contrasts.csv": "6c62ef4a06f9fe8e6d6e565135b6c1f10411bca6d0c7113a5afd75f9dcdbcbe5",
+    "itnt_audit/release/T4_diagnoses.csv": "3830bea38321b4e80164fc4bdc560d3e95d7928f4e79776cd11e3562f17eb518",
+    "itnt_audit/checks/decision.md": "67707074c9c35988f582bf68a623a74a4431bb90757dabb25791be810dfd99ef",
+    "itnt_audit/release/T1_cohort.csv": "7677866ac1516aa3072a442aaebcebfdffa06f1c12de3963c35c133d028865fb",
+    "itnt_audit/release/T2_multiclass.csv": "56027958f39bc5647f2bd3fd4d4499ce6f34b87cbe3afef2d46d7174f26a40ef",
+    "itnt_audit/release/T5_binary.csv": "e856669304a8bb8f2554a60b24a5298f8827525f2c72614f6b2479a78c29acfa",
+    "itnt_audit/release/T6_checks.csv": "394ce6f0defdb4bebf4f24600cba055e0f3b7870b1cf7cb600e315c0ae7c43d1"
+  },
+  "outputs": [
+    "vkr_next/audit/oof_verification.csv",
+    "vkr_next/audit/reconciliation.csv",
+    "vkr_next/metrics/aggregation_check.csv"
+  ]
+}

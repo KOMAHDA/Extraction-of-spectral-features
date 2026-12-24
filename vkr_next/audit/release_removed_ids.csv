@@ -1,0 +1,5 @@
+file,row,column,original_id,replacement,original_text,cleaned_text
+T6_checks.csv,26,expectation,675495,PAT-01,"common cohort 466 (table 11), single exclusion 675495","common cohort 466 (table 11), single exclusion PAT-01"
+T6_checks.csv,0,fact,710085,PAT-02,"15/467 comes from sat_frac_bbox (step25a_qc_inputs.py:369,411), 14/466 from sat_frac_roi64 (step15g_fix.py:487,494); the roi64 set (14) is a subset of the bbox set (15), extra patient 710085","15/467 comes from sat_frac_bbox (step25a_qc_inputs.py:369,411), 14/466 from sat_frac_roi64 (step15g_fix.py:487,494); the roi64 set (14) is a subset of the bbox set (15), extra patient PAT-02"
+T6_checks.csv,7,fact,675495,PAT-01,"old step15g_ncc_subsets.csv shows 284 / 183 (467 cohort), the fixed file 283 / 183 (466 cohort, patient 675495 excluded)","old step15g_ncc_subsets.csv shows 284 / 183 (467 cohort), the fixed file 283 / 183 (466 cohort, patient PAT-01 excluded)"
+claims.csv,18,limitation,675495,PAT-01,the 602 step cannot be re-derived; 480 and 467 are counted from disk; 675495 leaves only the skin branch,the 602 step cannot be re-derived; 480 and 467 are counted from disk; PAT-01 leaves only the skin branch

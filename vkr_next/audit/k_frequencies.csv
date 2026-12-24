@@ -1,0 +1,10 @@
+source,run,variant_or_task,model,criterion,K16,K32,K64,note
+multiclass REFERENCE (ref_chosen column),step20b_fix,h2_bosw (317 features),RF,"max mean inner BAcc over 3 parts, tie -> smaller K",11.0,20.0,19.0,results_step1/step20b_fix_k_inner.csv (copied into itnt_audit/checks/k_selection.csv as ref_chosen)
+"multiclass NEW (chosen column, method Wcv)",itnt_multiclass,"bosw_only (Wcv, 19/35/67)",RF,"max mean inner BAcc over 3 parts, tie -> smaller K (own inner OOF, pipeline refit inside every inner fold)",9.0,14.0,27.0,"itnt_audit/checks/k_selection.csv; identical splits/seeds/criterion as the ref, only the candidate feature set differs (h2_bosw vs bosw_only) -> different inner BAcc per K -> different argmax"
+agreement ref vs Wcv,-,-,-,-,,,,"the same K chosen in 13/50 blocks; the difference is expected and is NOT an error (different variants, see rows above)"
+binary OLD (step20b_fix_binary),step20b_fix_binary,MM_vs_rest,SVM,"per-task inner 3-fold CV, inner OOF AUC of h2_bosw",2.0,16.0,32.0,results_step1/step20b_fix_binary_folds.csv (chosen K per outer block)
+binary NEW (itnt_bin_thresholds),itnt_binary,MM_vs_rest,SVM,no selection: W/HW use the fixed F64 cache (K=64),0.0,0.0,50.0,itnt_audit/predictions/binary_oof.csv; K enters only through the 67-column F64 descriptors
+binary OLD (step20b_fix_binary),step20b_fix_binary,MM_vs_NE,SVM,"per-task inner 3-fold CV, inner OOF AUC of h2_bosw",4.0,16.0,30.0,results_step1/step20b_fix_binary_folds.csv (chosen K per outer block)
+binary NEW (itnt_bin_thresholds),itnt_binary,MM_vs_NE,SVM,no selection: W/HW use the fixed F64 cache (K=64),0.0,0.0,50.0,itnt_audit/predictions/binary_oof.csv; K enters only through the 67-column F64 descriptors
+binary OLD (step20b_fix_binary),step20b_fix_binary,malignant_vs_benign,SVM,"per-task inner 3-fold CV, inner OOF AUC of h2_bosw",12.0,18.0,20.0,results_step1/step20b_fix_binary_folds.csv (chosen K per outer block)
+binary NEW (itnt_bin_thresholds),itnt_binary,malignant_vs_benign,SVM,no selection: W/HW use the fixed F64 cache (K=64),0.0,0.0,50.0,itnt_audit/predictions/binary_oof.csv; K enters only through the 67-column F64 descriptors

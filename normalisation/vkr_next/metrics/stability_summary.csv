@@ -1,0 +1,10 @@
+scope,config,n_splits,acc_mean,bacc_mean,bacc_min,bacc_max,bacc_range,f1_mean,recall_MM_mean,share_changed_vs_control,W_ref_bacc,H_ref_bacc,W_minus_H,sign_W_minus_H,note
+pilot15,control,15,0.447449,0.360903,0.299405,0.411998,0.112593,0.336721,0.477778,0.0,0.360903,0.332414,0.028489,1.0,"original step20b_fix run, read from its cache"
+pilot15,pool_seed_17,15,0.442462,0.360636,0.317485,0.437252,0.119767,0.342634,0.451111,0.211991,0.360903,0.332414,0.028223,1.0,ONLY pixel-subsample seed changed
+pilot15,pool_seed_73,15,0.434569,0.357602,0.312646,0.435075,0.122429,0.335407,0.464444,0.228408,0.360903,0.332414,0.025188,1.0,ONLY pixel-subsample seed changed
+pilot15,km_seed_17,15,0.429581,0.35578,0.275447,0.420777,0.14533,0.332787,0.452593,0.229836,0.360903,0.332414,0.023367,1.0,ONLY MiniBatchKMeans seed changed
+pilot15,km_seed_73,15,0.428178,0.35236,0.305626,0.403825,0.098199,0.332475,0.484445,0.225553,0.360903,0.332414,0.019946,1.0,ONLY MiniBatchKMeans seed changed
+pilot15,factor_pool_seed,15,,0.359714,0.357602,0.360903,0.0033,,,,0.360903,0.332414,,,levels: control=0.360903; pool_seed_17=0.360636; pool_seed_73=0.357602 | range_new_seeds_only=0.003034
+pilot15,factor_km_seed,15,,0.356348,0.35236,0.360903,0.008542,,,,0.360903,0.332414,,,levels: control=0.360903; km_seed_17=0.355780; km_seed_73=0.352360 | range_new_seeds_only=0.003420
+pilot15,W_ref_bosw_only_K64_RF,15,0.447449,0.360903,,,,0.336721,,,0.360903,0.332414,,,reference on the same 15 parts
+pilot15,H_ref_RF_H2,15,0.410257,0.332414,,,,0.31573,,,0.360903,0.332414,,,reference on the same 15 parts

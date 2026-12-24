@@ -1,0 +1,145 @@
+Общих пациентов во всех файлах: 467
+Med+ABCD: признаков 157
+dMed+ABCD: признаков 157
+Std+ABCD: признаков 157
+[data] ids=467 classes=BCC,DF,HE,MM,NE,PP,SCC,SK (MM=3), 50 splits loaded
+[control] original run read: 50 splits, pilot 0-14 = 15 rows, OOF-vs-folds max |delta|=4.96e-07 (folds csv rounded to 1e-6)
+[save] vkr_next/configs/vkr81_stability_config.json
+
+[pilot] 5 configs x 15 parts (blocks 0-14), K=64, one factor at a time; control is READ from the original step20b_fix run
+[pool] 0/467 seed_base=17
+[pool] 100/467 seed_base=17
+[pool] 200/467 seed_base=17
+[pool] 300/467 seed_base=17
+[pool] 400/467 seed_base=17
+[pool] saved pool_s17.npz: rows=450765 (real only), mean px/patient=965 min=241 max=1000, discarded=1177832 (3s)
+[fit] split 00 K=64 km_seed=42 done in 6s (real train px=359227)
+[fit] split 01 K=64 km_seed=43 done in 4s (real train px=359959)
+[fit] split 02 K=64 km_seed=44 done in 4s (real train px=361322)
+[fit] split 03 K=64 km_seed=45 done in 2s (real train px=362005)
+[fit] split 04 K=64 km_seed=46 done in 4s (real train px=360547)
+[fit] split 05 K=64 km_seed=47 done in 4s (real train px=359328)
+[fit] split 06 K=64 km_seed=48 done in 3s (real train px=358622)
+[fit] split 07 K=64 km_seed=49 done in 4s (real train px=360411)
+[fit] split 08 K=64 km_seed=50 done in 4s (real train px=363246)
+[fit] split 09 K=64 km_seed=51 done in 3s (real train px=361453)
+[fit] split 10 K=64 km_seed=52 done in 4s (real train px=359446)
+[fit] split 11 K=64 km_seed=53 done in 5s (real train px=362131)
+[fit] split 12 K=64 km_seed=54 done in 5s (real train px=359840)
+[fit] split 13 K=64 km_seed=55 done in 3s (real train px=358303)
+[fit] split 14 K=64 km_seed=56 done in 3s (real train px=363340)
+[clf] pool_seed_17: 15 splits bacc=0.3606 f1=0.3426 recall_MM=0.4511 (61s)
+[pool] 0/467 seed_base=73
+[pool] 100/467 seed_base=73
+[pool] 200/467 seed_base=73
+[pool] 300/467 seed_base=73
+[pool] 400/467 seed_base=73
+[pool] saved pool_s73.npz: rows=450765 (real only), mean px/patient=965 min=241 max=1000, discarded=1177832 (3s)
+[fit] split 00 K=64 km_seed=42 done in 4s (real train px=359227)
+[fit] split 01 K=64 km_seed=43 done in 3s (real train px=359959)
+[fit] split 02 K=64 km_seed=44 done in 3s (real train px=361322)
+[fit] split 03 K=64 km_seed=45 done in 3s (real train px=362005)
+[fit] split 04 K=64 km_seed=46 done in 4s (real train px=360547)
+[fit] split 05 K=64 km_seed=47 done in 3s (real train px=359328)
+[fit] split 06 K=64 km_seed=48 done in 3s (real train px=358622)
+[fit] split 07 K=64 km_seed=49 done in 4s (real train px=360411)
+[fit] split 08 K=64 km_seed=50 done in 4s (real train px=363246)
+[fit] split 09 K=64 km_seed=51 done in 4s (real train px=361453)
+[fit] split 10 K=64 km_seed=52 done in 3s (real train px=359446)
+[fit] split 11 K=64 km_seed=53 done in 4s (real train px=362131)
+[fit] split 12 K=64 km_seed=54 done in 3s (real train px=359840)
+[fit] split 13 K=64 km_seed=55 done in 2s (real train px=358303)
+[fit] split 14 K=64 km_seed=56 done in 2s (real train px=363340)
+[clf] pool_seed_73: 15 splits bacc=0.3576 f1=0.3354 recall_MM=0.4644 (56s)
+[pool] loaded pixel_pool_fix.npz (450765, 151) (272 MB)
+[fit] split 00 K=64 km_seed=17 done in 4s (real train px=359227)
+[fit] split 01 K=64 km_seed=18 done in 4s (real train px=359959)
+[fit] split 02 K=64 km_seed=19 done in 4s (real train px=361322)
+[fit] split 03 K=64 km_seed=20 done in 2s (real train px=362005)
+[fit] split 04 K=64 km_seed=21 done in 4s (real train px=360547)
+[fit] split 05 K=64 km_seed=22 done in 4s (real train px=359328)
+[fit] split 06 K=64 km_seed=23 done in 3s (real train px=358622)
+[fit] split 07 K=64 km_seed=24 done in 4s (real train px=360411)
+[fit] split 08 K=64 km_seed=25 done in 4s (real train px=363246)
+[fit] split 09 K=64 km_seed=26 done in 4s (real train px=361453)
+[fit] split 10 K=64 km_seed=27 done in 4s (real train px=359446)
+[fit] split 11 K=64 km_seed=28 done in 4s (real train px=362131)
+[fit] split 12 K=64 km_seed=29 done in 3s (real train px=359840)
+[fit] split 13 K=64 km_seed=30 done in 3s (real train px=358303)
+[fit] split 14 K=64 km_seed=31 done in 4s (real train px=363340)
+[clf] km_seed_17: 15 splits bacc=0.3558 f1=0.3328 recall_MM=0.4526 (59s)
+[pool] loaded pixel_pool_fix.npz (450765, 151) (272 MB)
+[fit] split 00 K=64 km_seed=73 done in 4s (real train px=359227)
+[fit] split 01 K=64 km_seed=74 done in 4s (real train px=359959)
+[fit] split 02 K=64 km_seed=75 done in 3s (real train px=361322)
+[fit] split 03 K=64 km_seed=76 done in 3s (real train px=362005)
+[fit] split 04 K=64 km_seed=77 done in 3s (real train px=360547)
+[fit] split 05 K=64 km_seed=78 done in 4s (real train px=359328)
+[fit] split 06 K=64 km_seed=79 done in 3s (real train px=358622)
+[fit] split 07 K=64 km_seed=80 done in 4s (real train px=360411)
+[fit] split 08 K=64 km_seed=81 done in 2s (real train px=363246)
+[fit] split 09 K=64 km_seed=82 done in 4s (real train px=361453)
+[fit] split 10 K=64 km_seed=83 done in 4s (real train px=359446)
+[fit] split 11 K=64 km_seed=84 done in 3s (real train px=362131)
+[fit] split 12 K=64 km_seed=85 done in 4s (real train px=359840)
+[fit] split 13 K=64 km_seed=86 done in 4s (real train px=358303)
+[fit] split 14 K=64 km_seed=87 done in 2s (real train px=363340)
+[clf] km_seed_73: 15 splits bacc=0.3524 f1=0.3325 recall_MM=0.4844 (56s)
+[save] vkr_next/metrics/stability.csv (75 rows)
+Traceback (most recent call last):
+  File "D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\normalisation\vkr81_stability.py", line 777, in <module>
+    write_summary(df)
+  File "D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\normalisation\vkr81_stability.py", line 532, in write_summary
+    parts.append(summary_rows(df, scope, sp))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\normalisation\vkr81_stability.py", line 489, in summary_rows
+    share_changed_vs_control=share_changed(cfg, split_ids),
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\normalisation\vkr81_stability.py", line 417, in share_changed
+    new = load_pred_map(cfg, split_ids)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\normalisation\vkr81_stability.py", line 408, in load_pred_map
+    for i, c in zip(te[m], pr[m])}
+                    ~~^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 1401 but size of corresponding boolean axis is 15
+Общих пациентов во всех файлах: 467
+Med+ABCD: признаков 157
+dMed+ABCD: признаков 157
+Std+ABCD: признаков 157
+[data] ids=467 classes=BCC,DF,HE,MM,NE,PP,SCC,SK (MM=3), 50 splits loaded
+[control] original run read: 50 splits, pilot 0-14 = 15 rows, OOF-vs-folds max |delta|=4.96e-07 (folds csv rounded to 1e-6)
+[save] vkr_next/configs/vkr81_stability_config.json
+
+[pilot] 5 configs x 15 parts (blocks 0-14), K=64, one factor at a time; control is READ from the original step20b_fix run
+[pilot] complete pilot15 already in stability.csv (75 rows total), skipped
+[save] vkr_next/metrics/stability_summary.csv (9 rows)
+  scope       config  bacc_mean  bacc_range  recall_MM_mean  share_changed_vs_control  W_minus_H  sign_W_minus_H
+pilot15      control     0.3609      0.1126          0.4778                    0.0000     0.0285             1.0
+pilot15 pool_seed_17     0.3606      0.1198          0.4511                    0.2120     0.0282             1.0
+pilot15 pool_seed_73     0.3576      0.1224          0.4644                    0.2284     0.0252             1.0
+pilot15   km_seed_17     0.3558      0.1453          0.4526                    0.2298     0.0234             1.0
+pilot15   km_seed_73     0.3524      0.0982          0.4844                    0.2256     0.0199             1.0
+  scope           config  bacc_min  bacc_max  bacc_range                                                                                                   note
+pilot15 factor_pool_seed  0.357602  0.360903    0.003300 levels: control=0.360903; pool_seed_17=0.360636; pool_seed_73=0.357602 | range_new_seeds_only=0.003034
+pilot15   factor_km_seed  0.352360  0.360903    0.008542     levels: control=0.360903; km_seed_17=0.355780; km_seed_73=0.352360 | range_new_seeds_only=0.003420
+[t+0s, stage 0s] pilot
+
+[gate] evaluating the plan criterion BEFORE any possible 50-part run
+[gate] fired=False sign_change=False spread_pool=0.003300 spread_km=0.008542 affected=-
+[save] vkr_next/metrics/stability_gate.md (written BEFORE full50)
+[t+0s, stage 0s] gate
+[full50] gate NOT fired -> pilot described descriptively, no 50-part grid launched
+[save] vkr_next/metrics/stability_summary.csv (9 rows)
+  scope       config  bacc_mean  bacc_range  recall_MM_mean  share_changed_vs_control  W_minus_H  sign_W_minus_H
+pilot15      control     0.3609      0.1126          0.4778                    0.0000     0.0285             1.0
+pilot15 pool_seed_17     0.3606      0.1198          0.4511                    0.2120     0.0282             1.0
+pilot15 pool_seed_73     0.3576      0.1224          0.4644                    0.2284     0.0252             1.0
+pilot15   km_seed_17     0.3558      0.1453          0.4526                    0.2298     0.0234             1.0
+pilot15   km_seed_73     0.3524      0.0982          0.4844                    0.2256     0.0199             1.0
+  scope           config  bacc_min  bacc_max  bacc_range                                                                                                   note
+pilot15 factor_pool_seed  0.357602  0.360903    0.003300 levels: control=0.360903; pool_seed_17=0.360636; pool_seed_73=0.357602 | range_new_seeds_only=0.003034
+pilot15   factor_km_seed  0.352360  0.360903    0.008542     levels: control=0.360903; km_seed_17=0.355780; km_seed_73=0.352360 | range_new_seeds_only=0.003420
+[save] experiments_log.md: experiment_id=vkr81_stability appended
+[t+0s, stage 0s] log
+
+[done] total 0s

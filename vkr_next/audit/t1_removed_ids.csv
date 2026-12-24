@@ -1,0 +1,2 @@
+file,row,column,original_id,replacement,original_text,cleaned_text
+T1_cohort.csv,12,detail,675495,PAT-01,-1: patient 675495 excluded from the skin branch only (rejected_final),-1: patient PAT-01 excluded from the skin branch only (rejected_final)

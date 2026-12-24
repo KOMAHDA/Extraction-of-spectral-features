@@ -1,0 +1,13 @@
+task,method,metric,old_value,control_value,new_value,K_effect,dict_effect,total_delta,residual,proof
+MM_vs_NE,W,auc,0.77768376,0.77632479,0.76905983,-0.00135897,-0.00726496,-0.00862393,0.0,"control refit (ii): per-task dict, K=64; telescoping i->ii->iii"
+MM_vs_NE,W,ap,0.62855633,0.63383336,0.6159138,0.00527703,-0.01791956,-0.01264253,0.0,"control refit (ii): per-task dict, K=64; telescoping i->ii->iii"
+MM_vs_NE,HW,auc,0.82781197,0.8314188,0.83726496,0.00360684,0.00584615,0.00945299,0.0,"control refit (ii): per-task dict, K=64; telescoping i->ii->iii"
+MM_vs_NE,HW,ap,0.66946282,0.67749439,0.68007703,0.00803157,0.00258264,0.01061421,-0.0,"control refit (ii): per-task dict, K=64; telescoping i->ii->iii"
+MM_vs_rest,W,auc,0.77052563,,0.77019809,-0.00032753,0.0,-0.00032753,0.0,score identity at old K==64 blocks (max|dscore|=0) -> dict factor = 0; delta sits only in K!=64 blocks
+MM_vs_rest,W,ap,0.37233134,,0.37302451,0.00069317,0.0,0.00069317,0.0,score identity at old K==64 blocks (max|dscore|=0) -> dict factor = 0; delta sits only in K!=64 blocks
+MM_vs_rest,HW,auc,0.79248502,,0.79437885,0.00189383,0.0,0.00189383,0.0,score identity at old K==64 blocks (max|dscore|=0) -> dict factor = 0; delta sits only in K!=64 blocks
+MM_vs_rest,HW,ap,0.37444887,,0.37967395,0.00522508,0.0,0.00522508,0.0,score identity at old K==64 blocks (max|dscore|=0) -> dict factor = 0; delta sits only in K!=64 blocks
+malignant_vs_benign,W,auc,0.77166796,,0.76397535,-0.00769261,0.0,-0.00769261,0.0,score identity at old K==64 blocks (max|dscore|=0) -> dict factor = 0; delta sits only in K!=64 blocks
+malignant_vs_benign,W,ap,0.63927367,,0.63267942,-0.00659425,0.0,-0.00659425,0.0,score identity at old K==64 blocks (max|dscore|=0) -> dict factor = 0; delta sits only in K!=64 blocks
+malignant_vs_benign,HW,auc,0.79750713,,0.79750862,1.49e-06,0.0,1.49e-06,0.0,score identity at old K==64 blocks (max|dscore|=0) -> dict factor = 0; delta sits only in K!=64 blocks
+malignant_vs_benign,HW,ap,0.67593118,,0.67452205,-0.00140914,0.0,-0.00140914,0.0,score identity at old K==64 blocks (max|dscore|=0) -> dict factor = 0; delta sits only in K!=64 blocks

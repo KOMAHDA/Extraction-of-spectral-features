@@ -660,3 +660,80 @@
 | финальный контроль | Скрипт `normalisation/itnt_release_verify.py` -> `checks/release_verify.csv` (23 строки, 0 FAIL): (а) пересборка T2/T3 из `metrics/` в чистом временном каталоге - max\|diff\| = 0.0 (порог 1e-12); (б) скан `release/*.csv` и `figures/*` на patient_id/абсолютные пути/названия папок датасета - 0 находок (patient_key не используется в release); (в) контрольные суммы 467, 1790/4670/4670, 28020 - подтверждены. |
 | артефакты | `itnt_audit/release/{T1_cohort,T2_multiclass,T3_contrasts,T4_diagnoses,T5_binary,T6_checks,claims,F2_data,F3_data,F4_roc_data,F4_pr_data,F4_scale_check}.csv`, `itnt_audit/figures/F{1_scheme,2_delta_bacc,3_confusion,4_roc_pr}.{svg,png}`, `itnt_audit/checks/release_verify.csv`; скрипты `normalisation/itnt_release_{tables,figures,claims,verify,log}.py`. |
 | ограничения | Все числа - внутренние OOF-оценки повторной 5-фолдной CV (10 повторов), внешней валидации нет; контрасты непредрегистрированные (поисковый характер); Wcv(H0.3503) не подтверждён значимостью (p_Holm=0.609); групповые числа - только STRICT-колонки; 0.3571 (K32 до фикса) не цитировать. |
+
+
+---
+
+### 24.12.2026 - волна 7, этапы 7.1-7.2: сверка прогнозов и две схемы усреднения
+
+| Параметр | Значение |
+|---|---|
+| experiment_id | `vkr7_reconcile` |
+| дата | 24.12.2026 |
+| источник ТЗ | `ВКР_ТЗ_волны7-9_24-12-2026.txt`, раздел 02 / СВЕРКА ДАННЫХ, подразделы 7.1 и 7.2 |
+| что сделано | Пересчёт 7.1 (ключи, полнота, разбиения, порядок классов, суммы вероятностей, chosen_K, бинарные пороги) и 7.2 (обе схемы усреднения, вклады классов, контрольные числа ТЗ) из OOF без изменения `itnt_audit/` и датасета |
+| скрипт | `normalisation/vkr7_reconcile.py` (print ASCII, без RNG) |
+| 7.1 результат | `vkr_next/audit/oof_verification.csv`: 38 проверок, STOP=0, DIFF=0, OK=38; дубли/пропуски/разные разбиения не найдены (multi 28020, binary 44520, ключ уникален, 467x10 на метод, split_id = repeat*5+fold совпал с splits.json во всех группах, max\|sum-1\| = 2.220e-16, chosen_K только у Wcv) |
+| 7.2 результат | `vkr_next/metrics/aggregation_check.csv`: H-B 0.038313 (50 частей) / 0.038223 (10 повторов); W-H 0.026332 / 0.026124; пересчёт против folds.csv max\|d\| = 5.55e-17, против repeats.csv = 5.55e-17; сумма 8 вкладов = dBAcc с допуском 1e-9 во всех 10 случаях |
+| меланома H-B | схема А = 0.039917 (как в T4/class_contributions 0.0399), схема В = 0.040051 (≈ (0.5041-0.1837)/8 = 0.04005); расхождение -1.34e-04 объяснено разным усреднением: среднее разностей по 50 частям (каждая часть ~93 пациента) против разности средних recall на 467 пациентах, плюс округление полнот до 4 знаков |
+| сверка | `vkr_next/audit/reconciliation.csv` (строки 7.1 и 7.2, статусы OK/DIFF/STOP), конфиг и контрольные суммы входов `vkr_next/configs/vkr7_reconcile.json` |
+| вывод | Точки расхождений нет: контрольные числа ТЗ сошлись после округления до 6 знаков, STOP нет, сравнения 7.1 не блокируются |
+
+---
+
+### 24.12.2026 - ВКР 8.1: устойчивость словаря K=64 (по seed)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr81_stability` |
+| Дата | 24.12.2026 |
+| ТЗ | ВКР_ТЗ_волны7-9, раздел 8.1 (строки 120-131) |
+| Скрипт | `normalisation/vkr81_stability.py` |
+| Датасет / пул | только чтение; пул: до 1000 реальных спектров пациента, SNV, без padding |
+| Конфигурации | 5 x 15 частей (блоки 0-14): control (оригинальный запуск из кэша, не пересчитан), pool_seed_17/73 (ТОЛЬКО seed отбора пикселей), km_seed_17/73 (ТОЛЬКО random_state MiniBatchKMeans) |
+| Зафиксировано | RF random_state=42 (n_jobs=4), PCA(10) random_state=42, K=64, признаки K+3=67, протокольный RF 200 деревьев |
+| Средняя BAcc (15 частей) | control bacc=0.3609 dW-H=+0.0285 recMM=0.478 churn=0.000; pool_seed_17 bacc=0.3606 dW-H=+0.0282 recMM=0.451 churn=0.212; pool_seed_73 bacc=0.3576 dW-H=+0.0252 recMM=0.464 churn=0.228; km_seed_17 bacc=0.3558 dW-H=+0.0234 recMM=0.453 churn=0.230; km_seed_73 bacc=0.3524 dW-H=+0.0199 recMM=0.484 churn=0.226 |
+| Разброс по факторам (уровни control/17/73) | factor_pool_seed range=0.0033; factor_km_seed range=0.0085 |
+| Референсы (те же 15 частей) | W (bosw_only K64 RF) = 0.3609; H (RF+H2 из step15a) = 0.3324 |
+| Сверка control | метрики из step20b_fix_folds.csv сверены с пересчётом из step20b_fix_oof.csv: max abs delta = 4.96e-07 (округление csv до 1e-6) |
+| Гейт ТЗ | fired=False, затронутые конфиги: - (критерий и значения зафиксированы в stability_gate.md ДО запуска 50) |
+| Выходы | `vkr_next/metrics/stability.csv`, `stability_summary.csv`, `stability_gate.md`; кэш `results_step1/vkr81_cache/` |
+| Ограничения | лучший seed НЕ выбирался; все 5 конфигураций равноправны; `itnt_audit/` и `step20b_fix_cache/` не изменялись |
+
+---
+
+### 24.12.2026 - ВКР волна 7-9, п.7.3: сверка бинарных вариантов и словаря
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr7_binary` |
+| Задача | ТЗ 7.3: свести прежнюю таблицу VI (step20b_fix_binary) и F4-легенду (itnt_bin_thresholds) по бинарным задачам, изолировать причину расхождения MM vs NE 0,7777/0,8278 -> 0,7692/0,8371, сверить частоты выбора K (11/20/19 и 9/14/27), гигиена релиза T1-T6. |
+| Воспроизведение | Оба числа воспроизведены из их OOF с точностью 1e-4: W old 0.7777 new 0.7692 d-0.0085; HW old 0.8278 new 0.8371 d+0.0093. H==h2 идентичны во всех трёх задачах (AUC совпадают) - splits/SVM/классы идентичны. |
+| Причина (изоляция) | Два фактора, изолированы контрольным пересчётом (SVM, MM_vs_NE, K фиксируется по одному): K (внутр. CV по задаче -> фикс. 64) и словарь (пиксели train-подмножества задачи -> все пиксели внешнего train). Для full-cohort задач (MM_vs_rest, malignant) словарь идентичен (max|dscore|=0 на блоках K==64) - весь сдвиг даёт K. Остальное исключено идентичностью: splits.json, порядок классов, SVM-параметры, scaler, пул пикселей (step20b_fix_v1_no_padding, без padding), порог (AUC считается на сырых скорах). |
+| Частоты K | ref_chosen 11/20/19 = step20b_fix_k_inner (h2_bosw, RF, внутр. BAcc); chosen 9/14/27 = k_selection (bosw_only/Wcv, RF, та же criteria/seeds/splits); совпадение в 13/50 блоков - разница вариантов, не ошибка. Бинарный старый прогон: K по задаче (2/16/32, 4/16/30, 12/18/20), новый - фиксированный 64. |
+| Статус | reconciliation.csv: 48 строк, EXPLAINED=36, EXPLAINED_CODE=12, UNRESOLVED=0; нерешённых бинарных расхождений нет -> бинарные выводы не блокируются. |
+| Гигиена релиза | T1 detail: 1 идентификатор(ов) пациента заменён(ы) на псевдоним(ы) -> `vkr_next/release/T1_cohort_clean.csv` + `vkr_next/audit/t1_removed_ids.csv`; скан T1-T6+claims -> `vkr_next/audit/free_text_scan.csv` (168 совпадений: 4 подтверждённых id пациента, 5 подозрительных 6-значных токена, остальные - десятичные дроби/счётчики); копии T6 и claims с очищенными id -> `vkr_next/release/T6_checks_clean.csv`, `claims_clean.csv` + `vkr_next/audit/release_removed_ids.csv` (счётчики вида 450765/4670 не тронуты); T5: все 24 строк уже содержат method+model, `T5_binary_with_method.csv` не потребовался (в таблицу 5 отчёта добавить колонку метода из этого CSV). |
+| Артефакты | `normalisation/vkr7_binary_reconcile.py`; `vkr_next/audit/reconciliation.csv`, `config_comparison.csv`, `k_frequencies.csv`, `t1_removed_ids.csv`, `free_text_scan.csv`, `t5_method_check.csv`; `vkr_next/metrics/reproduce_check.csv`, `per_block_delta.csv`, `decomposition_summary.csv`, `control_refit_mm_vs_ne.csv`, `factor_decomposition.csv`; `vkr_next/release/T1_cohort_clean.csv`. Датасет и `itnt_audit/` - только чтение. |
+
+---
+
+### 24.12.2026 - ВКР волна 7 (7.4-7.6): ансамбль H и W (один заранее заданный вариант 0.5/0.5)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr7_ensemble` |
+| Дата | 24.12.2026 |
+| Задача | ТЗ «ВКР_ТЗ_волны7-9», раздел 03 / ОСНОВНОЙ ОПЫТ, п.7.4-7.6: взаимодополняемость H и W, ансамбль P(c)=0.5H(c)+0.5W(c) с ничьей «первый в порядке NE..SCC», главный тест против W по 50 частям, решение по заранее записанному критерию. |
+| Конфигурация ДО расчёта | `vkr_next/configs/ensemble.yaml` (веса 0.5/0.5, порядок классов NE,BCC,SK,PP,MM,HE,DF,SCC из T1, правило ничьей, критерий 7.6: ΔBAcc≥+0.005 и потеря recall_MM≤0.02, m=50, q=0.2500021505 из paired_tests.csv, df=49, seed=42, git 44aed25fb341) - записан и прочитан скриптом ДО любых вычислений; веса не подбирались. |
+| Входы (только чтение) | `predictions/multi_oof.csv` (28020 = 6x467x10), `metrics/{folds,repeats,per_class,confusion_counts,confusion_rates,disagreements,paired_tests}.csv` (сверка), `release/T1_cohort.csv` (порядок и n классов: NE130 BCC87 SK86 PP52 MM49 HE34 DF20 SCC9 = 467); `itnt_audit/` и датасет не изменялись. |
+| 7.4 четыре доли (среднее по 10 повторам, 467) | оба верны 0.2985 (29.9%) [отчёт 29.9], только W 0.1428 (14.3%) [14.3], только H 0.1103 (11.0%) [11.0], оба неверно 0.4484 (44.8%) [44.8] - воспроизведено; oracle = 1 - оба_неверно = 0.5516 (55.2%) [отчёт 55.2% = 0.299+0.143+0.110] - недостижимый без меток ориентир, не оценивает BAcc ансамбля. |
+| 7.4 матрицы | `metrics/confusion_fullrepeat_{H,W,HW}.csv` (10 повторов x 8x8 целые + mean, порядок T1, подписи осей «NE (130)» и т.д., + доли), сверены с `itnt_audit/metrics/confusion_counts.csv` (max|Δ| = 0); разрез по диагнозам - `metrics/errors_by_class.csv` (8x10 + mean). |
+| 7.4 путаница (среднее count/повтор, H / W / HW) | NE->SK H=24.2 / W=22.2 / HW=26.8 ; SK->NE H=20.4 / W=19.2 / HW=21.0 ; NE->MM H=22.0 / W=13.0 / HW=18.2 ; MM->NE H=6.4 / W=8.6 / HW=5.6. Меланома на полный повтор: FN (пропуски, n=49) H=24.3 / W=24.9 / HW=22.5 ; FP (ложные тревоги, n=418) H=44.6 / W=43.1 / HW=39.7. |
+| 7.5 ансамбль | `metrics/ensemble_oof.csv` (4670 строк, method=ensemble_HW, те же поля, что multi_oof; ΣP=1 ± 3.3e-16; явный argmax с ничьей «первый в NE..SCC», не через порядок numpy; ничьих в ансамбле: 30 строк). |
+| Защита весами (0,1)/(1,0) | W: 27 расхождений с TZ-правилом ничьих / 0 с исходным алфавитным; H: 50 / 0. Причины разобраны: все расхождения - точные ничьи (оригинальный RF разрешал ничью алфавитно, BCC первый; ТЗ фиксирует порядок NE..SCC); при исходном правиле - 0 расхождений, вероятности побитово идентичны (max|ΔP|=0), округление не при чём; детали - `audit/weights_protection.csv`. |
+| Главный тест (50 частей, пересчёт d_i из OOF) | ансамбль - W: d=+0.003096 (delta_pp=+0.310), s2=0.00129997, SE=0.018735, t=0.1653, df=49, p=8.694216e-01, CI95=[-0.034553, +0.040745], m=50, q=0.2500021505; формула сверена с `step1_protocol.corrected_ttest` (|Δp|<1e-4); ОДНА заранее заданная проверка -> поправка Холм не нужна. Описательно (без теста): против H d=+0.029428 CI[-0.011156,+0.070011], против HW d=+0.010247 CI[-0.023428,+0.043922]. |
+| Знак в 10 повторах | + + + + + - + + + - (позитивен в 8/10); кросс-чек по среднему 5 блочных d_i: + + + + + - + + + -. |
+| Описательно (среднее по 10 повторам) | macro-F1: ансамбль 0.3435, W 0.3405, H 0.3197, HW 0.3343; precision_MM: ансамбль 0.4139, W 0.3590, H 0.3576, HW 0.4014; полнота по классам - в `ensemble_repeats.csv` и `ensemble_decision.md`. |
+| 7.6 РЕШЕНИЕ | критерий (из YAML, до расчёта): ΔBAcc≥+0.005 И потеря recall_MM≤0.02 -> Δ=+0.003096 [FAIL], потеря MM=-0.018367 [PASS] -> **NEGATIVE RESULT -> 8.1 and 8.3, no weight search**. Критерий - рабочий порог затрат, НЕ статистическая значимость. |
+| Артефакты | `vkr_next/configs/ensemble.yaml`, `vkr_next/metrics/{ensemble_oof,paired_folds,paired_blocks,ensemble_repeats,errors_by_class,confusion_fullrepeat_H,confusion_fullrepeat_W,confusion_fullrepeat_HW}.csv`, `vkr_next/metrics/ensemble_decision.md`, `vkr_next/audit/{complementarity,weights_protection,ensemble_qc}.csv`, `vkr_next/figures/ensemble_delta.png`; скрипт `normalisation/vkr7_ensemble.py`. |
+| Ограничения | внутренние OOF-оценки повторной 5-фолдной CV на той же когорте 467 (50 блоков, seed 42), внешней валидации нет; вес 0.5/0.5 зафиксирован заранее, перебора весов не было; сравнения с H и HW - описательные, без теста; oracle 55.2% - недостижим без меток и не является оценкой BAcc. |

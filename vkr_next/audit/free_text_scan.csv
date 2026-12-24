@@ -1,0 +1,169 @@
+file,row,column,match,kind,action,context
+T1_cohort.csv,12,detail,675495,patient_id_known,remove_before_distribution,-1: patient 675495 excluded from the skin branch only (rej
+T6_checks.csv,11,expectation,450765,patient_id_suspect,review_then_remove_if_patient_id,"450765 real rows, no padding"
+T6_checks.csv,12,expectation,1628597,number_or_count,review (looks like a count),1628597 real spectra available (source)
+T6_checks.csv,13,expectation,1000,number_or_count,review (looks like a count),"no zero padding (old np.zeros(467,1000,151) removed)"
+T6_checks.csv,26,expectation,675495,patient_id_known,remove_before_distribution,"cohort 466 (table 11), single exclusion 675495"
+T6_checks.csv,43,expectation,2959,decimal_fragment,none (decimal part of a statistic),published 0.2959 (results_step1/step15a_folds.csv)
+T6_checks.csv,44,expectation,2993,decimal_fragment,none (decimal part of a statistic),published 0.2993 (results_step1/step15g_mask_sensitivity
+T6_checks.csv,46,expectation,3343,decimal_fragment,none (decimal part of a statistic),published 0.3343 (results_step1/step15a_folds.csv)
+T6_checks.csv,47,expectation,3344,decimal_fragment,none (decimal part of a statistic),published 0.3344 (results_step1/step15d_folds.csv)
+T6_checks.csv,48,expectation,3416,decimal_fragment,none (decimal part of a statistic),published 0.3416 (results_step1/step20b_fix_cache/res_bo
+T6_checks.csv,49,expectation,3418,decimal_fragment,none (decimal part of a statistic),published 0.3418 (results_step1/step20b_fix_cache/res_bo
+T6_checks.csv,50,expectation,3606,decimal_fragment,none (decimal part of a statistic),published 0.3606 (results_step1/step20b_fix_cache/res_bo
+T6_checks.csv,0,fact,710085,patient_id_suspect,review_then_remove_if_patient_id,"set of the bbox set (15), extra patient 710085"
+T6_checks.csv,7,fact,675495,patient_id_known,remove_before_distribution,"xed file 283 / 183 (466 cohort, patient 675495 excluded)"
+T6_checks.csv,11,fact,450765,patient_id_suspect,review_then_remove_if_patient_id,config=450765 manifest_sum=450765
+T6_checks.csv,11,fact,450765,patient_id_suspect,review_then_remove_if_patient_id,config=450765 manifest_sum=450765
+T6_checks.csv,12,fact,1628597,number_or_count,review (looks like a count),1628597 (config) / 1628597 (manifest)
+T6_checks.csv,12,fact,1628597,number_or_count,review (looks like a count),1628597 (config) / 1628597 (manifest)
+T6_checks.csv,14,fact,450765,patient_id_suspect,review_then_remove_if_patient_id,"rows=450765, zero_rows=1, manifest n_const_real=1"
+T6_checks.csv,18,fact,1536,decimal_fragment,none (decimal part of a statistic),max over folds: K16=0.1536 K32=0.0837 K64=0.0427; step20b_fix_qc.c
+T6_checks.csv,18,fact,0837,decimal_fragment,none (decimal part of a statistic),max over folds: K16=0.1536 K32=0.0837 K64=0.0427; step20b_fix_qc.csv (split 0
+T6_checks.csv,18,fact,0427,decimal_fragment,none (decimal part of a statistic),over folds: K16=0.1536 K32=0.0837 K64=0.0427; step20b_fix_qc.csv (split 0): K16=0.10
+T6_checks.csv,18,fact,1070,decimal_fragment,none (decimal part of a statistic),27; step20b_fix_qc.csv (split 0): K16=0.1070 K32=0.0648 K64=0.0391; min prominence Q
+T6_checks.csv,18,fact,0648,decimal_fragment,none (decimal part of a statistic),_fix_qc.csv (split 0): K16=0.1070 K32=0.0648 K64=0.0391; min prominence QC: K16=2.64
+T6_checks.csv,18,fact,0391,decimal_fragment,none (decimal part of a statistic), (split 0): K16=0.1070 K32=0.0648 K64=0.0391; min prominence QC: K16=2.648 K32=1.936
+T6_checks.csv,23,fact,0100,decimal_fragment,none (decimal part of a statistic),"ge=1 -> p=0.0100; saved empirical_p=0.0100, n_perm_ge_ob"
+T6_checks.csv,23,fact,0100,decimal_fragment,none (decimal part of a statistic),"ge=1 -> p=0.0100; saved empirical_p=0.0100, n_perm_ge_obs=1"
+T6_checks.csv,33,fact,0189,decimal_fragment,none (decimal part of a statistic),r by: ncc:ncc_ge_0.8 H2_RF_control d=-0.0189; ncc:ncc_ge_0.8 tech_RF_12col d=-0.0095
+T6_checks.csv,33,fact,0095,decimal_fragment,none (decimal part of a statistic),0189; ncc:ncc_ge_0.8 tech_RF_12col d=-0.0095; ncc:ncc_lt_0.8 H2_RF_control d=-0.0121
+T6_checks.csv,33,fact,0121,decimal_fragment,none (decimal part of a statistic),0095; ncc:ncc_lt_0.8 H2_RF_control d=-0.0121; ncc:ncc_lt_0.8 tech_RF_12col d=-0.0057
+T6_checks.csv,33,fact,0057,decimal_fragment,none (decimal part of a statistic),0121; ncc:ncc_lt_0.8 tech_RF_12col d=-0.0057; saturation:sat_roi64_gt_5pct H2_RF_con
+T6_checks.csv,33,fact,0857,decimal_fragment,none (decimal part of a statistic),on:sat_roi64_gt_5pct H2_RF_control d=-0.0857; saturation:sat_roi64_gt_5pct tech_RF_1
+T6_checks.csv,33,fact,1662,decimal_fragment,none (decimal part of a statistic),on:sat_roi64_gt_5pct tech_RF_12col d=-0.1662; saturation:sat_roi64_le_5pct H2_RF_con
+T6_checks.csv,33,fact,0002,decimal_fragment,none (decimal part of a statistic),on:sat_roi64_le_5pct H2_RF_control d=-0.0002; saturation:sat_roi64_le_5pct tech_RF_1
+T6_checks.csv,33,fact,0005,decimal_fragment,none (decimal part of a statistic),on:sat_roi64_le_5pct tech_RF_12col d=+0.0005; mask_area:area_lo_median H2_RF_control
+T6_checks.csv,33,fact,0290,decimal_fragment,none (decimal part of a statistic),_area:area_lo_median H2_RF_control d=-0.0290; mask_area:area_lo_median tech_RF_12col
+T6_checks.csv,33,fact,0164,decimal_fragment,none (decimal part of a statistic),_area:area_lo_median tech_RF_12col d=-0.0164; mask_area:area_hi_median H2_RF_control
+T6_checks.csv,33,fact,0063,decimal_fragment,none (decimal part of a statistic),_area:area_hi_median H2_RF_control d=-0.0063; mask_area:area_hi_median tech_RF_12col
+T6_checks.csv,33,fact,0002,decimal_fragment,none (decimal part of a statistic),_area:area_hi_median tech_RF_12col d=-0.0002
+T6_checks.csv,36,fact,3514,decimal_fragment,none (decimal part of a statistic),ncc_ge_0.8 saved=0.3514 tz=0.3338 d=-0.0176; ncc_lt_0.8 saved=0
+T6_checks.csv,36,fact,3338,decimal_fragment,none (decimal part of a statistic),ncc_ge_0.8 saved=0.3514 tz=0.3338 d=-0.0176; ncc_lt_0.8 saved=0.2616 tz=0
+T6_checks.csv,36,fact,0176,decimal_fragment,none (decimal part of a statistic),ncc_ge_0.8 saved=0.3514 tz=0.3338 d=-0.0176; ncc_lt_0.8 saved=0.2616 tz=0.2861 d=+0
+T6_checks.csv,36,fact,2616,decimal_fragment,none (decimal part of a statistic),tz=0.3338 d=-0.0176; ncc_lt_0.8 saved=0.2616 tz=0.2861 d=+0.0245; sat_roi64_gt_5pct 
+T6_checks.csv,36,fact,2861,decimal_fragment,none (decimal part of a statistic),d=-0.0176; ncc_lt_0.8 saved=0.2616 tz=0.2861 d=+0.0245; sat_roi64_gt_5pct saved=0.17
+T6_checks.csv,36,fact,0245,decimal_fragment,none (decimal part of a statistic), ncc_lt_0.8 saved=0.2616 tz=0.2861 d=+0.0245; sat_roi64_gt_5pct saved=0.1726 tz=0.32
+T6_checks.csv,36,fact,1726,decimal_fragment,none (decimal part of a statistic),61 d=+0.0245; sat_roi64_gt_5pct saved=0.1726 tz=0.3202 d=+0.1477; sat_roi64_le_5pct 
+T6_checks.csv,36,fact,3202,decimal_fragment,none (decimal part of a statistic),45; sat_roi64_gt_5pct saved=0.1726 tz=0.3202 d=+0.1477; sat_roi64_le_5pct saved=0.33
+T6_checks.csv,36,fact,1477,decimal_fragment,none (decimal part of a statistic),i64_gt_5pct saved=0.1726 tz=0.3202 d=+0.1477; sat_roi64_le_5pct saved=0.3342 tz=0.33
+T6_checks.csv,36,fact,3342,decimal_fragment,none (decimal part of a statistic),02 d=+0.1477; sat_roi64_le_5pct saved=0.3342 tz=0.3322 d=-0.0020; area_lo_median sav
+T6_checks.csv,36,fact,3322,decimal_fragment,none (decimal part of a statistic),77; sat_roi64_le_5pct saved=0.3342 tz=0.3322 d=-0.0020; area_lo_median saved=0.3054 
+T6_checks.csv,36,fact,0020,decimal_fragment,none (decimal part of a statistic),i64_le_5pct saved=0.3342 tz=0.3322 d=-0.0020; area_lo_median saved=0.3054 tz=0.3150 
+T6_checks.csv,36,fact,3054,decimal_fragment,none (decimal part of a statistic),.3322 d=-0.0020; area_lo_median saved=0.3054 tz=0.3150 d=+0.0096; area_hi_median sav
+T6_checks.csv,36,fact,3150,decimal_fragment,none (decimal part of a statistic),.0020; area_lo_median saved=0.3054 tz=0.3150 d=+0.0096; area_hi_median saved=0.3517 
+T6_checks.csv,36,fact,0096,decimal_fragment,none (decimal part of a statistic),a_lo_median saved=0.3054 tz=0.3150 d=+0.0096; area_hi_median saved=0.3517 tz=0.3299 
+T6_checks.csv,36,fact,3517,decimal_fragment,none (decimal part of a statistic),.3150 d=+0.0096; area_hi_median saved=0.3517 tz=0.3299 d=-0.0218
+T6_checks.csv,36,fact,3299,decimal_fragment,none (decimal part of a statistic),.0096; area_hi_median saved=0.3517 tz=0.3299 d=-0.0218
+T6_checks.csv,36,fact,0218,decimal_fragment,none (decimal part of a statistic),a_hi_median saved=0.3517 tz=0.3299 d=-0.0218
+T6_checks.csv,38,fact,1868,number_or_count,review (looks like a count)," -> 2, r=3 -> 7 (rule15g<50: 0/0); rows=1868 (=467 patients x 2 radii x 2 rules)"
+T6_checks.csv,41,fact,161769,decimal_fragment,none (decimal part of a statistic),"monotone=True in_range=True raw p in (0.161769, 0.948219) all>0=True; recomputed Holm "
+T6_checks.csv,41,fact,948219,decimal_fragment,none (decimal part of a statistic),"rue in_range=True raw p in (0.161769, 0.948219) all>0=True; recomputed Holm max|diff|="
+T6_checks.csv,43,fact,2959,decimal_fragment,none (decimal part of a statistic),blocks = 0.2959444028194028 (round4 = 0.2959); diff = 4.440281940282231e-05
+T6_checks.csv,44,fact,299332,decimal_fragment,none (decimal part of a statistic),recomputed mean over 50 blocks = 0.299332 (round4 = 0.2993); diff = 3.19999999999
+T6_checks.csv,44,fact,2993,decimal_fragment,none (decimal part of a statistic),n over 50 blocks = 0.299332 (round4 = 0.2993); diff = 3.199999999997649e-05
+T6_checks.csv,46,fact,3343,decimal_fragment,none (decimal part of a statistic),blocks = 0.3342578434637258 (round4 = 0.3343); diff = -4.215653627420712e-05
+T6_checks.csv,47,fact,3344,decimal_fragment,none (decimal part of a statistic),blocks = 0.3343596799999999 (round4 = 0.3344); diff = -4.03200000000381e-05
+T6_checks.csv,48,fact,3416,decimal_fragment,none (decimal part of a statistic),blocks = 0.3416452607849666 (round4 = 0.3416); diff = 4.5260784966638656e-05
+T6_checks.csv,49,fact,3418,decimal_fragment,none (decimal part of a statistic),blocks = 0.3417980638642403 (round4 = 0.3418); diff = -1.9361357596614504e-06
+T6_checks.csv,50,fact,3606,decimal_fragment,none (decimal part of a statistic),blocks = 0.3605895591336767 (round4 = 0.3606); diff = -1.044086632323582e-05
+T6_checks.csv,51,fact,2959,decimal_fragment,none (decimal part of a statistic),bacc = 0.2959 (mean of 50 blocks)
+T6_checks.csv,52,fact,3343,decimal_fragment,none (decimal part of a statistic),bacc = 0.3343 (mean of 50 blocks)
+T6_checks.csv,53,fact,2993,decimal_fragment,none (decimal part of a statistic),bacc = 0.2993 float64 / 0.2990 float32 (never quote b
+T6_checks.csv,53,fact,2990,decimal_fragment,none (decimal part of a statistic),bacc = 0.2993 float64 / 0.2990 float32 (never quote both as one number
+T6_checks.csv,54,fact,3606,decimal_fragment,none (decimal part of a statistic),bacc = 0.3606 (mean of 50 blocks)
+T6_checks.csv,1,influence_article,3514,decimal_fragment,none (decimal part of a statistic),blished NCC/saturation group numbers (0.3514/0.2616 etc.) come from group-retrained 
+T6_checks.csv,1,influence_article,2616,decimal_fragment,none (decimal part of a statistic), NCC/saturation group numbers (0.3514/0.2616 etc.) come from group-retrained models 
+claims.csv,0,claim_text,2959,decimal_fragment,none (decimal part of a statistic),"NV + ABCD, 157 features) reaches BAcc 0.2959 over 50 blocks."
+claims.csv,1,claim_text,3343,decimal_fragment,none (decimal part of a statistic),variant H (250 features) reaches BAcc 0.3343 over 50 blocks.
+claims.csv,2,claim_text,3606,decimal_fragment,none (decimal part of a statistic),=64) reaches the highest planned BAcc 0.3606.
+claims.csv,3,claim_text,3534,decimal_fragment,none (decimal part of a statistic),"tenation HW (317 features) gives BAcc 0.3534, adaptive-K Wcv 0.3503, control H1 0.29"
+claims.csv,3,claim_text,3503,decimal_fragment,none (decimal part of a statistic),"es) gives BAcc 0.3534, adaptive-K Wcv 0.3503, control H1 0.2993."
+claims.csv,3,claim_text,2993,decimal_fragment,none (decimal part of a statistic),"34, adaptive-K Wcv 0.3503, control H1 0.2993."
+claims.csv,6,claim_text,000896,decimal_fragment,none (decimal part of a statistic),"9 pp, 95% CI [2.483, 9.016] pp, p_raw=0.000896, p_Holm=0.004481 -> HW is significantly"
+claims.csv,6,claim_text,004481,decimal_fragment,none (decimal part of a statistic),"83, 9.016] pp, p_raw=0.000896, p_Holm=0.004481 -> HW is significantly better than B (H"
+claims.csv,7,claim_text,004064,decimal_fragment,none (decimal part of a statistic)," pp, 95% CI [2.156, 10.773] pp, p_raw=0.004064, p_Holm=0.016258 -> W is significantly "
+claims.csv,7,claim_text,016258,decimal_fragment,none (decimal part of a statistic),"6, 10.773] pp, p_raw=0.004064, p_Holm=0.016258 -> W is significantly better than B (Ho"
+claims.csv,8,claim_text,057868,decimal_fragment,none (decimal part of a statistic)," pp, 95% CI [-0.133, 7.796] pp, p_raw=0.057868, p_Holm=0.173605 -> The advantage of H "
+claims.csv,8,claim_text,173605,decimal_fragment,none (decimal part of a statistic),"33, 7.796] pp, p_raw=0.057868, p_Holm=0.173605 -> The advantage of H over B is NOT con"
+claims.csv,9,claim_text,304513,decimal_fragment,none (decimal part of a statistic)," pp, 95% CI [-2.466, 7.733] pp, p_raw=0.304513, p_Holm=0.609025 -> The advantage of W "
+claims.csv,9,claim_text,609025,decimal_fragment,none (decimal part of a statistic),"66, 7.733] pp, p_raw=0.304513, p_Holm=0.609025 -> The advantage of W over H is NOT con"
+claims.csv,10,claim_text,547477,decimal_fragment,none (decimal part of a statistic)," pp, 95% CI [-3.708, 6.908] pp, p_raw=0.547477, p_Holm=0.609025 -> The advantage of Wc"
+claims.csv,10,claim_text,609025,decimal_fragment,none (decimal part of a statistic),"08, 6.908] pp, p_raw=0.547477, p_Holm=0.609025 -> The advantage of Wcv over H is NOT c"
+claims.csv,13,claim_text,03992,decimal_fragment,none (decimal part of a statistic),butor to the H-B gain: contribution = 0.03992 (of the total +0.038313).
+claims.csv,13,claim_text,038313,decimal_fragment,none (decimal part of a statistic),contribution = 0.03992 (of the total +0.038313).
+claims.csv,14,claim_text,00136,decimal_fragment,none (decimal part of a statistic),M contribution is slightly negative (-0.00136) while HE and NE dominate the +2.63 pp 
+claims.csv,20,claim_text,1790,number_or_count,review (looks like a count),"Binary tasks: MM_vs_NE 49/130 (1790 OOF rows per method), MM_vs_rest 49/418"
+claims.csv,20,claim_text,4670,number_or_count,review (looks like a count),"OF rows per method), MM_vs_rest 49/418 (4670), malignant_vs_benign 145/322 (4670)."
+claims.csv,20,claim_text,4670,number_or_count,review (looks like a count),"18 (4670), malignant_vs_benign 145/322 (4670)."
+claims.csv,21,claim_text,8195,decimal_fragment,none (decimal part of a statistic),"SVM ROC-AUC on MM_vs_NE: H 0.8195, HW 0.8371 (B 0.6904, W 0.7692)."
+claims.csv,21,claim_text,8371,decimal_fragment,none (decimal part of a statistic),"SVM ROC-AUC on MM_vs_NE: H 0.8195, HW 0.8371 (B 0.6904, W 0.7692)."
+claims.csv,21,claim_text,6904,decimal_fragment,none (decimal part of a statistic),"C on MM_vs_NE: H 0.8195, HW 0.8371 (B 0.6904, W 0.7692)."
+claims.csv,21,claim_text,7692,decimal_fragment,none (decimal part of a statistic),"_NE: H 0.8195, HW 0.8371 (B 0.6904, W 0.7692)."
+claims.csv,22,claim_text,7837,decimal_fragment,none (decimal part of a statistic),"SVM ROC-AUC on MM_vs_rest: H 0.7837, HW 0.7944 (B 0.6708, W 0.7702)."
+claims.csv,22,claim_text,7944,decimal_fragment,none (decimal part of a statistic),"M ROC-AUC on MM_vs_rest: H 0.7837, HW 0.7944 (B 0.6708, W 0.7702)."
+claims.csv,22,claim_text,6708,decimal_fragment,none (decimal part of a statistic),"on MM_vs_rest: H 0.7837, HW 0.7944 (B 0.6708, W 0.7702)."
+claims.csv,22,claim_text,7702,decimal_fragment,none (decimal part of a statistic),"est: H 0.7837, HW 0.7944 (B 0.6708, W 0.7702)."
+claims.csv,23,claim_text,7935,decimal_fragment,none (decimal part of a statistic),"SVM ROC-AUC on malignant_vs_benign: H 0.7935, HW 0.7975 (B 0.7506, W 0.7640)."
+claims.csv,23,claim_text,7975,decimal_fragment,none (decimal part of a statistic)," on malignant_vs_benign: H 0.7935, HW 0.7975 (B 0.7506, W 0.7640)."
+claims.csv,23,claim_text,7506,decimal_fragment,none (decimal part of a statistic),"ant_vs_benign: H 0.7935, HW 0.7975 (B 0.7506, W 0.7640)."
+claims.csv,23,claim_text,7640,decimal_fragment,none (decimal part of a statistic),"ign: H 0.7935, HW 0.7975 (B 0.7506, W 0.7640)."
+claims.csv,24,claim_text,3411,decimal_fragment,none (decimal part of a statistic),"icity >= 90%): H/MM_vs_rest sens@90 = 0.3411, actually achieved spec = 0.9108, mean "
+claims.csv,24,claim_text,9108,decimal_fragment,none (decimal part of a statistic),"90 = 0.3411, actually achieved spec = 0.9108, mean threshold = 0.1840."
+claims.csv,24,claim_text,1840,decimal_fragment,none (decimal part of a statistic),"ieved spec = 0.9108, mean threshold = 0.1840."
+claims.csv,27,claim_text,3338,decimal_fragment,none (decimal part of a statistic),roups_strict_comparison.csv (NCC>=0.8 0.3338 vs delivered 0.3514; NCC<0.8 0.2861 vs 
+claims.csv,27,claim_text,3514,decimal_fragment,none (decimal part of a statistic),son.csv (NCC>=0.8 0.3338 vs delivered 0.3514; NCC<0.8 0.2861 vs 0.2616; saturation>5
+claims.csv,27,claim_text,2861,decimal_fragment,none (decimal part of a statistic),8 0.3338 vs delivered 0.3514; NCC<0.8 0.2861 vs 0.2616; saturation>5%% 0.3202 vs 0.1
+claims.csv,27,claim_text,2616,decimal_fragment,none (decimal part of a statistic),s delivered 0.3514; NCC<0.8 0.2861 vs 0.2616; saturation>5%% 0.3202 vs 0.1726).
+claims.csv,27,claim_text,3202,decimal_fragment,none (decimal part of a statistic),<0.8 0.2861 vs 0.2616; saturation>5%% 0.3202 vs 0.1726).
+claims.csv,27,claim_text,1726,decimal_fragment,none (decimal part of a statistic),1 vs 0.2616; saturation>5%% 0.3202 vs 0.1726).
+claims.csv,32,claim_text,3503,decimal_fragment,none (decimal part of a statistic),"LIMITATION: Wcv = 0.3503 exceeds H = 0.3343 numerically, but Wcv"
+claims.csv,32,claim_text,3343,decimal_fragment,none (decimal part of a statistic),"LIMITATION: Wcv = 0.3503 exceeds H = 0.3343 numerically, but Wcv-H is not statistic"
+claims.csv,33,claim_text,3571,decimal_fragment,none (decimal part of a statistic),DO NOT CITE 0.3571: that was the pre-fix BoSW-only K=32 ma
+claims.csv,33,claim_text,3418,decimal_fragment,none (decimal part of a statistic),padding artefact; after the fix K32 = 0.3418 and the corrected maximum is K64 = 0.36
+claims.csv,33,claim_text,3606,decimal_fragment,none (decimal part of a statistic),18 and the corrected maximum is K64 = 0.3606.
+claims.csv,0,value,295944,decimal_fragment,none (decimal part of a statistic),0.295944
+claims.csv,1,value,334258,decimal_fragment,none (decimal part of a statistic),0.334258
+claims.csv,2,value,360590,decimal_fragment,none (decimal part of a statistic),0.360590
+claims.csv,3,value,3534,decimal_fragment,none (decimal part of a statistic),0.3534 / 0.3503 / 0.2993
+claims.csv,3,value,3503,decimal_fragment,none (decimal part of a statistic),0.3534 / 0.3503 / 0.2993
+claims.csv,3,value,2993,decimal_fragment,none (decimal part of a statistic),0.3534 / 0.3503 / 0.2993
+claims.csv,5,value,2959,decimal_fragment,none (decimal part of a statistic),blocks50 BAcc B/H/W = 0.2959 / 0.3343 / 0.3606
+claims.csv,5,value,3343,decimal_fragment,none (decimal part of a statistic),blocks50 BAcc B/H/W = 0.2959 / 0.3343 / 0.3606
+claims.csv,5,value,3606,decimal_fragment,none (decimal part of a statistic),ocks50 BAcc B/H/W = 0.2959 / 0.3343 / 0.3606
+claims.csv,6,value,004481,decimal_fragment,none (decimal part of a statistic),"5.749 pp [2.483, 9.016], p_Holm=0.004481"
+claims.csv,7,value,016258,decimal_fragment,none (decimal part of a statistic),"6.465 pp [2.156, 10.773], p_Holm=0.016258"
+claims.csv,8,value,173605,decimal_fragment,none (decimal part of a statistic),"3.831 pp [-0.133, 7.796], p_Holm=0.173605"
+claims.csv,9,value,609025,decimal_fragment,none (decimal part of a statistic),"2.633 pp [-2.466, 7.733], p_Holm=0.609025"
+claims.csv,10,value,609025,decimal_fragment,none (decimal part of a statistic),"1.600 pp [-3.708, 6.908], p_Holm=0.609025"
+claims.csv,13,value,039917,decimal_fragment,none (decimal part of a statistic),0.039917
+claims.csv,14,value,001361,decimal_fragment,none (decimal part of a statistic),-0.001361
+claims.csv,20,value,1790,number_or_count,review (looks like a count),49/130/1790; 49/418/4670; 145/322/4670
+claims.csv,20,value,4670,number_or_count,review (looks like a count),49/130/1790; 49/418/4670; 145/322/4670
+claims.csv,20,value,4670,number_or_count,review (looks like a count),49/130/1790; 49/418/4670; 145/322/4670
+claims.csv,21,value,8195,decimal_fragment,none (decimal part of a statistic),H=0.8195 HW=0.8371
+claims.csv,21,value,8371,decimal_fragment,none (decimal part of a statistic),H=0.8195 HW=0.8371
+claims.csv,22,value,7837,decimal_fragment,none (decimal part of a statistic),H=0.7837 HW=0.7944
+claims.csv,22,value,7944,decimal_fragment,none (decimal part of a statistic),H=0.7837 HW=0.7944
+claims.csv,23,value,7935,decimal_fragment,none (decimal part of a statistic),H=0.7935 HW=0.7975
+claims.csv,23,value,7975,decimal_fragment,none (decimal part of a statistic),H=0.7935 HW=0.7975
+claims.csv,24,value,3411,decimal_fragment,none (decimal part of a statistic),sens=0.3411 spec=0.9108 thr=0.1840
+claims.csv,24,value,9108,decimal_fragment,none (decimal part of a statistic),sens=0.3411 spec=0.9108 thr=0.1840
+claims.csv,24,value,1840,decimal_fragment,none (decimal part of a statistic),sens=0.3411 spec=0.9108 thr=0.1840
+claims.csv,27,value,3338,decimal_fragment,none (decimal part of a statistic),strict_bacc: 0.3338 / 0.2861 / 0.3202 (H2)
+claims.csv,27,value,2861,decimal_fragment,none (decimal part of a statistic),strict_bacc: 0.3338 / 0.2861 / 0.3202 (H2)
+claims.csv,27,value,3202,decimal_fragment,none (decimal part of a statistic),strict_bacc: 0.3338 / 0.2861 / 0.3202 (H2)
+claims.csv,32,value,609025,decimal_fragment,none (decimal part of a statistic),0.609025
+claims.csv,33,value,3571,decimal_fragment,none (decimal part of a statistic),old 0.3571 -> fixed 0.3418; K64 = 0.3606
+claims.csv,33,value,3418,decimal_fragment,none (decimal part of a statistic),old 0.3571 -> fixed 0.3418; K64 = 0.3606
+claims.csv,33,value,3606,decimal_fragment,none (decimal part of a statistic),old 0.3571 -> fixed 0.3418; K64 = 0.3606
+claims.csv,35,value,1212,number_or_count,review (looks like a count),"data(5 rows), F3_data(128), F4_roc_data(1212), F4_pr_data(1212)"
+claims.csv,35,value,1212,number_or_count,review (looks like a count),"ata(128), F4_roc_data(1212), F4_pr_data(1212)"
+claims.csv,0,limitation,2960,decimal_fragment,none (decimal part of a statistic),locks (not the pooled 10-repeat value 0.2960); published rounded to 0.2959
+claims.csv,0,limitation,2959,decimal_fragment,none (decimal part of a statistic),t value 0.2960); published rounded to 0.2959
+claims.csv,1,limitation,3343,decimal_fragment,none (decimal part of a statistic), over 50 blocks; published rounded to 0.3343; float32 build gives 0.3344
+claims.csv,1,limitation,3344,decimal_fragment,none (decimal part of a statistic),ounded to 0.3343; float32 build gives 0.3344
+claims.csv,2,limitation,3606,decimal_fragment,none (decimal part of a statistic), over 50 blocks; published rounded to 0.3606; dictionary fit on TRAIN pixels only
+claims.csv,5,limitation,0007,decimal_fragment,none (decimal part of a statistic),ixed in one sentence (max difference ~0.0007)
+claims.csv,18,limitation,675495,patient_id_known,remove_before_distribution,ved; 480 and 467 are counted from disk; 675495 leaves only the skin branch
+claims.csv,33,limitation,1000,number_or_count,review (looks like a count),"tefact (np.zeros 467x1000, 52 patients <1000 px) was removed in step20b_fix; 0 artif"

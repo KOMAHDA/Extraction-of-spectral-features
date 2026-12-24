@@ -1,0 +1,39 @@
+check,expectation,fact,status
+multi_oof rows,28020,28020,OK
+"multi_oof key (method,task,repeat,patient) unique",duplicates = 0,duplicates = 0,OK
+multi_oof rows per method,4670 (467 x 10) for each of 6 methods,B=4670; H=4670; H1=4670; HW=4670; W=4670; Wcv=4670,OK
+467 patients exactly once per repeat per method,"6 methods x 10 repeats, each 467 unique patients","groups=60, min/max rows=467/467, min/max unique=467/467",OK
+multi_oof patient_key coverage vs key mapping / patient_ids,"exactly 467 cohort keys, no unknown keys","unique keys in OOF = 467, missing = 0, unknown = 0",OK
+y_true constant per patient,0 patients with >1 label,patients with >1 label = 0,OK
+y_true class counts (T1_cohort / release),NE130 BCC87 SK86 PP52 MM49 HE34 DF20 SCC9,BCC=87 DF=20 HE=34 MM=49 NE=130 PP=52 SCC=9 SK=86,OK
+repeat / fold ranges,"repeat in 0..9, fold in 0..4","repeat 0..9, fold 0..4",OK
+split_id = repeat*5+fold matches splits.json test parts (multi),"300 (method,repeat,fold) groups == splits.json entries","groups checked = 300, mismatched test sets = 0",OK
+same fold assignment for all 6 methods,0 methods with a different split,methods differing from B: none,OK
+checks/splits.csv block rows vs splits.json,"50 blocks, block_id = repeat*5+fold, n_test = len(test part)","blocks = 50, inconsistent = 0",OK
+probability column order p_NE..p_SCC,"p_NE,p_BCC,p_SK,p_PP,p_MM,p_HE,p_DF,p_SCC (project order)","columns = p_NE,p_BCC,p_SK,p_PP,p_MM,p_HE,p_DF,p_SCC",OK
+sum of 8 probabilities == 1 +/- 1e-6,all 28020 rows within 1e-6,"rows within tolerance = 28020/28020, max|sum-1| = 2.220e-16",OK
+"probabilities inside [0,1]",0 <= p <= 1,"min = 0.0, max = 0.93",OK
+"y_pred = argmax(p_NE..p_SCC), tie -> first class",no row where y_pred is strictly below the stored maximum probability,"rows where argmax != y_pred = 224/28020, of which ties at the stored maximum = 224, strictly worse = 0 (probabilities are stored rounded to 3 dp; ties are broken on the full-precision scores), argmax/y_pred agreement over all rows = 0.9920",OK
+class order vs splits/classes (results_step1/classes.json),p-column order resolves to the same class labels as classes.json,"classes.json = BCC,DF,HE,MM,NE,PP,SCC,SK (alphabetical, used for the label vector), p-columns follow the project order NE,BCC,SK,PP,MM,HE,DF,SCC; column identity confirmed by y_pred == argmax of the p-columns up to 3-dp ties (y_true accuracy 0.4132 vs mean block accuracy 0.4132) and by the T1 class counts",OK
+multi_oof score_type,proba for all rows,values = ['proba'],OK
+multi_oof seed,single documented seed (42),seeds = [np.int64(42)],OK
+"chosen_K filled only for Wcv, values in {16,32,64}","non-Wcv rows empty, Wcv rows in {16,32,64}","non-Wcv non-empty = 0, Wcv empty = 0, values = [16.0, 32.0, 64.0]",OK
+Wcv chosen_K == checks/k_selection.csv chosen K per split,"50 blocks, chosen K identical",mismatched blocks = 0/50,OK
+config_hash constant inside a block,"1 value per (method,repeat,fold)",blocks with >1 config_hash = 0/300,OK
+binary_oof rows,44520,44520,OK
+"binary_oof key (task,method,repeat,fold,patient) unique",duplicates = 0,duplicates = 0,OK
+"binary_oof rows per (task,method)","MM_vs_NE 1790, MM_vs_rest 4670, malignant_vs_benign 4670 per method x 4 methods",MM_vs_NE/B=1790; MM_vs_NE/H=1790; MM_vs_NE/HW=1790; MM_vs_NE/W=1790; MM_vs_rest/B=4670; MM_vs_rest/H=4670; MM_vs_rest/HW=4670; MM_vs_rest/W=4670; malignant_vs_benign/B=4670; malignant_vs_benign/H=4670; malignant_vs_benign/HW=4670; malignant_vs_benign/W=4670,OK
+binary_oof y_true constant per patient and task,0 keys with >1 label,keys with >1 label = 0,OK
+binary_oof class balance (T1_cohort),"MM_vs_NE 49/130, MM_vs_rest 49/418, malignant_vs_benign 145/322",MM_vs_NE: 49/130; MM_vs_rest: 49/418; malignant_vs_benign: 145/322,OK
+binary y_true consistent with multiclass y_true,MM_vs_NE / MM_vs_rest = 1 iff label MM; malignant_vs_benign constant per label,"mismatches = none; malignant labels = ['BCC', 'MM', 'SCC'], benign labels = ['DF', 'HE', 'NE', 'PP', 'SK']",OK
+binary_oof score_type,decision_function for all rows,values = ['decision_function'],OK
+chosen_threshold constant inside a block,"1 threshold per (task,method,repeat,fold)",blocks with >1 threshold = 0/600,OK
+y_pred = (score >= chosen_threshold),all rows,violations = 0/44520,OK
+chosen_threshold == metrics/thresholds.csv (rule new_maxspec90_ge),"150 blocks x 3 tasks, max diff 0","matching model = SVM, mismatched blocks = 0",OK
+binary repeat / fold ranges,"repeat in 0..9, fold in 0..4","repeat 0..9, fold 0..4",OK
+binary split_id = repeat*5+fold matches splits.json test parts,"600 (task,method,repeat,fold) groups == splits.json entries","groups checked = 600, mismatched test sets = 0",OK
+binary completeness: each patient once per repeat per method,179 / 467 / 467 patients x 10 repeats x 4 methods,tasks with a coverage problem = none,OK
+binary_oof has no missing values,0 NaN,NaN cells = 0,OK
+7.2 recomputed block BAcc vs metrics/folds.csv,"300 values, max|delta| ~ 1e-16","rows = 300, max|delta| = 5.551e-17",OK
+7.2 recomputed pooled-repeat BAcc vs metrics/repeats.csv,"60 values, max|delta| ~ 1e-16","rows = 60, max|delta| = 5.551e-17",OK
+7.2 sum of 8 class contributions reproduces delta BAcc (tol 1e-9),"5 pairs x 2 schemes, all PASS",failures = 0/10,OK

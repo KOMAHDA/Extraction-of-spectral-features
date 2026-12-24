@@ -1,0 +1,23 @@
+section,item,n_patients,n_negative,n_oof_rows_per_method,detail,source
+diagnosis,NE,130,,,final multiclass cohort (included=1); n matches cohort_flow 4_final_cohort,input/cohort.csv (included=1); checks/cohort_flow.csv
+diagnosis,BCC,87,,,final multiclass cohort (included=1); n matches cohort_flow 4_final_cohort,input/cohort.csv (included=1); checks/cohort_flow.csv
+diagnosis,SK,86,,,final multiclass cohort (included=1); n matches cohort_flow 4_final_cohort,input/cohort.csv (included=1); checks/cohort_flow.csv
+diagnosis,PP,52,,,final multiclass cohort (included=1); n matches cohort_flow 4_final_cohort,input/cohort.csv (included=1); checks/cohort_flow.csv
+diagnosis,MM,49,,,final multiclass cohort (included=1); n matches cohort_flow 4_final_cohort,input/cohort.csv (included=1); checks/cohort_flow.csv
+diagnosis,HE,34,,,final multiclass cohort (included=1); n matches cohort_flow 4_final_cohort,input/cohort.csv (included=1); checks/cohort_flow.csv
+diagnosis,DF,20,,,final multiclass cohort (included=1); n matches cohort_flow 4_final_cohort,input/cohort.csv (included=1); checks/cohort_flow.csv
+diagnosis,SCC,9,,,final multiclass cohort (included=1); n matches cohort_flow 4_final_cohort,input/cohort.csv (included=1); checks/cohort_flow.csv
+diagnosis,SUM_8_CLASSES,467,,,assert: NE130+BCC87+SK86+PP52+MM49+HE34+DF20+SCC9 = 467 (OK),input/cohort.csv; checks/cohort_flow.csv
+selection_stage,0_602_protocol,602,,,"protocol list before QC (report v8); records not on disk, unverifiable",checks/cohort_flow.csv
+selection_stage,1_602_to_480,480,,,-122: not on disk (no registration / no mask); folder count 488 = 480 patients + 8 service,checks/cohort_flow.csv
+selection_stage,2_480_to_467,467,,,"-13 local candidates checked and NOT returned: 9 has_registered_fft=0, 3 cubes in bad_ids, 1 not established",checks/cohort_flow.csv
+selection_stage,3_467_to_466_skin,466,,,-1: patient PAT-01 excluded from the skin branch only (rejected_final),checks/cohort_flow.csv
+selection_stage,4_final_cohort,467,,,main multiclass cohort 467,checks/cohort_flow.csv
+exclusion_reason,не установлено (нет на диске),122,,,"excluded from the 467 cohort (or from the skin branch only, see detail)",input/cohort.csv (reason column)
+exclusion_reason,нет зарегистрированного куба и маски (has_registered_fft=0),9,,,"excluded from the 467 cohort (or from the skin branch only, see detail)",input/cohort.csv (reason column)
+exclusion_reason,куб в bad_ids (нет в registered_cubes),3,,,"excluded from the 467 cohort (or from the skin branch only, see detail)",input/cohort.csv (reason column)
+exclusion_reason,не установлено (нет в журнале исключений),1,,,"excluded from the 467 cohort (or from the skin branch only, see detail)",input/cohort.csv (reason column)
+exclusion_reason,в выборке; исключён только из skin-ветки (rejected_final),1,,,"excluded from the 467 cohort (or from the skin branch only, see detail)",input/cohort.csv (reason column)
+binary_task,MM_vs_NE,49,130.0,1790.0,positive/negative cases; OOF rows per method = 10 repeats x cohort (MM_vs_NE cohort 179 = 49+130),predictions/binary_oof.csv; metrics/binary_summary.csv
+binary_task,MM_vs_rest,49,418.0,4670.0,positive/negative cases; OOF rows per method = 10 repeats x cohort (MM_vs_NE cohort 179 = 49+130),predictions/binary_oof.csv; metrics/binary_summary.csv
+binary_task,malignant_vs_benign,145,322.0,4670.0,positive/negative cases; OOF rows per method = 10 repeats x cohort (MM_vs_NE cohort 179 = 49+130),predictions/binary_oof.csv; metrics/binary_summary.csv
