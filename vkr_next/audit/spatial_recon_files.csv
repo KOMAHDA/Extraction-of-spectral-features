@@ -1,0 +1,10 @@
+type,path_pattern,example_path,n_found
+mask_png,dataset/FINAL_MASKS_ALL/*.png,D:\Projects\Целый датасет (Разложенный)\FINAL_MASKS_ALL\101932_1_580.00_nm_mask_otsu.png,476
+pixel_npz,normalisation/pixels/{patient_id}.npz,D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\normalisation\pixels\101932.npz,467
+cube_tif,dataset/registered_cubes/{patient_id}/*_aligned.tif,D:\Projects\Целый датасет (Разложенный)\registered_cubes\101932\101932_450.00_nm_aligned.tif,3020
+qc_alignment,dataset/alignment_comprehensive_comparison.csv,D:\Projects\Целый датасет (Разложенный)\alignment_comprehensive_comparison.csv,1
+qc_residual,dataset/mass_residual_shift_report.csv,D:\Projects\Целый датасет (Разложенный)\mass_residual_shift_report.csv,1
+qc_residual,dataset/smart_residual_shift_report.csv,D:\Projects\Целый датасет (Разложенный)\smart_residual_shift_report.csv,1
+qc_roi_manifest,normalisation/results_step1/step25a_roi_manifest.csv,D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\normalisation\results_step1\step25a_roi_manifest.csv,1
+dict_pool,normalisation/results_step1/step20b_fix_cache/pixel_pool_fix*.npz,D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\normalisation\results_step1\step20b_fix_cache\pixel_pool_fix.npz,4
+dict_fold,normalisation/results_step1/step20b_fix_cache/foldXX.npz,D:\Projects\Extraction-of-spectral-features\Extraction-of-spectral-features\normalisation\results_step1\step20b_fix_cache\fold00.npz,50

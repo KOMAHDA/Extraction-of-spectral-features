@@ -1,0 +1,139 @@
+{
+ "experiment_id": "vkr84_recon",
+ "seed": 42,
+ "purpose": "recon for TZ 8.4 spatial control (read-only)",
+ "verdict": "PARTIAL",
+ "verdict_note": "partial: spectra_full_mask_coverage,full_mask_spectra_source,dict_pca_components_persisted",
+ "created_utc": "2026-12-24T12:26:40.737153+00:00",
+ "python": "3.12.4",
+ "numpy": "2.5.1",
+ "pandas": "3.0.5",
+ "status_counts": {
+  "OK": 33,
+  "PARTIAL": 3
+ },
+ "key_facts": {
+  "mask_files": 476,
+  "mask_patient_prefixes": 472,
+  "included_patients_with_mask": 467,
+  "pixel_npz": 467,
+  "pixel_npz_with_coords": true,
+  "patients_full_mask_in_npz": 250,
+  "patients_capped_at_5000": 217,
+  "cube_dirs": 468,
+  "blocks_total": 50,
+  "blocks_pilot": 15,
+  "pilot_test_patients": 467,
+  "pilot_full_triple_coverage": 467,
+  "pilot_capped_at_5000": 217,
+  "qc_ncc_rows": 472,
+  "qc_sat_gt_5pct": 14,
+  "dict_cache_version": "step20b_fix_v1_no_padding",
+  "dict_n_comp": 10,
+  "dict_k_list": [
+   16,
+   32,
+   64
+  ],
+  "dict_seed": 42,
+  "api_constants": {
+   "SEED": "s1.SEED",
+   "N_COMP": "10",
+   "PIX_MAX": "1000",
+   "K_LIST": "(16, 32, 64)",
+   "VARIANTS": "(\"bosw_only\", \"h2_bosw\")",
+   "CACHE_VERSION": "\"step20b_fix_v1_no_padding\"",
+   "STAB_OFFS": "(1000, 2000, 3000)",
+   "STAB_SPLITS": "tuple(range(min(15, S1)))     # blocks 0-14 for the full run",
+   "STAB_K": "32",
+   "REF_BACC_RF_H2": "0.3343"
+  }
+ },
+ "inputs_sha256": {
+  "tz": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\ВКР_ТЗ_волны7-9_24-12-2026.txt",
+   "sha256": "f3dcf87fe6e62dcdbb8c8a548236304140116a48f9927e86d49cd79e6cceac36",
+   "bytes": 23367
+  },
+  "splits": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\normalisation\\results_step1\\splits.json",
+   "sha256": "70ec06767b28cd3561c5b881c0d2cae1e25d8325dfd10f8cfa91b1d96145158f",
+   "bytes": 111572
+  },
+  "multi_oof": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\itnt_audit\\predictions\\multi_oof.csv",
+   "sha256": "d8cdd38b56dcfc1b0a0018f6dca3c22a0eb669e03a4191c2c68df9b0e1a0db40",
+   "bytes": 2939937
+  },
+  "cohort": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\itnt_audit\\input\\cohort.csv",
+   "sha256": "010e35c755f2e6adbdf030c77cd958ed31183e3f4bd60f00107574614327bc5c",
+   "bytes": 268803
+  },
+  "key_mapping": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\itnt_audit\\input\\key_mapping PRIVATE.csv",
+   "sha256": "674d6e8b14db789e09c4a6491959c8aaec566bd358159c7da7aff3de779c46d1",
+   "bytes": 16124
+  },
+  "mask_hashes_467": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\itnt_audit\\checks\\mask_hashes_467.csv",
+   "sha256": "517f9494410b860cc9e12e37a5a82b3941b579d1b64572bd0c36301af1046e97",
+   "bytes": 47505
+  },
+  "step20b_fix_py": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\normalisation\\step20b_fix.py",
+   "sha256": "9013835c2f2389eef3d343a6dfce015b3704c1c6d05f59335b8cef7719ea9f5c",
+   "bytes": 54894
+  },
+  "step20b_fix_config": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\normalisation\\results_step1\\step20b_fix_cache\\config.json",
+   "sha256": "f51c82646aef73e0d9ec773f8039528e999d641814f708b1c46ee6c7a6acd0dc",
+   "bytes": 629
+  },
+  "pool_manifest": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\normalisation\\results_step1\\pool_manifest.csv",
+   "sha256": "1df68d71d19482f1cb84b4eec53436a9a0259f6c5938400d41e561651f823703",
+   "bytes": 19255
+  },
+  "extract_report": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\normalisation\\pixels\\extract_report.csv",
+   "sha256": "35f28e15ab94a970a77b7edf20c5c40b3bb15a878ad75a7d58ad69213a9da07a",
+   "bytes": 51212
+  },
+  "patient_ids": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\normalisation\\results_step1\\patient_ids.csv",
+   "sha256": "b5710e09d5faa064561430ea19548e4739925386cdf8333aacd64219d2d51208",
+   "bytes": 3694
+  },
+  "step25a_roi_manifest": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\normalisation\\results_step1\\step25a_roi_manifest.csv",
+   "sha256": "86823d3199438d7fe8350c5d6f7756b4e07db036d4acb6d69a8bd7714b72e5e2",
+   "bytes": 129964
+  },
+  "alignment_comparison": {
+   "path": "D:\\Projects\\Целый датасет (Разложенный)\\alignment_comprehensive_comparison.csv",
+   "sha256": "91fa9668b87eb24de07881df626050da3cdab3bfab349b8c2e060a5662035ef2",
+   "bytes": 88554
+  },
+  "mask_png_sample": {
+   "path": "D:\\Projects\\Целый датасет (Разложенный)\\FINAL_MASKS_ALL\\101932_1_580.00_nm_mask_otsu.png",
+   "sha256": "f80299a957d49406d678eb29146a3415bdf15c9678f415191d07a2078dd4180b",
+   "bytes": 3425
+  },
+  "pixel_npz_sample": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\normalisation\\pixels\\101932.npz",
+   "sha256": "a12d9c033a67084e722ae4acb5f9821865e6b7edf763b73f1934425368485b0b",
+   "bytes": 298519
+  },
+  "fold_npz_sample": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\normalisation\\results_step1\\step20b_fix_cache\\fold00.npz",
+   "sha256": "52d1c8254d27d8b9a343df4ba40c1beeae04211a51156595d51662c0519bdcde",
+   "bytes": 522764
+  },
+  "pool_npz_sample": {
+   "path": "D:\\Projects\\Extraction-of-spectral-features\\Extraction-of-spectral-features\\normalisation\\results_step1\\step20b_fix_cache\\pixel_pool_fix.npz",
+   "sha256": "7362e4120c1ff4a9c097b9e8e3d1175dbcc44b725fc8ba473fea3cc535072da3",
+   "bytes": 272268418
+  }
+ }
+}

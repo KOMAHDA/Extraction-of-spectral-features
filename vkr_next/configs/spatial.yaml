@@ -1,0 +1,204 @@
+# VKR wave 7-9, stage 8.4: spatial control (arrangement of spectra).
+# PRE-REGISTERED configuration: written BEFORE any computation
+# (TZ "VKR_TZ_volny7-9_24-12-2026.txt", section 8.4, lines 149-155).
+experiment_id: vkr84_spatial
+date: "2026-12-24"
+tz_file: "VKR_TZ_volny7-9_24-12-2026.txt"
+tz_section: "8.4"
+tz_lines: "149-155"
+tz_quote_ascii: >-
+  Dopolnitel'no -- proverit' raspolozhenie spektrov. Esli dostupny koordinaty
+  pikselej, primenit' obuchennyj slovar' k polnoj maske. K chastotam po polnoj
+  maske dobavit' dolju sosedej s odinakovym klasterom i rasstojanie mezhdu ikh
+  centrami v srednem po gorizontal'nym i vertikal'nym param. Kontroli -- te zhe
+  chastoty bez dobavok i peremeshivanie metok klasterov vnutri maski do rascheta
+  sosedstva. Sokhranit' kontur i chastoty. Sravnit' vse tri varianta na 15
+  chastyakh. Prodolzhit' na 50, esli real'nye koordinaty luchshe oboikh
+  kontrolej khotya by na 0,005 BAcc. Proverit' vliyanie razmera ochaga i
+  kachestva registracii.
+script: "normalisation/vkr84_spatial.py"
+seed: 42
+
+# ---------------------------------------------------------------------------
+# THREE EQUAL-RIGHT VARIANTS (TZ: "Kontroli -- te zhe chastoty bez dobavok i
+# peremeshivanie metok klasterov"). None of them is chosen post-hoc; the gate
+# below is fixed in advance.
+variants:
+  A_full_mask:
+    features: "64 cluster frequencies computed on the FULL mask (no additions)"
+    role: "control 1 - same frequencies WITHOUT the two spatial additions"
+  B_spatial:
+    features: "the same 64 full-mask frequencies + 2 spatial features (REAL coordinates)"
+    role: "the tested variant - real pixel coordinates"
+  C_shuffled:
+    features: "the same 64 full-mask frequencies + the SAME 2 spatial features, but computed on SHUFFLED cluster labels"
+    role: "control 2 - label shuffle INSIDE the mask, BEFORE the neighbourhood computation"
+
+# ---------------------------------------------------------------------------
+# SPATIAL FEATURES (decided here, before any computation)
+features:
+  aggregation: "patient-level (ONE pair of numbers per patient per fold)"
+  row_level_alternative: "NOT used - the patient-level definition below is the single chosen one"
+  neighbours:
+    definition: "4-connectivity inside the mask: horizontal and vertical pairs of mask pixels (each unordered pair counted once, right neighbour + down neighbour)"
+    pixel_uniqueness: "coords (row, col) are unique by construction (np.nonzero of the mask), no pixel appears twice"
+  feature_1_same_frac:
+    name: "same_frac"
+    formula: "(# neighbour pairs with equal cluster label) / (# all neighbour pairs inside the mask)"
+  feature_2_center_dist:
+    name: "center_dist"
+    formula: "mean over ALL neighbour pairs (h+v) of ||pc(C_a) - pc(C_b)||_2, where a,b are the labels of the two pixels of the pair"
+    space: "PC(10) space of the fold (the space in which the dictionary was fitted and in which the pixel->cluster assignment is made; the transform is orthonormal on the retained subspace, so these are exactly the distances used by the dictionary)"
+    space_not_original: >-
+      NOT the original 151-d SNV space: there the distance would be dominated
+      by the 141 dimensions the dictionary discards.
+    why_all_pairs: >-
+      The literal reading "distance between the centers of IDENTICAL neighbour
+      clusters" is identically 0 by definition (a cluster's distance to itself)
+      and therefore degenerate; the TZ wording "v srednem po gorizontal'nym i
+      vertical'nym param" (averaged over the horizontal and vertical pairs) is
+      implemented as the average over ALL neighbour pairs, where identical-label
+      pairs contribute 0 and different-label pairs contribute the distance
+      between their centers. Fixed here BEFORE computation.
+  missing_spatial_pairs:
+    rule: "if a mask has no neighbour pairs (not expected: min mask = 241 px), both features are NaN for that patient and the patient is excluded from ALL three variants (paired)"
+
+# ---------------------------------------------------------------------------
+# CONTROL 2: label shuffle inside the mask (TZ: "peremeshivanie metok klasterov
+# vnutri maski do rascheta sosedstva")
+shuffle:
+  operation: >-
+    lab_shuf = np.random.default_rng(42).permutation(lab) - a permutation of the
+    PER-PIXEL label array inside the mask (spatial relabeling). A permutation of
+    the 64-element label VOCABULARY would be a no-op for both features (label
+    equality is invariant under a bijection), so the pixel-level shuffle is the
+    only interpretation that destroys the spatial structure the control is for.
+  rng: "a FRESH np.random.default_rng(seed=42) per mask (fixed seed, deterministic, independent of patient order)"
+  asserts:
+    - "cluster counts are preserved: bincount(lab_shuf) == bincount(lab) (this is also why the frequencies of C are IDENTICAL to A/B and are not recomputed)"
+    - "same_frac and center_dist of C are computed from lab_shuf only; frequencies are shared with A/B"
+
+# ---------------------------------------------------------------------------
+# DICTIONARY / PIPELINE (identical to step20b_fix.py, cache READ-ONLY)
+dictionary:
+  source: "results_step1/step20b_fix_cache/ (cache_version=step20b_fix_v1_no_padding, seed=42, n_comp=10, snv=rowwise)"
+  pca_rebuild: "PCA(n_components=10, random_state=42).fit(vstack(pool rows of the TRAIN patients of the block)) - exactly fit_fold of step20b_fix.py (PCA is not persisted in the cache)"
+  centroid_recovery: >-
+    MiniBatchKMeans(n_clusters=64, random_state=42+block, n_init=10) refit on
+    the same train Ztr (= exactly the fit_fold call) recovers the trained
+    centroids bit-exactly; assert max|pca.inverse_transform(C) - cached C64|
+    <= 1e-6. (Implemented after the pilot attempt showed that the cheaper
+    pca.transform(C64) roundtrip perturbs the centers by 4.4e-06 and flips
+    near-tie pixels - a pure floating-point bugfix made BEFORE any pilot
+    result existed, no metric was seen at that point.)
+  assignment: "pixel label = argmin_k ||pc(snv(s)) - C_k||^2 in the PC(10) space of the block"
+  control_check: >-
+    per fold: the same assignment applied to the step20b pixel pool must
+    reproduce F64[:, 0:64] of the cache (max abs diff <= 1e-4, expected 0.0);
+    recorded per fold in the features cache as pool_ctrl_maxdiff (and
+    km_C_maxdiff for the centroid recovery).
+  snv: "(S - mean) / (std + 1e-12) rowwise, float32"
+  read_only: "foldXX.npz / pixel_pool_fix.npz are read-only; nothing in step20b_fix_cache is written"
+
+# ---------------------------------------------------------------------------
+# DATA (reconnaissance: vkr_next/audit/spatial_recon.csv, 37 checks, all OK)
+data:
+  masks: "dataset/FINAL_MASKS_ALL/{mask_file}, threshold >127 + binary_fill_holes (step6a logic); mask_file taken from pixels/{patient_id}.npz key mask_file (4 patients have >1 mask, 2 suspicious)"
+  spectra_coords:
+    npz: "normalisation/pixels/{patient_id}.npz (spectra, coords=(row,col), wl, n_total); complete for n_total<=5000 (250 patients)"
+    tif: "for n_total>5000 (217 patients) re-read dataset/registered_cubes/{patient_id}/*_aligned.tif (151 bands, uint8) through the same mask - exactly the step6a extraction, dataset READ-ONLY"
+  keys: "split indices -> results_step1/patient_ids.csv (467, order matches splits.json); patient_id -> patient_key via itnt_audit/input/key_mapping PRIVATE.csv (12 hex)"
+  t1_class_order: ["NE", "BCC", "SK", "PP", "MM", "HE", "DF", "SCC"]
+  t1_class_counts: {NE: 130, BCC: 87, SK: 86, PP: 52, MM: 49, HE: 34, DF: 20, SCC: 9}
+  missing_patients: >-
+    if the dictionary cannot be applied to the full mask for some patient (no
+    file), the patient is excluded from ALL three variants identically (paired)
+    and the misses are recorded; expected set: none (recon 467/467)
+  n_patients: 467
+
+# ---------------------------------------------------------------------------
+# CLASSIFIER (identical to step20b_fix.py)
+classifier:
+  model: "RandomForestClassifier(n_estimators=200, class_weight='balanced', random_state=42, n_jobs=4)"
+  scaler: "StandardScaler fit on the TRAIN part only"
+  train_size: "373/374 patients of the block; features are computed for ALL 467 (as F64)"
+  class_order: "metrics reported in the T1 order NE,BCC,SK,PP,MM,HE,DF,SCC (the y vector itself is the alphabetical classes.json order)"
+
+# ---------------------------------------------------------------------------
+# GATE (fixed BEFORE the run; TZ: "Prodolzhit' na 50, esli real'nye koordinaty
+# luchshe oboikh kontrolej khotya by na 0,005 BAcc")
+gate:
+  pilot_blocks: "blocks 0-14 of splits.json (15 parts = first three full repeats)"
+  criterion: "mean_bacc(B_spatial) - max(mean_bacc(A_full_mask), mean_bacc(C_shuffled)) >= 0.005"
+  threshold: 0.005
+  decision_file: "vkr_next/metrics/spatial_gate.md (written after the pilot, BEFORE any 50-part run)"
+  if_pass: "continue to all 50 blocks (same pipeline, blocks 0-49, features cached in results_step1/vkr84_cache/)"
+  if_fail: "stop at the pilot and report it descriptively - no post-hoc best-variant selection"
+
+# ---------------------------------------------------------------------------
+# STATISTICS
+statistics:
+  metric: "bacc (balanced accuracy); macro-F1 and per-class recall also reported"
+  pilot_15:
+    m: 15
+    formal_tests: "DESCRIPTIVE ONLY (mean +/- std, paired deltas B-A and B-C, signs) - no p-values on the pilot"
+    reason: "the Holm protocol (m=50, q from the 5-fold repeated CV of the same block) applies only to the full 50-part run"
+  full_50:
+    m: 50
+    df: 49
+    q: 0.25000215050680274
+    q_display: 0.2500021505
+    q_source: "itnt_audit/metrics/paired_tests.csv column q (mean n_test/n_train)"
+    se_formula: "SE = sqrt((1/m + q) * s2)"
+    t_formula: "t = d_mean / SE"
+    p_formula: "p = 2 * stats.t.sf(abs(t), df) - FULL precision, no rounding"
+    ci95_formula: "d_mean +/- t(0.975, df) * SE"
+    family:
+      name: "vkr84_spatial_2pairs"
+      tests: ["B_spatial - A_full_mask", "B_spatial - C_shuffled"]
+      multiplicity: "Holm correction INSIDE this family of 2 paired tests"
+  paired: "all three variants are evaluated on the SAME patients and the SAME blocks (paired by construction)"
+
+# ---------------------------------------------------------------------------
+# SUBGROUPS: lesion size and registration quality (TZ: "Proverit' vliyanie
+# razmera ochaga i kachestva registracii"). Thresholds fixed HERE, before the
+# classification results are seen (label-free medians of the 467 patients).
+subgroups:
+  metric: "patient-level mean correctness over the blocks of the scope, aggregated to BAcc = mean recall over the classes PRESENT in the group (pooled over test appearances; every patient appears in every block of the scope)"
+  variables:
+    area_px:
+      source: "itnt_audit/input/cohort.csv (area_px, 467/467 non-null)"
+      groups: ["le_median (<=4245.0)", "gt_median (>4245.0)"]
+      median: 4245.0
+    ncc_aligned:
+      source: "normalisation/results_step1/step25a_roi_manifest.csv (ncc_aligned)"
+      groups: ["le_median (<=0.8294)", "gt_median (>0.8294)"]
+      median: 0.8294
+    sat_frac_roi64:
+      source: "normalisation/results_step1/step25a_roi_manifest.csv (sat_frac_roi64)"
+      groups: ["eq0 (==0)", "le5pct (0 < x <= 0.05)", "gt5pct (x > 0.05)"]
+      tz91_mark: >-
+        the gt5pct group has 14 patients and 7 classes - it must be marked
+        "not directly comparable with the 8-class BAcc" (this is the TZ 9.1
+        group; here only a note is made, no comparison is drawn)
+  correlation: "Spearman r (and p) of the patient-level correctness vs area_px / ncc_aligned / sat_frac_roi64, per variant, over all 467"
+
+# ---------------------------------------------------------------------------
+# READ-ONLY / WRITE RULES
+io:
+  read_only: "dataset/ (registered_cubes, FINAL_MASKS_ALL), itnt_audit/, results_step1/step20b_fix_cache/, normalisation/pixels/ (read)"
+  feature_cache: "results_step1/vkr84_cache/ (NEW own catalog, restart-safe: fullmask/*.npz, fullmask_*.npy, features/foldXX.npz)"
+  new_outputs: "everything else goes to vkr_next/"
+
+outputs:
+  - "vkr_next/configs/spatial.yaml"
+  - "vkr_next/metrics/spatial_features.csv (patient_key, split, variant, 64 frequencies + 2 spatial features)"
+  - "vkr_next/metrics/spatial_pilot15.csv (variant, split, acc, bacc, f1)"
+  - "vkr_next/metrics/spatial_summary.csv (variants, mean/std, gate values)"
+  - "vkr_next/metrics/spatial_tests.csv (only after the 50-part continuation: paired, full-precision p)"
+  - "vkr_next/metrics/spatial_by_subgroup.csv"
+  - "vkr_next/metrics/spatial_per_class.csv"
+  - "vkr_next/metrics/spatial_gate.md"
+  - "vkr_next/metrics/spatial_fullmask_freqs.npz (contour + frequencies per patient_key)"
+  - "vkr_next/figures/spatial_pilot.png"
+  - "experiments_log.md (one entry, experiment_id=vkr84_spatial)"

@@ -1,0 +1,86 @@
+# VKR wave 7-9, stage 8.3 (second part): ablation of the W feature set.
+# PRE-REGISTERED configuration: written BEFORE any computation
+# (TZ "VKR_TZ_volny7-9_24-12-2026.txt", section 8.3, lines 143-146).
+experiment_id: vkr83_ablation
+date: "2026-12-24"
+tz_file: "VKR_TZ_volny7-9_24-12-2026.txt"
+tz_section: "8.3"
+tz_quote: >-
+  Dlya W sravnit polnyy nabor s 64 chastotami bez dobavok i otdelno s tremya
+  svodnymi pokazatelyami. Ispolzovat' odni i te zhe obuchennye slovari,
+  obuchat' zanovo tol'ko les. Proverit', kakie klassy terpyat polnotu. Pri
+  nalichii tol'ko gotovykh chastot snachala proverit' khranenie priznakov
+  otdel'no po vneshnim chastyam.
+script: "normalisation/vkr83_ablation.py"
+seed: 42
+
+source:
+  feature_cache: "results_step1/step20b_fix_cache/foldXX.npz (F64 = 467 x 67)"
+  feature_cache_read_only: true
+  folds_reference: "results_step1/step20b_fix_folds.csv (variant=bosw_only, K=64, model=RF)"
+  w_reference_bacc: 0.3606
+  splits: "results_step1/splits.json (50 external parts)"
+  dataset_read_only: true
+  n_patients: 467
+  n_blocks: 50
+  read_only_inputs: "itnt_audit/ and results_step1/step20b_fix_cache/ are read-only; all new files go to vkr_next/"
+
+# THREE variants: identical learned dictionaries / pools / PCA from the
+# step20b_fix cache (K=64 codebook of the fold, no KMeans refit); ONLY the
+# forest is retrained on the respective column subset of the SAME matrix.
+variants:
+  full67:
+    columns: "F64[:, 0:67] = 64 cluster frequencies + 3 summary stats"
+    role: "control - must reproduce W (bosw_only K64 RF, bacc 0.3606)"
+  freqs_only64:
+    columns: "F64[:, 0:64] = 64 cluster frequencies only"
+    role: "ablation - full set WITHOUT the 3 summary stats"
+  stats_only3:
+    columns: "F64[:, 64:67] = entropy + median distance + p90 distance to centroids"
+    role: "ablation - ONLY the 3 summary stats"
+
+shared:
+  dictionaries: "same per-fold learned codebooks (C64) and PCA(10) from cache - NEVER refit"
+  pools: "same real-pixel SNV pool of step20b_fix (read-only)"
+  scaler: "StandardScaler fit on the TRAIN part only (as in step20b_fix)"
+  forest_refit: true          # only the forest is retrained, per TZ
+  forest:
+    n_estimators: 200
+    class_weight: "balanced"
+    random_state: 42
+    n_jobs: 4
+
+control_check:
+  rule: "full67 must reproduce W: per-part acc/bacc/f1 of step20b_fix_folds.csv"
+  tolerance_max_abs_delta: 1.0e-6   # folds csv is rounded to 1e-6
+  expected_mean_bacc: 0.3606
+  on_failure: "STOP - do not run tests until W is reproduced"
+
+statistics:
+  metric: "bacc (balanced accuracy)"
+  unit: "50 external blocks (splits.json)"
+  m: 50
+  df: 49
+  q: 0.25000215050680274
+  q_display: 0.2500021505
+  q_source: "itnt_audit/metrics/paired_tests.csv column q (mean n_test/n_train)"
+  se_formula: "SE = sqrt((1/m + q) * s2)"
+  t_formula: "t = d_mean / SE"
+  p_formula: "p = 2 * stats.t.sf(abs(t), df)"
+  ci95_formula: "d_mean +/- t(0.975, df) * SE"
+  family:
+    name: "vkr83_w_ablation_2pairs"
+    tests: ["freqs_only64 - full67", "stats_only3 - full67"]
+    multiplicity: "Holm correction INSIDE this family of 2 paired tests"
+  nature: >-
+    RESEARCH/EXPLORATORY analysis of the source of the gain (ablation of W);
+    NOT one of the five main tests of the report; W stays the reference if
+    the gain is unstable (TZ 8.3).
+
+outputs:
+  - "vkr_next/metrics/representation_ablation.csv"
+  - "vkr_next/metrics/representation_ablation_summary.csv"
+  - "vkr_next/metrics/representation_ablation_tests.csv"
+  - "vkr_next/metrics/representation_ablation_contributions.csv"
+  - "vkr_next/audit/feature_storage_check.csv"
+  - "experiments_log.md (one entry, experiment_id=vkr83_ablation)"

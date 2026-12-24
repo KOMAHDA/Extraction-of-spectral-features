@@ -737,3 +737,91 @@
 | 7.6 РЕШЕНИЕ | критерий (из YAML, до расчёта): ΔBAcc≥+0.005 И потеря recall_MM≤0.02 -> Δ=+0.003096 [FAIL], потеря MM=-0.018367 [PASS] -> **NEGATIVE RESULT -> 8.1 and 8.3, no weight search**. Критерий - рабочий порог затрат, НЕ статистическая значимость. |
 | Артефакты | `vkr_next/configs/ensemble.yaml`, `vkr_next/metrics/{ensemble_oof,paired_folds,paired_blocks,ensemble_repeats,errors_by_class,confusion_fullrepeat_H,confusion_fullrepeat_W,confusion_fullrepeat_HW}.csv`, `vkr_next/metrics/ensemble_decision.md`, `vkr_next/audit/{complementarity,weights_protection,ensemble_qc}.csv`, `vkr_next/figures/ensemble_delta.png`; скрипт `normalisation/vkr7_ensemble.py`. |
 | Ограничения | внутренние OOF-оценки повторной 5-фолдной CV на той же когорте 467 (50 блоков, seed 42), внешней валидации нет; вес 0.5/0.5 зафиксирован заранее, перебора весов не было; сравнения с H и HW - описательные, без теста; oracle 55.2% - недостижим без меток и не является оценкой BAcc. |
+
+---
+
+### 24.12.2026 - Разведка 8.4 (координаты пикселей и маски очагов): FEASIBLE/PARTIAL
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr84_recon` |
+| дата | 24.12.2026 |
+| источник | ТЗ-волны7-9, раздел 08.4 (строки 149-155): «Если доступны координаты пикселей, применить обученный словарь к полной маске ... Сравнить все три варианта на 15 частях». |
+| вердикт | **PARTIAL** — partial: spectra_full_mask_coverage, full_mask_spectra_source, dict_pca_components_persisted |
+| что есть | маски `FINAL_MASKS_ALL/*.png` (476 файлов, 472 пациентов; у всех 467 включённых mask_id существует на диске, sha256 в `mask_hashes_467.csv`); координаты в `normalisation/pixels/{id}.npz` (ключи spectra/coords/wl/median/mask_file, 151 канал 450-750 нм); гиперкубы `registered_cubes/{id}/*.tif` (151 полоса); метаданные качества `alignment_comprehensive_comparison.csv` (ncc_aligned/ssim/mi), `step25a_roi_manifest.csv` (sat_frac_roi64, площадь), `cohort.csv` (area_px/ncc/saturation/n_masks); словарь в `step20b_fix_cache/` (config.json, foldXX.npz F/C/S для K=16/32/64, pixel_pool_fix*.npz). |
+| что частично | (1) у 217 пациентов из 467 маска больше 5000 px и в `pixels/{id}.npz` хранится подвыборка 5000 px (n_total сохранён, coords согласованы со spectra) — для «полной маски» нужно перечитать `registered_cubes` (только чтение, та же логика `step6a_extract_pixels.py`) либо взять хранящуюся подвыборку; в пилоте блоков 0-14 таких пациентов 217 из 467. (2) PCA(10) НЕ сохранена ни в одном кэше (`foldXX.npz` = только F/C/S) — чтобы спроецировать НОВЫЕ пиксели полной маски, её нужно детерминированно пересобрать: `PCA(n_components=10, random_state=42)` на строках `pixel_pool_fix.npz` для train-индексов блока из `splits.json` (= `fit_fold`), затем `transform` и центроиды `C{K}` из кэша (transform(C)==C_pc, т.к. компоненты ортонормированы). |
+| пилот 15 частей | `splits.json` = 50 блоков (train 373/374, test 93/94); блоки 0-14 = 3 полных повтора x 5 фолдов: тест-слоты 1401, UNIQUE пациентов 467, каждый тестируется ровно 3 раза; полное покрытие (маска + pixels npz с coords + registered_cubes) = 467/467. |
+| связка ключей | `multi_oof.patient_key` (12 hex) -> `key_mapping PRIVATE.csv` -> `patient_id` -> `pixels/{id}.npz` (+ mask_file) / `FINAL_MASKS_ALL/{mask_file}` / `registered_cubes/{id}`; индексы `splits.json` -> `patient_ids.csv`. |
+| API из step20b_fix.py | SNV rowwise `(x-mean)/(std+1e-12)`; `fit_fold(train_idx, Ks, km_seed)` -> PCA(n_components=10, random_state=42) на train-пикселях, MiniBatchKMeans(K, random_state=SEED+split, n_init=10); K in (16,32,64); признаки F=(K долей + entropy + median_dist + p90_dist), C=inverse-PCA центроиды; RF n_estimators=200 class_weight=balanced seed=42, StandardScaler по train. |
+| выходы | `vkr_next/audit/spatial_recon.csv`, `vkr_next/audit/spatial_recon_files.csv`, `vkr_next/configs/vkr84_recon.json`. |
+| ограничения | только чтение датасета и кэшей; ничего не обучалось и не пересчитывалось; бинарники читались по заголовкам. |
+
+---
+
+### 24.12.2026 - Волна 8, этап 8.3 (первая половина): сравнение H против H1 из существующих OOF
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr83_hh1` |
+| дата | 24.12.2026 |
+| источник | ТЗ-волны7-9, раздел 8.3 (строки 139-148), только первая половина про H/H1 («Для W...» - отдельный агент): «Из существующих OOF сравнить H с H1 на одинаковых пациентах. По T2 наблюдаемая разница около +0,03493. В пяти тестах этой пары нет. Выделить её как дополнительный поисковый анализ.» |
+| гипотеза | H (RF+H2, 250 признаков) превосходит H1 (та же фильтрация, 157 признаков, без 93 признаков неоднородности) за счёт этих 93 признаков; главная метрика BAcc. |
+| конфиг (до расчётов) | `vkr_next/configs/h_vs_h1.yaml` - записан ДО любых вычислений: m=50, q=0.25000215050680274 (из paired_tests.csv), df=49, SE=sqrt((1/m+q)*s2), p=2*t.sf, CI95=d±t(0.975,df)*SE, seed=42, семейство=ЭКСПЛОРАТОРСКОЕ (дополнительный поисковый анализ, НЕ входит в пять основных тестов, Холм не применяется и не добавляется постфактум). |
+| входы (только чтение) | `itnt_audit/predictions/multi_oof.csv` (28020 строк; H и H1 по 4670 = 467x10), `metrics/{folds,repeats,per_class,class_contributions,paired_tests}.csv`, `release/T1_cohort.csv` (порядок классов NE,BCC,SK,PP,MM,HE,DF,SCC подтверждён), `normalisation/results_step1/splits.json` (50 сплитов, split=repeat*5+fold, len(test)=размеру части - совпало). `itnt_audit/` и датасет не изменялись. |
+| проверки парности | ключи (task,repeat,fold,patient_key) и y_true у H и H1 идентичны (9340 строк, дубликатов 0); argmax(p_NE..p_SCC) с ничьей -> первый класс: расхождений с выпущенным y_pred 89/9340, ВСЕ точные ничьи (3 знака после запятой), строго хуже 0; метрики считались по выпущенному y_pred. |
+| сверка с folds.csv | пересчёт по 50 частям: max\|Δbacc\| = 1.11e-16, max\|Δacc\| = 5.55e-17, max\|Δf1\| = 1.67e-16 (100 строк H/H1); repeats.csv: max\|Δbacc\| = 1.11e-16; per_class.csv (повторы): max\|Δrecall\| = 1.11e-16. |
+| контрольные числа | H = 0.334258, H1 = 0.299328 (округление 0.3343/0.2993 - сошлось), Δ = 0.034929852011, Δ - 0.03493 = -1.48e-07 (округляется до +0,03493 - сошлось). |
+| парный тест, схема part (50 частей) | Δ = +0.034929852011 (delta_pp = +3.492985), s2 = 1.379294500997282e-03, s = 0.037138854331, SE = 0.019297991643, t = 1.810025242885, df = 49, p = 0.07642674203222503, CI95 = [-0.003850914121, +0.073710618143] - при alpha=0.05 НЕ значимо (CI включает 0). |
+| парный тест, схема repeat (10 повторов, объединение 5 частей -> 467) | Δ = +0.035008472685 (delta_pp = +3.500847), s2 = 3.019002468749553e-04, SE = 0.010279384011, t = 3.405697524997, df = 9, p = 0.007802592422117171, CI95 = [+0.011754890515, +0.058262054854] - значимо (q взят тот же: test/train одного повторного 5-частного CV не меняется). |
+| знаки по 10 повторам | среднее по 5 частям повтора: + + + + + + + + + + (10/10 положительных, 0 отрицательных); по повторной (pooled) схеме знаки тоже +10/10. |
+| вклады классов, схема part | sum_check PASS (\|sum-Δ\| = 6.94e-18 <= 1e-9): MM +0.038833, PP +0.007182, BCC +0.001740, DF +0.000625, SCC 0.000000 (ноль), NE -0.002596, SK -0.009902, HE -0.000952. |
+| вклады классов, схема repeat | sum_check PASS (\|sum-Δ\| = 1.39e-17): MM +0.039031, PP +0.007212, BCC +0.001724, DF +0.000625, SCC 0.000000, NE -0.002596, SK -0.009884, HE -0.001103. |
+| кто теряет полноту | против H1 хуже recall у NE (0.3731 vs 0.3938), SK (0.3505 vs 0.4297 - крупнейшая потеря), HE (0.5624 vs 0.5700); выигрывают MM (0.5027 vs 0.1920 - весь выигрыш), PP, BCC, DF; SCC не предсказывается обоими (0/0). |
+| описательно (part \| repeat \| pooled 4670) | H: acc 0.408714\|0.408779\|0.408779, macro-F1 0.317687\|0.319746\|0.319818; H1: acc 0.387742\|0.387794\|0.387794, macro-F1 0.286862\|0.288308\|0.288494. |
+| статус | **ПОДТВЕРЖДЕНО по направлению и величине** (Δ = +0.03493 сошёлся с ТЗ до 5 знаков, знаки 10/10, обе схемы дают CI>0 только в repeat-схеме): 93 признака неоднородности дают ~+3.5 п.п. BAcc; но значимость НЕ устойчива к схеме агрегирования (p=0.0764 на 50 частях против p=0.0078 на 10 повторах) - в тексте ВКР указывать обе схемы. |
+| выходы | `vkr_next/metrics/h_vs_h1_paired.csv` (2 строки: part/repeat, полная точность), `h_vs_h1_folds.csv` (50 частей: split, bacc_H, bacc_H1, d_i, sign), `h_vs_h1_contributions.csv` (8 классов x 2 схемы + sum_check), `h_vs_h1_repeats.csv` (10 повторов: bacc_H, bacc_H1, d_i=среднее по 5 частям, sign + d_pooled/sign_pooled), `vkr_next/configs/h_vs_h1.yaml`. |
+| артефакты | скрипт `normalisation/vkr83_hh1.py` (чистый pandas/numpy/scipy, без RNG, без n_jobs, ASCII-вывод; 16 проверок: STOP=0 DIFF=0). H-H1 НЕ включён и НЕ будет включён в какие-либо Холм-семейства постфактум. |
+
+---
+
+### 24.12.2026 - ВКР 8.3 (часть 2): ablation признаков W (64 частоты vs 3 сводных показателя)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr83_ablation` |
+| Дата | 24.12.2026 |
+| ТЗ | ВКР_ТЗ_волны7-9, раздел 8.3 (строки 143-146), абзац «Для W…» |
+| Скрипт | `normalisation/vkr83_ablation.py` |
+| Проверка хранения (до расчётов) | `vkr_next/audit/feature_storage_check.csv`: признаки лежат ФАЙЛ-НА-ФОЛД (`step20b_fix_cache/foldXX.npz`), по одному файлу на каждую из 50 внешних частей; `F64` = 467×67 (64 частоты + 3 сводных), `F32`=467×35, `F16`=467×19; пул `pixel_pool_fix.npz` общий; пересборка из пулов НЕ потребовалась |
+| Конфигурация ДО расчётов | `vkr_next/configs/w_ablation.yaml` (3 варианта, одни и те же словари/пулы/PCA из кэша, обучается заново только лес; семейство 2 парных тестов с Холмом; m=50, q=0.2500021505, df=49, seed=42) |
+| Варианты (mean BAcc / F1 / recall_MM / доля смен ответов) | full67 bacc=0.3606 f1=0.3396 recMM=0.492 changed=0.000; freqs_only64 bacc=0.3554 f1=0.3385 recMM=0.427 changed=0.171; stats_only3 bacc=0.1881 f1=0.1725 recMM=0.311 changed=0.708 |
+| Контроль W | full67 воспроизводит bosw_only K64 RF (step20b_fix_folds.csv): max\|Δ\| bacc = 4.95e-07 (допуск 1e-6), mean BAcc 0.360590 vs 0.3606 |
+| Парные тесты (bacc, 50 частей, семейство из 2, Холм внутри) | freqs_only64-full67 d=-0.005179 (-0.518 pp) SE=0.017128 t=-0.3024 p=7.636536e-01 p_Holm=7.636536e-01 CI95=[-0.039600, +0.029242] signs - - + - - - + + - -; stats_only3-full67 d=-0.172457 (-17.246 pp) SE=0.025759 t=-6.6951 p=1.968908e-08 p_Holm=3.937816e-08 CI95=[-0.224220, -0.120693] signs - - - - - - - - - - |
+| Какие классы теряют полноту | freqs_only64-full67: biggest recall drops -> MM d_recall=-0.065, DF d_recall=+0.015, BCC d_recall=-0.011; stats_only3-full67: biggest recall drops -> BCC d_recall=-0.453, HE d_recall=-0.309, NE d_recall=-0.232 |
+| Природа анализа | ablation — исследовательский анализ источника прироста, НЕ один из пяти основных тестов; лучший вариант НЕ выбирается, при нестабильном приросте W остаётся ориентиром (ТЗ 8.3) |
+| Выходы | `vkr_next/metrics/representation_ablation{,_summary,_tests,_contributions}.csv`, `vkr_next/audit/feature_storage_check.csv`, `vkr_next/configs/w_ablation.yaml` |
+| Ограничения | `itnt_audit/`, `results_step1/step20b_fix_cache/` и датасет — только чтение (исходный запуск сохранён); сравнение H с H1 выполняется отдельным агентом и здесь не затрагивается |
+
+---
+
+### 24.12.2026 - Шаг 8.4: пространственный контроль (расположение спектров)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr84_spatial` |
+| Дата | 24.12.2026 |
+| ТЗ | ВКР_ТЗ_волны7-9, раздел 8.4 (строки 149-155): «Дополнительно — проверить расположение спектров…» |
+| Скрипт | `normalisation/vkr84_spatial.py` |
+| Конфигурация ДО расчётов | `vkr_next/configs/spatial.yaml` (3 равноправных варианта A=частоты полной маски / B=+2 пространственных признака с реальными координатами / C=то же, но метки кластеров перемешаны внутри маски до расчёта соседства, rng seed=42 на маску; оба признака — на уровне пациента, среднее по всем горизонтальным и вертикальным парам; расстояние центров в PC(10)-пространстве; гейт ≥0.005 BAcc; на пилоте 15 частей — описательно, Холм только на 50) |
+| Данные (read-only) | маски `FINAL_MASKS_ALL/{mask_file}` из npz (>127 + fill holes); координаты/спектры `pixels/{id}.npz` при n_total≤5000 (250 пациентов), иначе перечитан `registered_cubes/{id}/*_aligned.tif` (151 полоса, uint8) через ту же маску (217 пациентов); словарь `step20b_fix_cache/foldXX.npz` (C64/F64) + `pixel_pool_fix.npz`; PCA(10) пересобрана детерминированно (`PCA(n_components=10, random_state=42)` на train-пикселях пула = fit_fold), центры восстановлены точным рефитом MiniBatchKMeans (обратный проход transform(C64) давал ошибку 4.4e-6 и flip одного near-tie пикселя пула — исправлено ДО результатов пилота) |
+| Контроль словаря | на каждой части назначение кластеров по пулу воспроизводит F64[:, :64]: max\|Δ\| = 0.00e+00 (допуск 1e-4) |
+| Варианты (mean BAcc ± std, 15 частей) | A_full_mask bacc=0.3536+-0.0268 f1=0.3369 recNE=0.477 recMM=0.456; B_spatial bacc=0.3564+-0.0334 f1=0.3401 recNE=0.479 recMM=0.442; C_shuffled bacc=0.3547+-0.0319 f1=0.3339 recNE=0.459 recMM=0.469 |
+| Гейт ТЗ (ДО запуска 50) | ne srabotal (STOP_AFTER_PILOT), smysl=+0.001700; критерий: mean(B) − max(mean(A), mean(C)) ≥ 0.005 |
+| Парные тесты (bacc, 15 частей, семейство из 2, Холм внутри, полная точность p) | net (pilot 15 = descriptive only, gate not passed) |
+| Что дал каждый из двух признаков | same_frac: mean 0.5334 (min 0.2553 max 0.9597); center_dist: mean 0.5854 (min 0.0987 max 1.3060); shuffled control: same_frac mean 0.1398, center_dist mean 1.8903; pairs per mask: min 440 median 8332 |
+| По классам (T1-порядок, d recall) | B_spatia-A_full_m: NE +0.003, BCC +0.023, SK -0.027, PP +0.000, MM -0.014, HE -0.029, DF +0.067, SCC +0.000 || B_spatia-C_shuffl: NE +0.021, BCC -0.004, SK -0.043, PP +0.038, MM -0.027, HE -0.039, DF +0.067, SCC +0.000 |
+| Подгруппы (размер очага / качество регистрации, пороги из YAML) | area_px/le_median n=234 bacc=0.294; area_px/gt_median n=233 bacc=0.381; ncc_aligned/le_median n=234 bacc=0.345; ncc_aligned/gt_median n=233 bacc=0.343; sat_frac_roi64/eq0 n=344 bacc=0.348; sat_frac_roi64/le5pct n=109 bacc=0.413; sat_frac_roi64/gt5pct n=14 bacc=0.405 (TZ9.1: 14 pat / 7 classes, not comparable with 8-class) |
+| Корреляции (Spearman, пациент-level correctness) | A_full_m area_px r=+0.068 p=0.144; A_full_m ncc_aligned r=+0.001 p=0.99; A_full_m sat_frac_roi64 r=-0.000 p=0.996; B_spatia area_px r=+0.061 p=0.186; B_spatia ncc_aligned r=+0.004 p=0.93; B_spatia sat_frac_roi64 r=+0.024 p=0.611; C_shuffl area_px r=+0.050 p=0.278; C_shuffl ncc_aligned r=+0.002 p=0.963; C_shuffl sat_frac_roi64 r=-0.002 p=0.963 |
+| Кэш (возобновляемый, НОВЫЙ каталог) | `results_step1/vkr84_cache/`: `fullmask/*.npz` (контуры+спектры 467), `fullmask_{X,coords,offsets,shapes}.npy`, `features/foldXX.npz` (частоты+2 признака×2 на часть) |
+| Выходы | `vkr_next/metrics/spatial_{features,pilot15,summary,tests,by_subgroup,per_class,gate.md,fullmask_freqs.npz}`, `vkr_next/figures/spatial_pilot.png`, `vkr_next/configs/spatial.yaml` |
+| Ограничения | датасет, `itnt_audit/`, `step20b_fix_cache/` — только чтение; лучший вариант постфактум НЕ выбирается — все три равноправны, гейт зафиксирован заранее; группа sat_frac_roi64>5% (14 пациентов, 7 классов) — только пометка, сравнение с 8-классовым напрямую нельзя (для 9.1) |

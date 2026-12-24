@@ -1,0 +1,93 @@
+# VKR wave 8, stage 8.3 (FIRST HALF only) - PRE-REGISTERED H vs H1 configuration.
+# This file is written BEFORE any result computation (TZ 8.3: "Iz sushchestvuyushchikh
+# OOF sravnit' H s H1 na odnikh i tekh zhe patsiyentakh").
+# TZ file: VKR_TZ_volny7-9_24-12-2026.txt, section 8.3, lines 139-148
+# (ONLY the H/H1 part, lines 140-142; the "Dlya W..." part is a DIFFERENT agent's job).
+experiment_id: vkr83_hh1
+date: "2026-12-24"
+tz_file: "VKR_TZ_volny7-9_24-12-2026.txt"
+tz_section: "8.3"
+tz_scope: "H vs H1 comparison from existing OOF only; the W part of 8.3 is out of scope here"
+seed: 42
+
+hypothesis: >-
+  H (RF + H2, 250 features) outperforms H1 (same filtration, 157 features,
+  i.e. WITHOUT the 93 heterogeneity features) at identical filtration;
+  the observed T2 difference H - H1 is about +0.03493 BAcc. This isolates the
+  contribution of the 93 heterogeneity features from the filtration change.
+
+primary_metric: "bacc (balanced accuracy, mean recall over the 8 classes NE..SCC)"
+
+source:
+  oof: "itnt_audit/predictions/multi_oof.csv"
+  oof_rows_expected: 28020
+  methods_used: ["H", "H1"]
+  n_patients: 467
+  n_repeats: 10
+  folds_per_repeat: 5
+  n_blocks: 50
+  class_order_source: "itnt_audit/release/T1_cohort.csv (section=diagnosis)"
+  cross_check_inputs_read_only:
+    - "itnt_audit/metrics/folds.csv"
+    - "itnt_audit/metrics/repeats.csv"
+    - "itnt_audit/metrics/per_class.csv"
+    - "itnt_audit/metrics/class_contributions.csv"
+    - "itnt_audit/metrics/paired_tests.csv"
+    - "normalisation/results_step1/splits.json"
+  read_only_inputs: "itnt_audit/, results_step1/ and the dataset are READ-ONLY; all new files go to vkr_next/"
+
+# Fixed class order from T1 (NOT alphabetical).
+class_order: ["NE", "BCC", "SK", "PP", "MM", "HE", "DF", "SCC"]
+
+pairing:
+  unit: "the SAME patients inside each of the 50 external parts"
+  keys: ["task", "repeat", "fold", "patient_key"]
+  requirement: "key sets and y_true of H and H1 must be identical per part (verified at run time)"
+  prediction_rule: "metrics use the released y_pred; recomputed argmax(p_NE..p_SCC) with tie -> first class must match y_pred up to exact 3-dp ties"
+  control_numbers: "H = 0.3343, H1 = 0.2993 over 50 parts; expected H - H1 ~ +0.03493 (TZ 8.3)"
+
+statistics:
+  metric: "bacc"
+  main_scheme:
+    name: "part"
+    unit: "50 external parts (split_id = repeat * 5 + fold), recomputed from multi_oof.csv"
+    m: 50
+    q: 0.25000215050680274
+    q_source: "itnt_audit/metrics/paired_tests.csv column q (fixed value)"
+    df: 49
+    se_formula: "SE = sqrt((1/m + q) * s2)"
+    t_formula: "t = d_mean / SE"
+    p_formula: "p = 2 * stats.t.sf(abs(t), df)"
+    ci95_formula: "d_mean +/- t(0.975, df) * SE"
+    s2_formula: "sample variance of d_i with ddof=1"
+    delta_pp: "d_mean * 100"
+  robustness_scheme:
+    name: "repeat"
+    unit: "merge the 5 parts of each repeat -> all 467 patients -> bacc -> 10 values"
+    m: 10
+    q: 0.25000215050680274
+    q_note: "same q as the part scheme (test/train ratio of one repeated 5-fold CV is unchanged)"
+    df: 9
+
+family:
+  kind: "EXPLORATORY"
+  statement: >-
+    DOPOLNITEL'NYY POISKOVYY ANALIZ: this pair is NOT one of the five Holm tests
+    (H-B, W-B, HW-B, W-H, Wcv-H in itnt_audit/metrics/paired_tests.csv).
+    No Holm correction is applied or added post hoc; the pair must NEVER be added
+    to any Holm family after the fact.
+  holm: "not needed (a single pre-specified exploratory pair)"
+
+outputs:
+  - "vkr_next/metrics/h_vs_h1_paired.csv"
+  - "vkr_next/metrics/h_vs_h1_folds.csv"
+  - "vkr_next/metrics/h_vs_h1_contributions.csv"
+  - "vkr_next/metrics/h_vs_h1_repeats.csv"
+  - "vkr_next/configs/h_vs_h1.yaml"
+  - "experiments_log.md (one entry, experiment_id=vkr83_hh1)"
+
+code:
+  script: "normalisation/vkr83_hh1.py"
+  git_commit: "5c62483267de8aea79c776ba50eb1244f7c38531"
+  git_branch: "master"
+  runtime: "pure pandas + scipy.stats, no RNG, no n_jobs, ASCII-only prints"

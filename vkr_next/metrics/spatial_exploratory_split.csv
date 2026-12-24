@@ -1,0 +1,6 @@
+variant,n_blocks,bacc_mean,bacc_std,f1_mean,delta_vs_A,note
+A (freqs64),15,0.353637,0.026773,0.33689,0.0,"post-hoc exploratory split of variant B, descriptive only, NOT pre-registered in spatial.yaml, no tests, no selection"
+B1 = +same_frac,15,0.36795,0.030226,0.349682,0.014313,"post-hoc exploratory split of variant B, descriptive only, NOT pre-registered in spatial.yaml, no tests, no selection"
+B2 = +center_dist,15,0.364312,0.030679,0.345815,0.010674,"post-hoc exploratory split of variant B, descriptive only, NOT pre-registered in spatial.yaml, no tests, no selection"
+B = +both,15,0.356446,0.033432,0.340131,0.002809,"post-hoc exploratory split of variant B, descriptive only, NOT pre-registered in spatial.yaml, no tests, no selection"
+C (shuffled both),15,0.354746,0.031891,0.333881,0.001109,"post-hoc exploratory split of variant B, descriptive only, NOT pre-registered in spatial.yaml, no tests, no selection"
