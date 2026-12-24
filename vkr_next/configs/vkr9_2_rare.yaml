@@ -1,0 +1,89 @@
+# Wave 9.2 rare classes (SCC, DF) - configuration fixed BEFORE any computation.
+# TZ: VKR_TZ_volny7-9_24-12-2026.txt, section 9.2 (lines 172-184, first paragraphs):
+#   "Nikto iz shesti metodov ne raspoznal ploskokletochnyj rak (SCC, 9 chelovek).
+#    Dlya kazhdogo sluchaya v lokal'nom zhurnale proverit' diagnoz, kontur,
+#    registraciju, tipichnye oshibochnye otvety i rang pravil'nogo klassa.
+#    Povtorit' dlya dermatofibromy (20 chelovek). Ne udalyat' slozhnye sluchai
+#    po rezultatam modeli."
+# Preregistration family: vkr_next/configs/wave9_prereg.yaml -> W9_2_rare_classes
+#   (type=per_case_journal, tests: none). This file only fixes the journal rules.
+
+experiment_id: vkr9_2_rare
+family: W9_2_rare_classes
+statistics: none            # n=9 / n=20 are descriptive only, no tests, no CIs
+inputs_read_only:
+  - itnt_audit/predictions/multi_oof.csv        # 6 methods x 10 repeats x 467 patients
+  - itnt_audit/input/cohort.csv
+  - itnt_audit/input/key_mapping PRIVATE.csv    # patient_key -> patient_id
+  - itnt_audit/checks/mask_hashes_467.csv       # area_match
+  - itnt_audit/metrics/confusion_counts.csv     # typical wrong answers (reference)
+  - itnt_audit/metrics/confusion_rates.csv
+  - itnt_audit/release/T1_cohort.csv            # class order and counters
+  - normalisation/results_step1/step25a_roi_manifest.csv
+  - <dataset>/alignment_comprehensive_comparison.csv
+  - <dataset>/mass_residual_shift_report.csv
+  - <dataset>/smart_residual_shift_report.csv
+
+class_order_T1: [NE, BCC, SK, PP, MM, HE, DF, SCC]   # tie-break order, fixed
+class_counters_T1:
+  SCC: 9
+  DF: 20
+methods: [B, H, W, HW, Wcv, H1]
+n_repeats: 10
+predictions_per_patient: 60    # 6 methods x 10 repeats
+
+# --- Rank rule (fixed before computation) ------------------------------------
+rank_rule: >
+  Rank of the true class = 1 + number of classes c such that
+  (p_c > p_true) OR (p_c == p_true AND index_T1(c) < index_T1(y_true)).
+  Probabilities are taken exactly as stored in multi_oof.csv (3 decimals);
+  exact ties are broken by the class order T1 (NE, BCC, SK, PP, MM, HE, DF, SCC).
+  Rank 1 = true class is (one of) the top probability. Range 1..8.
+exact_tie_definition: >
+  A row has an exact tie for the true class if some other class c != y_true has
+  p_c == p_true exactly (as stored, 3 decimals). tie_share = share of the 60
+  rows of a patient with such a tie. Rows with all-equal probabilities count
+  as tied (worst rank under the tie-break rule).
+
+# --- Objective flag rule (fixed before computation; NOT a removal) -----------
+flagged_for_review:          # da / net; flagged cases STAY in the journal
+  rule: flagged = ANY condition below
+  conditions:
+    area_match_not_1: area_match != 1 (mask_hashes_467.csv)
+    qc_status_bad:    qc_status NOT IN {ok, ok_cached} (step25a_roi_manifest.csv)
+    ncc_below_0.80:   ncc_aligned < 0.80 (protocol threshold fixed in step15g)
+    inspection_bad:   inspection_status != "Normal'no" (alignment_comprehensive_comparison.csv)
+    shift_warning:    smart_residual_shift_report.csv status = "PREDUPREZHDENIE (> 5 piks)"
+  note: mass_residual_shift_report.csv is kept as a reference column only
+        (older algorithm, superseded by the smart report; it does not flag).
+
+# --- Journal columns (one row per patient, aggregated over 10 repeats) -------
+# NOTE: rank rule, tie rule and flagged_for_review thresholds above were fixed
+# BEFORE the first run. The column LIST was extended after the first run only by
+# the four conf_class_* reference columns (taken from already-existing
+# confusion files, no rule/threshold/statistics change).
+journal:
+  rows: 29                  # 9 SCC + 20 DF, ALL cases, no exclusions
+  columns:
+    - class, patient_key, patient_id, diagnosis (= y_true)
+    - mask_present, area_px, area_match
+    - ncc_aligned, qc_status, inspection_status
+    - shift_mass_status, shift_smart_status
+    - for each of the 6 methods: <M>_mode, <M>_mode_frac, <M>_hits, <M>_rank_mean
+    - answers_distribution (over all 60 predictions), mode_overall, mode_overall_frac
+    - correct_count, correct_frac
+    - err_top1_class, err_top1_count, err_top1_frac   # most frequent WRONG answer
+    - err_top2_class, err_top2_count, err_top2_frac   # 2nd most frequent WRONG answer
+    - conf_class_err_top1, conf_class_err_top1_rate   # class-level reference from
+    - conf_class_err_top2, conf_class_err_top2_rate   # confusion_counts/rates
+    - rank_mean, rank_min, rank_max, rank_by_repeat (10 values), rank_by_method
+    - tie_share, flagged_for_review, flag_reasons
+  patient_id_note: >
+    patient_id is written as a CSV column only (source: key_mapping PRIVATE.csv);
+    identifiers are NEVER written into free-text documents (supervisor request).
+
+outputs:
+  - vkr_next/metrics/vkr9_2_rare_journal.csv
+  - vkr_next/metrics/vkr9_2_rare_decision_row.csv
+  - vkr_next/audit/vkr9_2_cohort_fixation.csv
+  - vkr_next/docs/vkr9_2_supervisor_request.md   # DRAFT, not sent anywhere

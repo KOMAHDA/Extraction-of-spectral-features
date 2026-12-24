@@ -1,0 +1,16 @@
+component,value,source
+python,3.12.4,venv/Scripts/python.exe
+numpy,2.5.1,venv/Scripts/python.exe
+pandas,3.0.5,venv/Scripts/python.exe
+scipy,1.18.0,venv/Scripts/python.exe
+sklearn,1.9.0,venv/Scripts/python.exe
+matplotlib,3.11.1,venv/Scripts/python.exe
+git_HEAD,74ee42d,git log -1 (2026-12-24T17:31:01+04:00)
+seed,42,experiments_log.md / splits.json / protocol
+splits.json sha256,70EC06767B28CD3561C5B881C0D2CAE1E25D8325DFD10F8CFA91B1D96145158F,normalisation/results_step1/splits.json
+cache step20b_fix_cache,step20b_fix_v1_no_padding,"step20b_fix_cache/config.json (NOT in git, .gitignore)"
+dataset_version (pixels pool),features_v1_pixels_no_padding,same config.json
+cache vkr81_cache,version not declared; NOT in git,normalisation/vkr_next/configs/vkr81_stability_config.json; .gitignore
+cache vkr84_cache,version not declared; NOT in git,.gitignore (normalisation/results_step1/vkr84_cache/)
+cache itnt_audit/cache,tracked in git (1575 files),git ls-files itnt_audit/cache
+wave9 pre-registration,wave9_prereg.yaml mtime 24.12.2026 17:55:31,vkr_next/configs/wave9_prereg.yaml (untracked)

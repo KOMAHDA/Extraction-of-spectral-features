@@ -1,0 +1,85 @@
+# vkr9_1_subgroups.yaml -- TZ 9.1 "dependency on shooting quality".
+# Written BEFORE any subgroup metric was computed (thresholds fixed first).
+# Family W9_1_subgroups (wave9_prereg.yaml): DESCRIPTIVE only - n, per-diagnosis
+# recall, BAcc inside the group; pairwise tests are FORBIDDEN by the preregistration.
+# Main metric: BAcc (balanced accuracy, equal class weights over PRESENT classes).
+
+cohort:
+  tz_subsample: 466              # TZ 9.1 / wave9_prereg common_subsample_9_1
+  raw_intersection: 467          # patients with H, W, ensemble OOF + manifest/cohort/alignment metadata
+  excluded_patient: "675495"     # patient_key 5bc97afd8d3f, NE, skin_status=rejected_final
+  exclusion_basis: >-
+    467 patients all carry H/W/ensemble predictions and quality metadata
+    (cohort.csv, step25a_roi_manifest.csv, alignment_comprehensive_comparison.csv);
+    466 = 467 minus patient 675495 whose skin_status is rejected_final
+    (itnt_audit/checks/cohort_flow.csv step 3_467_to_466_skin). The same patient is
+    EXCL_ID in normalisation/itnt_qc_groups_strict.py, so the working set matches STRICT.
+    Raw intersection 467 != TZ 466 -> reported as status=DIFF, NOT fitted.
+  labels_on_466: {NE: 129, BCC: 87, SK: 86, PP: 52, MM: 49, HE: 34, DF: 20, SCC: 9}
+
+protocol:
+  predictions: read-only
+    # itnt_audit/predictions/multi_oof.csv (B,H,W,HW,Wcv,H1; 28020 rows)
+    # vkr_next/metrics/ensemble_oof.csv (ensemble_HW; 4670 rows)
+  pooling: "inside each of the 10 repeats pool the 5 test parts -> one prediction per patient"
+  then_split: "split the pooled patients into subgroups by metadata (metadata has no repeat dimension)"
+  retraining_inside_subgroups: none      # TZ: models are NOT retrained inside subgroups
+  n_repeats: 10
+  n_parts_per_repeat: 5
+  splits: normalisation/results_step1/splits.json (50 parts, n=467, seed=42)
+  tests: none                            # prereg W9_1_subgroups forbids pairwise tests
+  methods: [H, W, ensemble_HW]           # B is included as a read-only reference
+  no_rng: true                           # pandas only, no random numbers
+
+groups:
+  # --- registration quality (primary: fixed threshold, reproduces STRICT 283/183) ---
+  ncc_aligned:
+    source: patient_audit.csv / cohort.csv ncc (identical, max|diff|=0)
+    primary: {split: fixed, threshold: 0.8, values: [ncc_ge_0.8, ncc_lt_0.8]}
+    primary_basis: "threshold 0.8 fixed in advance (cohort_flow 4d, TZ table 11); STRICT itnt_qc_groups_strict"
+    secondary: {split: median, median: 0.82945, values: [le_median, gt_median]}
+    secondary_basis: "median split requested by the stage task; computed on the 466 subsample before metrics"
+  qc_status:
+    source: step25a_roi_manifest.csv qc_status
+    values: [ok_cached]                  # single observed value -> degenerate group, reported as such
+    basis: "manifest qc_status; all 467 rows are ok_cached, no split possible"
+
+  # --- lesion area ---
+  area_px:
+    source: cohort.csv area_px == patient_audit.csv mask_area
+    split: median
+    median: 4227.5
+    values: [le_median, gt_median]       # 233 / 233, same partition as STRICT area_lo/hi_median
+    basis: "median split (stage task); STRICT used the same mask_area field"
+  mask_px64:
+    source: step25a_roi_manifest.csv mask_px64
+    split: median
+    median: 1178.5
+    values: [le_median, gt_median]       # 233 / 233 but a DIFFERENT partition (212 patients differ)
+    basis: "secondary area definition requested by the stage task; not the STRICT field"
+
+  # --- saturation ---
+  sat_frac_roi64:
+    source: step25a_roi_manifest.csv sat_frac_roi64
+    split: fixed
+    threshold: 0.05
+    values: [gt_5pct, le_5pct]           # 14 / 452
+    basis: "TZ 9.1 fixes the 5% threshold and states 14 patients / 7 classes"
+    warning: "group gt_5pct (n=14, 7 classes) must NEVER be compared directly with 8-class groups"
+
+  # --- held-out shooting series ---
+  held_out_series:
+    status: NOT_AVAILABLE
+    basis: >-
+      No date or shooting-serial fields exist in cohort.csv, step25a_roi_manifest.csv,
+      patient_audit.csv, alignment_comprehensive_comparison.csv, mass_residual_shift_report.csv
+      and smart_residual_shift_report.csv (checked: no date/serial columns, no date-like
+      values in scanning_params). Residual-shift reports carry only patient, reference
+      wavelength, shifts and status. Transfer to a held-out series cannot be tested.
+
+outputs:
+  - vkr_next/metrics/vkr9_1_groups.csv
+  - vkr_next/metrics/vkr9_1_group_counts.csv
+  - vkr_next/metrics/vkr9_1_decision_row.csv
+  - vkr_next/audit/vkr9_1_strict_check.csv
+  - vkr_next/audit/vkr9_1_subsample.csv

@@ -1,0 +1,13 @@
+task,method,sens_mean,spec_mean,spec_at_sens90_target,meets_target,n_blocks,spec_below_target,sens_below_target
+MM_vs_rest,B,0.227111,0.901426,0.9,False,50,False,True
+MM_vs_rest,H,0.341111,0.910757,0.9,False,50,False,True
+MM_vs_rest,W,0.397556,0.885697,0.9,False,50,True,True
+MM_vs_rest,HW,0.452889,0.8928,0.9,False,50,True,True
+MM_vs_NE,B,0.212222,0.906923,0.9,False,50,False,True
+MM_vs_NE,H,0.410667,0.913077,0.9,False,50,False,True
+MM_vs_NE,W,0.427333,0.889231,0.9,False,50,True,True
+MM_vs_NE,HW,0.458222,0.916923,0.9,False,50,False,True
+malignant_vs_benign,B,0.423851,0.901841,0.9,False,50,False,True
+malignant_vs_benign,H,0.485338,0.904346,0.9,False,50,False,True
+malignant_vs_benign,W,0.473966,0.900923,0.9,False,50,False,True
+malignant_vs_benign,HW,0.512808,0.898433,0.9,False,50,True,True

@@ -1,0 +1,13 @@
+group_type,group_value,n_patients,n_classes_present,composition_constant_all_repeats,n_repeats,n_NE,n_BCC,n_SK,n_PP,n_MM,n_HE,n_DF,n_SCC
+overall,all_466,466,8,True,10,129,87,86,52,49,34,20,9
+ncc_aligned,ncc_ge_0.8,283,8,True,10,91,30,53,35,37,24,9,4
+ncc_aligned,ncc_lt_0.8,183,8,True,10,38,57,33,17,12,10,11,5
+ncc_aligned_median,le_median,233,8,True,10,55,67,40,23,17,13,13,5
+ncc_aligned_median,gt_median,233,8,True,10,74,20,46,29,32,21,7,4
+qc_status,ok_cached,466,8,True,10,129,87,86,52,49,34,20,9
+area_px,le_median,233,8,True,10,63,46,50,35,10,16,11,2
+area_px,gt_median,233,8,True,10,66,41,36,17,39,18,9,7
+mask_px64,le_median,233,8,True,10,63,44,43,29,21,15,15,3
+mask_px64,gt_median,233,8,True,10,66,43,43,23,28,19,5,6
+sat_frac_roi64,gt_5pct,14,7,True,10,4,1,3,3,1,1,1,0
+sat_frac_roi64,le_5pct,452,8,True,10,125,86,83,49,48,33,19,9

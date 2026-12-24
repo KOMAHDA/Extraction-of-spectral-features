@@ -1,0 +1,55 @@
+# VKR stage 9.2 part 2 - melanoma ranking (descriptive family).
+# Scope/sources record for experiment_id=vkr9_2_melanoma (24.12.2026).
+# The family itself was pre-registered in configs/wave9_prereg.yaml
+# (W9_2_melanoma: type=descriptive, tests=none) BEFORE wave 9; that file
+# was NOT modified. This file defines no new tests and no new thresholds.
+
+family: W9_2_melanoma
+experiment_id: vkr9_2_melanoma
+stage: "9.2 (part 2) - melanoma"
+tz: "VKR_TZ_volny7-9_24-12-2026.txt lines 181-184"
+type: descriptive
+tests: none          # forbidden by wave9_prereg.yaml; no p-values computed
+metrics:
+  ranking: [roc_auc, average_precision]   # from decision_function, no threshold
+  operating_point: [sensitivity, actual_specificity]  # published side by side
+aggregations:
+  part:   50 outer blocks (mean +- std, ddof=1)
+  repeat: scores pooled inside each of the 10 repeats (mean +- std, ddof=1)
+models:
+  SVM: primary (binary_oof.csv is SVM/decision_function only)
+  RF: descriptive only, present in thresholds.csv/T5, out of scope here
+thresholds:
+  source: itnt_audit/metrics/thresholds.csv
+  rule: new_maxspec90_ge
+  selected_by: normalisation/itnt_bin_thresholds.py
+  selection_scope: "inner StratifiedKFold(3) OOF on the OUTER-TRAIN part
+    only (lines 261-268: 'thresholds from the inner OOF ONLY'); test
+    diagnoses are used ONLY to report realized test_sens/test_spec"
+  rule_meaning: "maximal sensitivity subject to inner specificity >= 0.90,
+    ties -> higher specificity then larger threshold, predicate score>="
+  (note): "the rule name reads 'maxspec90' but the source code maximizes
+    SENSITIVITY subject to SPEC >= 0.90 - quoted from the source docstring"
+  reselected_here: false
+  target: {specificity: 0.90, sensitivity_reported_next: 0.90}
+inputs_read_only:
+  - itnt_audit/predictions/binary_oof.csv (44520 rows)
+  - itnt_audit/metrics/thresholds.csv
+  - itnt_audit/metrics/binary_summary.csv
+  - itnt_audit/release/T5_binary.csv
+  - itnt_audit/metrics/paired_tests.csv (q=0.25000215050680274, reference only)
+control_number:
+  tz_value: 0.8857
+  meaning: "actual specificity of W (BoSW-only K64) vs the other diagnoses
+    (task MM_vs_rest) at the training-only thresholds, target 0.90"
+  source_row: "itnt_audit/release/T5_binary.csv line 14, spec_actual_mean
+    = 0.885697 (also metrics/binary_summary.csv line 6)"
+  reproduced: 0.885697
+  delta_vs_tz: -0.000002926
+  status: OK
+outputs:
+  - vkr_next/metrics/vkr9_2_melanoma_ranking.csv
+  - vkr_next/metrics/vkr9_2_threshold_performance.csv
+  - vkr_next/audit/vkr9_2_f4_row_check.csv
+  - vkr_next/configs/vkr9_2_melanoma.yaml
+  - vkr_next/metrics/vkr9_2_melanoma_decision_row.csv

@@ -825,3 +825,81 @@
 | Кэш (возобновляемый, НОВЫЙ каталог) | `results_step1/vkr84_cache/`: `fullmask/*.npz` (контуры+спектры 467), `fullmask_{X,coords,offsets,shapes}.npy`, `features/foldXX.npz` (частоты+2 признака×2 на часть) |
 | Выходы | `vkr_next/metrics/spatial_{features,pilot15,summary,tests,by_subgroup,per_class,gate.md,fullmask_freqs.npz}`, `vkr_next/figures/spatial_pilot.png`, `vkr_next/configs/spatial.yaml` |
 | Ограничения | датасет, `itnt_audit/`, `step20b_fix_cache/` — только чтение; лучший вариант постфактум НЕ выбирается — все три равноправны, гейт зафиксирован заранее; группа sat_frac_roi64>5% (14 пациентов, 7 классов) — только пометка, сравнение с 8-классовым напрямую нельзя (для 9.1) |
+
+---
+
+### 24.12.2026 - ВКР 9.3: фиксация результата (шаг 24): реестр семейств и опытов, версии, команда пересборки
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr9_3_fixation` |
+| дата | 24.12.2026 |
+| источник ТЗ | `ВКР_ТЗ_волны7-9_24-12-2026.txt`, раздел 9.3 (строки 185-194), шаг 24; новых тестов НЕ считалось |
+| скрипт | `normalisation/vkr9_3_fixation.py` (print ASCII; входы только чтение; пишет только в `vkr_next/`) |
+| реестр семейств | `vkr_next/audit/vkr9_3_families.csv` — **38 семейств всей работы** (волны 1-6, ИТНТ, волны 7-8, волна 9): имя, когда зафиксировано, состав, поправка (Холм/нет), главная метрика BAcc, статус, источник чисел, `fixed_before_computation` + evidence. **`fixed_before_computation=no` — 17** (шаги 15c/16/17/19/20/20б/22/22б/19б/25б/25в/25и в волнах 1-6: нет файла-конфига до расчёта; часть — план 2.3 фиксировал 36, факт 27/45 задокументирован после); `yes` — 21 (ТЗ-заданные семейства 18/18/24/9, «объявлено до запуска = 12», предзаявленные тесты 21а/15г, ensemble.yaml/h_vs_h1.yaml/w_ablation.yaml/spatial.yaml с mtime ДО вычислений, pre_registered_family.txt за 2 с до paired_tests.csv, gate'ы 8.1/8.4 из ТЗ, wave9_prereg.yaml) |
+| реестр опытов | `vkr_next/audit/vkr9_3_experiment_ledger.csv` — **41 запись** (каждый experiment_id журнала: волны 1-6, ИТНТ-приёмка, волны 7-8): гипотеза (1 фраза), результат (ключевые числа), неопределённость, принятое решение, status. **WEAK = 30** (явной гипотезы в журнале нет — «в журнале не зафиксирована»); OK = 11 (smoke/infra, step15c, step16, step17, step19, step20, step22, step22б, step20б, step15д, vkr83_hh1) |
+| ключевые числа | `vkr_next/audit/vkr9_3_key_numbers.csv` — **10/10 VERIFIED** (H2=0.3343, W=0.3606, HW=0.3534 — summary.csv; HW−B p_holm=0.004481 и W−B p_holm=0.016258 — paired_tests.csv; ансамбль +0.0031 p=0.87 — ensemble_decision.md; H−H1 +0.03493 — h_vs_h1_paired.csv; ablation p_holm=3.9e-08 — representation_ablation_tests.csv; spatial +0.0017 — spatial_gate.md); колонка source_value хранит точное значение источника |
+| версии | `vkr_next/configs/vkr9_3_versions.csv`: python 3.12.4, numpy 2.5.1, pandas 3.0.5, scipy 1.18.0, sklearn 1.9.0, matplotlib 3.11.1 (venv), git HEAD `74ee42d`, seed=42, splits.json sha256 `70EC0676...45158F`, кэш `step20b_fix_v1_no_padding` / `features_v1_pixels_no_padding`, vkr81_cache/vkr84_cache — версия не объявлена и не в git, itnt_audit/cache — в git (1575 файлов) |
+| пре-регистрация | `vkr_next/configs/wave9_prereg.yaml` (mtime 24.12.2026 17:55:31, ДО расчётов волны 9) прочитан и проверен скриптом: главная метрика BAcc, SE = sqrt((1/m+q)s²) с q=0.25000215050680274, Холм только внутри семейств, правило остановки, семейства волны 9 (9.1 подгруппы, 9.2 меланома, 9.2 редкие классы — описательные, тестов нет), amendments: []. Файл НЕ изменялся |
+| документы | `vkr_next/docs/rebuild_command.md` — упорядоченные команды волн 7-8 (10 позиций) + 41 скрипт волн 1-6/приёмки с experiment_id и колонкой exists (**51 путей, 0 отсутствуют** — только проверка, прогон НЕ запускался); примечания: GPU (step16/22/22б/25б/25в/25и), датасет только чтение, кэши вне git (step20b_fix_cache, vkr81_cache, vkr84_cache, step15d_bosw_cache, step25i_phases, step25a_precrop, pixel_pool*), аномалия пути выгрузок vkr81 (`normalisation/vkr_next/`); `vkr_next/docs/vkr9_3_final_statements.md` — (а) протокол BAcc/50 частей/SE/Холм/seed=42, (б) «независимых данных нет — выводы ограничены внутренней проверкой», (в) «поиск останавливается после этих проверок, даже если ансамбль не улучшил W; возврат к 3D-CNN/фазовой аугментации/новым архитектурам — только при новой гипотезе или новых данных», (г) ключевые числа для статьи со сверкой |
+| выходы | `normalisation/vkr9_3_fixation.py`; `vkr_next/audit/vkr9_3_families.csv`, `vkr9_3_experiment_ledger.csv`, `vkr9_3_key_numbers.csv`; `vkr_next/configs/vkr9_3_versions.csv`; `vkr_next/docs/rebuild_command.md`, `vkr_next/docs/vkr9_3_final_statements.md` |
+| ограничения | новых тестов и статистики НЕ считалось; `itnt_audit/`, `results_step1/`, `experiments_log.md` (кроме этой одной записи) и файлы волн 9.1/9.2 НЕ изменялись; 9.1/9.2a/9.2b делают другие агенты — их файлы на момент записи отсутствовали и не ожидались |
+
+
+### 24.12.2026 - Волна 9.1: зависимость от качества съёмки (подгруппы, только описательно)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr9_1_subgroups` |
+| дата | 24.12.2026 |
+| ТЗ | ВКР_ТЗ_волны7-9_24-12-2026, раздел 9.1 (строки 160-171): «Проверить зависимость от качества съёмки»; контекст: технический классификатор BAcc 0,1747 при среднем перестановочном 0,1249, p=0,010 (источник: `experiments_log.md`, шаги 15г/15г-fix; продублировано в `План_шаги_15-24_фиксация.md` стр.301) |
+| скрипт | `normalisation/vkr9_1_subgroups.py` (pandas, без RNG, печать ASCII) |
+| подвыборка | фактическое пересечение H/W/ансамбль + метаданные (cohort+roi_manifest+patient_audit+alignment) = **467**, а не 466 -> статус DIFF; 466 = 467 минус пациент 675495 (patient_key 5bc97afd8d3f, NE, skin_status=rejected_final, cohort_flow шаг 3_467_to_466_skin) — тот же EXCL_ID, что в STRICT; пересечением с подгонкой не занимались |
+| пороги (до расчётов) | `vkr_next/configs/vkr9_1_subgroups.yaml`: ncc_aligned 0.8 (порог зафиксирован заранее, TZ табл.11) + медиана 0.82945; area_px медиана 4227.5; mask_px64 медиана 1178.5; sat_frac_roi64 5% (14 пациентов, 7 классов); qc_status = ok_cached у всех 467 |
+| схема | сначала объединить 5 тестовых частей внутри каждого из 10 повторов (pooled-повтор, ровно 1 предсказание на пациента), затем разделить пациентов подгруппы по метаданным; модели НЕ переобучались, попарных тестов НЕТ (prereg W9_1_subgroups) |
+| BAcc подгрупп (pooled-повтор, среднее по 10 повторам) | см. `vkr_next/metrics/vkr9_1_groups.csv`: overall 466: H/W/ансамбль; ncc>=0.8 (283) и ncc<0.8 (183); area<=медианы (233) и > (233); sat>5% (14, 7 классов — НЕ сравнивать напрямую с восьмиклассовыми) и sat<=5% (452); recall по 8 диагнозам, для отсутствующего класса «нет данных» |
+| сверка со STRICT | `vkr_next/audit/vkr9_1_strict_check.csv`: состав (466, 283/183, 14/452, 233/233, метки) и режим обучения (pooled OOF внутри повтора, без переобучения в подгруппах, splits.json 50 частей, seed=42) — MATCH; qc_status — NOT_APPLICABLE (одно значение); даты/серии съёмки — NOT_AVAILABLE (полей дат/серий нет ни в одном файле метаданных, включая mass/smart_residual_shift_report) |
+| стабильность состава | группа определяется метаданными пациента (в метаданных нет измерения «повтор») и все 466 пациентов присутствуют в каждом повторе — состав константен во всех 10 повторах (assert) |
+| выходы | `vkr_next/metrics/vkr9_1_groups.csv`, `vkr9_1_group_counts.csv`, `vkr9_1_decision_row.csv`; `vkr_next/audit/vkr9_1_strict_check.csv`, `vkr9_1_subsample.csv`; `vkr_next/configs/vkr9_1_subgroups.yaml` |
+| ограничения | только описательные числа (prereg запрещает попарные тесты); малые группы (sat>5% n=14, 7 классов); BAcc внутри группы усредняется только по присутствующим диагнозам; внутренняя валидация на одном датасете |
+
+---
+
+### 24.12.2026 - Шаг 9.2 (часть 1): редкие классы SCC и DF (построчные журналы)
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr9_2_rare` |
+| дата | 24.12.2026 |
+| ТЗ | ВКР_ТЗ_волны7-9_24-12-2026, раздел 9.2 (строки 172-184, первые абзацы): «Ни один из шести методов не распознал плоскоклеточный рак (SCC, 9 человек). Для каждого случая в локальном журнале проверить диагноз, контур, регистрацию, типичные ошибочные ответы и ранг правильного класса. Повторить для дерматофибромы (20 человек). Не удалять сложные случаи по результатам модели» + запрос руководителю и фиксация 480/467/602 |
+| скрипт | `normalisation/vkr9_2_rare.py` (pandas, без RNG, печать ASCII) |
+| конфигурация ДО расчётов | `vkr_next/configs/vkr9_2_rare.yaml`: правило ранга (ранг = 1 + число классов c с p_c > p_true или (p_c == p_true и T1(c) < T1(y_true)), вероятности как сохранены, 3 знака), порядок ничьих = классы T1 (NE,BCC,SK,PP,MM,HE,DF,SCC), определение точной ничьи, пороги flagged_for_review (area_match!=1; qc_status не ok/ok_cached; ncc_aligned<0.80; inspection_status != Нормально; предупреждение smart-отчёта о сдвигах); семейство `W9_2_rare_classes` (type=per_case_journal, tests: none) уже было в `vkr_next/configs/wave9_prereg.yaml` |
+| проверка утверждения ТЗ | **status=CONFIRMED**: recall SCC = 0/90 строк у каждого из шести методов (B, H, W, HW, Wcv, H1; 90 строк = 9 пациентов x 10 повторов) — исключений нет, числа не подгонялись; DF корректных строк за 10 повторов: B=1/200, H=2/200, W=8/200, HW=1/200, Wcv=10/200, H1=1/200 (пациентов DF с хотя бы одним верным ответом: 6 из 20, всего 23 верных из 1200) |
+| журнал (29 строк, 58 колонок) | `vkr_next/metrics/vkr9_2_rare_journal.csv`: 9 SCC + 20 DF, ВСЕ случаи, агрегат по 60 предсказаниям (6 методов x 10 повторов) + отдельные колонки по каждому методу (мода по повторам, доля повторов, число верных, средний ранг); распределение ответов и мода пациента; типичные ошибочные ответы top-1/top-2 у пациента и класс-level из `confusion_counts.csv`/`confusion_rates.csv` (сверка counts vs rates: max|д| = 5.6e-17); ранг правильного класса (средний, min/max, по повторам, по методам); доля точных ничьих; метаданные маски и регистрации; flagged_for_review |
+| ранги (описательно) | SCC: средний ранг 7.124 из 8 (по методам: B 6.756, H1 6.711, H 7.267, W 7.211, HW 7.478, Wcv 7.322); DF: 5.011 (B 5.500, H 5.080, W 4.585, HW 5.015, Wcv 4.535, H1 5.350); доля строк с точной ничьёй у y_true: среднее 0.152 (диапазон 0.050-0.283) |
+| типичные ошибочные ответы | класс-уровень (confusion, среднее по 6 методам): SCC -> SK 0.2519, BCC 0.2259, MM 0.1981, далее HE/PP/NE; DF -> SK 0.2517, NE 0.2492, BCC 0.2150, далее HE/PP; у пациентов top-1 ошибочный ответ совпадает с модой ответов (SCC: MM/SK/PP/BCC/DF, мода = 100% повторов у 1 из 9; DF: BCC/NE/SK/HE/PP, 100% у 5 из 20) |
+| QC и «слабые» случаи | у всех 29: qc_status=ok_cached, area_match=1, inspection_status=Нормально, маска есть у всех; проблемы только в ncc_aligned (<0.80) и остаточных сдвигах (smart-отчёт); flagged_for_review = 20/29 (SCC 7/9, DF 13/20) по объективному правилу из YAML — пометка, НЕ исключение; ни один случай не удалён |
+| когорта (фиксация) | `vkr_next/audit/vkr9_2_cohort_fixation.csv`: **480** = `input/manifest.csv` (480 строк) + `input/cohort.csv` (available=1: 480) + `input/key_mapping PRIVATE.csv` (available=1: 480) + `README.md`; **467** = `cohort.csv` (included=1: 467) + `checks/cohort_flow.csv` (4_final_cohort) + `release/T1_cohort.csv` (8 классов = 467); **602** = `cohort.csv` (602 строки = 480 доступных + 122 «не установлено») + `cohort_flow.csv` (602->480->467->466) + `README.md` (протокольный список отчёта v8, §1, на диске отсутствует — НЕ ПРОВЕРЯЕМО); статус всех трёх = FIXED; новая когорта остаётся закрытой до фиксации метода |
+| запрос руководителю | `vkr_next/docs/vkr9_2_supervisor_request.md` — ЧЕРНОВИК, никуда не отправлялся: 4 пункта ТЗ (описание оборудования, способ подтверждения диагнозов, разрешение на использование данных, независимые наблюдения) + отдельный запрос по SCC/DF (подтверждение диагнозов 9/20, наличие гистологии, условия съёмки очага, возможные дополнительные снимки после фиксации метода); идентификаторы пациентов в тексте отсутствуют (только в CSV-журнале) |
+| выходы | `vkr_next/metrics/vkr9_2_rare_journal.csv`, `vkr_next/metrics/vkr9_2_rare_decision_row.csv`, `vkr_next/audit/vkr9_2_cohort_fixation.csv`, `vkr_next/configs/vkr9_2_rare.yaml`, `vkr_next/docs/vkr9_2_supervisor_request.md` |
+| ограничения | n=9 и n=20 — только описательно (prereg: статистики НЕТ); `itnt_audit/` и датасет — только чтение (использовались multi_oof.csv, cohort.csv, key_mapping, mask_hashes_467.csv, confusion_*, step25a_roi_manifest.csv, alignment_comprehensive_comparison.csv, mass/smart_residual_shift_report.csv); подтверждение диагнозов и разрешения в cohort.csv = «не установлено — запросить у ответственного»; внутренняя валидация на одном датасете; меланома (ROC-AUC/AP, специфичность 0.8857) — задача другого агента, здесь не затрагивалась |
+
+---
+
+
+---
+
+### 24.12.2026 - ВКР волна 7-9, п.9.2 (часть 2): ранжирование меланомы и фактические пороги
+
+| Поле | Значение |
+|---|---|
+| experiment_id | `vkr9_2_melanoma` |
+| дата | 24.12.2026 |
+| шаг плана | 9.2 (вторая часть), ТЗ «ВКР_ТЗ_волны7-9» (строки 181-184) |
+| гипотеза | Ранжирование меланомы (ROC-AUC, AP) можно опубликовать описательно по уже сохранённым OOF-скорам, а фактическую специфичность при пороге, выбранном только внутри обучения, — рядом с чувствительностью; контрольное число ТЗ 0,8857 (W против остальных диагнозов, цель 0,90) должно воспроизводиться из binary_oof+thresholds. |
+| контроль | Только чтение: `itnt_audit/predictions/binary_oof.csv` (44 520 строк, score_type=decision_function), `itnt_audit/metrics/thresholds.csv` (rule=new_maxspec90_ge — порог выбирался ВНУТРИ обучения: `normalisation/itnt_bin_thresholds.py`, строки 261-268 «thresholds from the inner OOF ONLY», внутренний StratifiedKFold(3) на внешнем train; тестовые метки использовались только для отчёта test_sens/test_spec), `release/T5_binary.csv`, `metrics/binary_summary.csv`, `metrics/paired_tests.csv` (q=0,2500 — только ссылка). Кросс-свёрка: part-AUC/AP против binary_summary (max|d|=1,54e-4 — только из-за округления скоров до 6 знаков при экспорте binary_oof, `oof.round(6)`; полноточностный кэш даёт против binary_summary max|d|<2e-7), per-block sens/spec из binary_oof против thresholds (max|d|<=1e-6). |
+| Δметрик | Тестов нет (семейство W9_2_melanoma в `vkr_next/configs/wave9_prereg.yaml`: type=descriptive, tests=none). Ранжирование (50 блоков, mean±std): лучшие MM_vs_rest/HW, MM_vs_NE/HW, malignant_vs_benign/HW и H; пороговые значения (среднее по 50 блокам) опубликованы рядом: sens/spec. Контроль 0,8857: T5_binary.csv строка 14 (MM_vs_rest, W, SVM) spec_actual_mean=0,885697; воспроизведено 0,885697 (delta -3e-6, status OK). |
+| неопределённость | Описательно, без p-значений; 50 блоков/10 повторов — внутренняя проверка, независимых данных нет; пороги не переопределялись; 4 из 12 строк (задача×метод) имеют фактическую специфичность < 0,90, ни одна не выполняет обе цели (sens>=0,90 и spec>=0,90) из-за низкой чувствительности. |
+| решение | Публиковать AUC/AP и пару sens/spec рядом; пороги и release не менять; строку 0,8857 принять как подтверждённую; перенести запись в ledger 9.3 (`vkr_next/metrics/vkr9_2_melanoma_decision_row.csv`). Редкие классы SCC/DF и новая когорта — вне этой части. |
+| причина | ТЗ прямо предписывает описательное ранжирование и фактическую специфичность рядом с чувствительностью; правило порога уже зафиксировано внутри обучения, поэтому любое переопределение нарушило бы протокол. |
+| артефакты | `normalisation/vkr9_2_melanoma.py`; `vkr_next/metrics/vkr9_2_melanoma_ranking.csv`, `vkr_next/metrics/vkr9_2_threshold_performance.csv`, `vkr_next/metrics/vkr9_2_melanoma_decision_row.csv`, `vkr_next/audit/vkr9_2_f4_row_check.csv`, `vkr_next/configs/vkr9_2_melanoma.yaml`. |

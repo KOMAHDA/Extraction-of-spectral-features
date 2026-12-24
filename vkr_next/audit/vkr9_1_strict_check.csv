@@ -1,0 +1,18 @@
+check_id,expectation,fact,status,source
+subsample_n,466 patients (TZ 9.1 / wave9_prereg),466 patients,MATCH,TZ lines 164; wave9_prereg.yaml
+subsample_raw_intersection,"466 = intersection of H,W,ensemble predictions with quality metadata","raw intersection = 467; 466 = 467 minus patient 675495 (skin_status=rejected_final, cohort_flow step 3_467_to_466_skin)",DIFF,itnt_audit/checks/cohort_flow.csv; vkr9_1_subsample.csv
+excluded_patient,STRICT EXCL_ID = 675495,"excluded patient_id=675495 (patient_key 5bc97afd8d3f, NE, skin_status=rejected_final)",MATCH,normalisation/itnt_qc_groups_strict.py EXCL_ID
+labels_466,"NE=130-1=129, BCC=87, SK=86, PP=52, MM=49, HE=34, DF=20, SCC=9","NE=129, BCC=87, SK=86, PP=52, MM=49, HE=34, DF=20, SCC=9",MATCH,cohort_flow.csv step 4_final_cohort
+group_ncc_aligned_ncc_ge_0.8,STRICT n=283,n=283,MATCH,itnt_audit/checks/itnt_qc_groups_strict_comparison.csv
+group_ncc_aligned_ncc_lt_0.8,STRICT n=183,n=183,MATCH,itnt_audit/checks/itnt_qc_groups_strict_comparison.csv
+group_sat_frac_roi64_gt_5pct,STRICT n=14,n=14,MATCH,itnt_audit/checks/itnt_qc_groups_strict_comparison.csv
+group_sat_frac_roi64_le_5pct,STRICT n=452,n=452,MATCH,itnt_audit/checks/itnt_qc_groups_strict_comparison.csv
+group_area_px_le_median,STRICT n=233,n=233,MATCH,itnt_audit/checks/itnt_qc_groups_strict_comparison.csv
+group_area_px_gt_median,STRICT n=233,n=233,MATCH,itnt_audit/checks/itnt_qc_groups_strict_comparison.csv
+sat_gt5pct_classes,"14 patients, 7 diagnoses (TZ 9.1)","14 patients, 7 diagnoses",MATCH,TZ lines 169-170
+training_mode,"STRICT: pooled full-cohort OOF inside the repeat, no retraining inside groups",saved OOF only (multi_oof.csv + ensemble_oof.csv); 5 test parts pooled inside each of 10 repeats; no model is fitted anywhere in this script,MATCH,itnt_qc_groups_strict.py header; vkr9_1_subgroups.yaml
+splits_identity,"same protocol: splits.json 50 parts, n=467, seed=42, 10 repeats x 5 folds","splits.json n=467 parts=50; predictions carry repeat 0-9 x fold 0-4, each patient exactly once per repeat per method",MATCH,results_step1/splits.json; multi_oof.csv
+qc_status_split,qc_status may split the cohort,"qc_status=ok_cached for all 467 manifest rows - single degenerate group, no split possible",NOT_APPLICABLE,step25a_roi_manifest.csv
+held_out_series,if dates/series exist: separate transfer check,"no date or shooting-serial fields in cohort.csv, step25a_roi_manifest.csv, patient_audit.csv, alignment_comprehensive_comparison.csv, mass_residual_shift_report.csv, smart_residual_shift_report.csv (no date/serial columns; scanning_params has no date-like values)",NOT_AVAILABLE,dataset metadata headers; vkr9_1_subgroups.yaml
+tz_context_numbers,"technical classifier BAcc 0.1747, permutation mean 0.1249, p=0.010","source quoted: experiments_log.md (entries 15g-fix and step15g-fix) - obs=0,1747, null mean 0,1249+/-0,0163, p=(1+1)/200=0,0100; План_шаги_15-24_фиксация.md line 301 repeats the same figures",MATCH,experiments_log.md lines ~381-382 and ~503
+pairwise_tests,"prereg W9_1_subgroups: descriptive only, no tests",no test of any kind computed; no p-values in the outputs,MATCH,vkr_next/configs/wave9_prereg.yaml

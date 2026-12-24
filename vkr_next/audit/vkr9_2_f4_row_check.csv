@@ -1,0 +1,5 @@
+source_file,row_key,method_key,cited_value,reproduced_value,delta,status
+itnt_audit/release/T5_binary.csv,line 14: task=MM_vs_rest method=W model=SVM role=primary (column spec_actual_mean),"W = BoSW-only K64 (67 feats), SVM decision_function",0.8857,0.885697,-2.926e-06,OK
+itnt_audit/release/T5_binary.csv,line 14: spec_actual_mean as printed in the file,"W = BoSW-only K64 (67 feats), SVM decision_function",0.885697,0.885697,7.4e-08,OK
+itnt_audit/metrics/binary_summary.csv,line 6: task=MM_vs_rest method=W model=SVM (column spec90_mean),"W = BoSW-only K64 (67 feats), SVM decision_function",0.885697,0.885697,7.4e-08,OK
+itnt_audit/figures/F4_roc_pr.svg,"MM_vs_rest panel legend: W AUC 0.7702 / W AP 0.3730 (MM_vs_rest panel); specificity is NOT drawn in F4 (legend numbers come from T5, see release/F4_roc_data.csv column source)","W = BoSW-only K64 (67 feats), SVM decision_function",,0.885697,,NOTE_F4_LEGEND_AUC_AP_ONLY

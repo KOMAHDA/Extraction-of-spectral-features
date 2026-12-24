@@ -1,0 +1,54 @@
+# Wave 9 pre-registration (VKR step 24) - written BEFORE any wave-9 computation.
+# TZ: VKR_TZ_volny7-9_24-12-2026.txt, section 05 / stage 9.3:
+# "Do new tests record comparison families and the main metric."
+# This file is read-only for agents; changes require explicit status=AMENDMENT
+# with reason and timestamp in the amendments list below.
+
+main_metric: BAcc (balanced accuracy, 8-class, equal class weights)
+cohort:
+  available: 480
+  included: 467
+  unverified_number: 602   # could not be verified - fixed as-is
+  common_subsample_9_1: 466  # per TZ; exact membership determined by agent 9.1 and reported
+  new_cohort: CLOSED until method fixation
+
+protocol:
+  splits: results_step1/splits.json (50 parts, seed=42)
+  n_parts_m: 50
+  q: 0.25000215050680274
+  df: 49
+  se_formula: SE = sqrt((1/m + q) * s^2)   # Nadeau-Benjio
+  holm: within family only
+  repeats_and_seeds: do NOT increase patient count
+
+families:
+  # Wave 9 contains NO new confirmatory hypothesis tests.
+  # 9.1 subgroups: DESCRIPTIVE only (n, per-diagnosis recall; no pairwise tests -
+  #   groups are small, TZ forbids direct comparison of the 14-patient sat>5% group).
+  W9_1_subgroups:
+    type: descriptive
+    metrics: [n_patients, recall_per_diagnosis, BAcc_within_group]
+    tests: none
+  # 9.2 melanoma: DESCRIPTIVE ranking (ROC-AUC, AP); threshold selected
+  #   inside training only (existing protocol); specificity reported next to sensitivity.
+  W9_2_melanoma:
+    type: descriptive
+    metrics: [roc_auc, ap, sensitivity, actual_specificity]
+    tests: none
+  # 9.2 rare classes: per-case journals, no statistics.
+  W9_2_rare_classes:
+    type: per_case_journal
+    tests: none
+  # 9.3: consolidation of ALREADY-FIXED families from waves 1-8 (no new tests).
+  # Any accidentally new test must be added here BEFORE computation (amendment).
+
+five_main_tests_reference:  # the five Holm tests already fixed and reported (waves 5-6, itnt_audit)
+  - HW-B   (p_holm 0.0045)
+  - W-B    (p_holm 0.0163)
+  - H-B, W-H, Wcv-H (not confirmed)
+
+stop_rule: "Stop the search after these checks, even if the ensemble does not improve W.
+  Return to 3D-CNN / phase augmentation / new architectures only with a new hypothesis or new data."
+independence: "No independent data - conclusions limited to internal validation."
+
+amendments: []

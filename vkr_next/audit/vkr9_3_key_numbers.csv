@@ -1,0 +1,11 @@
+number,value,source_file,source_value,status
+H2 bacc 50 blocks,0.3343,itnt_audit/metrics/summary.csv,0.334258,VERIFIED
+W bacc 50 blocks,0.3606,itnt_audit/metrics/summary.csv,0.360590,VERIFIED
+HW bacc 50 blocks,0.3534,itnt_audit/metrics/summary.csv,0.353439,VERIFIED
+HW-B p_holm,0.004481,itnt_audit/metrics/paired_tests.csv,0.004481,VERIFIED
+W-B p_holm,0.016258,itnt_audit/metrics/paired_tests.csv,0.016258,VERIFIED
+ensemble delta vs W,+0.0031,vkr_next/metrics/ensemble_decision.md,+0.003096,VERIFIED
+ensemble p (vs W),0.87,vkr_next/metrics/ensemble_decision.md,0.869422,VERIFIED
+H-H1 delta (part),+0.03493,vkr_next/metrics/h_vs_h1_paired.csv,0.0349299,VERIFIED
+ablation stats_only3 p_holm,3.9e-08,vkr_next/metrics/representation_ablation_tests.csv,3.937816e-08,VERIFIED
+spatial gate value,+0.0017,vkr_next/metrics/spatial_gate.md,+0.001700,VERIFIED
